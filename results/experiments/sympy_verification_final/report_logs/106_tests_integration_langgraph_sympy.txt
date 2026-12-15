@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_graph_math_integration.py::test_math_immediate_acceptance PASSED [ 12%]
+tests/test_graph_math_integration.py::test_math_error_blocks_acceptance PASSED [ 25%]
+tests/test_graph_math_integration.py::test_math_successful_correction PASSED [ 37%]
+tests/test_graph_math_integration.py::test_math_feedback_reaches_corrector PASSED [ 50%]
+tests/test_graph_math_integration.py::test_math_ambiguous_question PASSED [ 62%]
+tests/test_graph_math_integration.py::test_math_restricted_domain PASSED [ 75%]
+tests/test_graph_math_integration.py::test_math_repeated_correction PASSED [ 87%]
+tests/test_graph_math_integration.py::test_math_conflicting_statement PASSED [100%]
+
+============================== 8 passed in 12.81s ==============================

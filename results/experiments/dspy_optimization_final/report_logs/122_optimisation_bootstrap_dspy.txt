@@ -1,0 +1,44 @@
+=== OPTIMISATION DSPY ===
+Modele : qwen2.5:3b
+Programme : Predict
+Optimiseur : BootstrapFewShot
+Ensemble : train
+Exemples disponibles : 30
+Temperature : 0.0
+Test utilise : non
+
+Optimisation en cours...
+  0%|          | 0/30 [00:00<?, ?it/s]  3%|▎         | 1/30 [00:23<11:15, 23.30s/it]  7%|▋         | 2/30 [00:26<05:16, 11.31s/it] 10%|█         | 3/30 [00:29<03:21,  7.46s/it] 13%|█▎        | 4/30 [00:33<02:40,  6.18s/it] 13%|█▎        | 4/30 [00:33<03:36,  8.33s/it]
+Bootstrapped 4 full traces after 4 examples for up to 1 rounds, amounting to 4 attempts.
+
+Predicteur : predictor
+Demonstrations : 4
+
+Demonstration 1
+domain: genie_electrique
+question: Calculer P en watts pour U=12 et I=3. Donner uniquement le nombre.
+answer: 36
+
+Demonstration 2
+domain: cybersecurite
+question: Quel acronyme designe un systeme de detection d'intrusion ?
+answer: IDS
+
+Demonstration 3
+domain: management
+question: Quelle est la premiere phase du cycle PDCA ?
+answer: Plan
+
+Demonstration 4
+domain: genie_electrique
+question: Calculer E en Wh pour P=100 et t=2. Donner uniquement le nombre.
+answer: 200
+
+=== BILAN OPTIMISATION ===
+Duree : 33.33 secondes
+Programme : results/dspy/optimized_direct.json
+Rapport : results/dspy/optimization_report.json
+[OK] Optimisation terminee
+[OK] Programme sauvegarde
+[OK] Rechargement verifie
+[OK] Ensemble de test preserve

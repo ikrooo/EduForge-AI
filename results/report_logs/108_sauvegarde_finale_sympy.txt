@@ -1,0 +1,20 @@
+=== SAUVEGARDE FINALE ETAPE 8 ===
+
+=== Nombre de fichiers par categorie ===
+agents               : 3
+prompts              : 3
+report_logs          : 35
+reports              : 3
+tests                : 17
+tools                : 19
+workflows            : 4
+
+=== Nombre total de fichiers ===
+86
+
+=== Taille totale ===
+496K	results/experiments/sympy_verification_final
+
+=== Fichiers de synthese ===
+-rwxrwxrwx 1 ikram ikram 2.1K Dec 14  2026 results/experiments/sympy_verification_final/BILAN_ETAPE_8.md
+-rwxrwxrwx 1 ikram ikram  21K Dec 14  2026 results/experiments/sympy_verification_final/manifest.json

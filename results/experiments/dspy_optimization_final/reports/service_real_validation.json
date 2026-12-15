@@ -1,0 +1,96 @@
+{
+  "experiment": "service_smoke_test",
+  "optimized": true,
+  "total": 5,
+  "correct": 4,
+  "technical_errors": 0,
+  "accuracy_percent": 80.0,
+  "total_duration_seconds": 27.77,
+  "records": [
+    {
+      "domain": "mathematiques",
+      "passage": "La derivee de x^n est n*x^(n-1).",
+      "question": "Calculer la derivee de x^4.",
+      "expected": "4*x^3",
+      "answer": "4*x^3",
+      "score": 1.0,
+      "duration_seconds": 12.4,
+      "error": null,
+      "service_result": {
+        "domain": "mathematiques",
+        "answer": "4*x^3",
+        "optimized": true,
+        "status": "generated",
+        "human_validation_required": true
+      }
+    },
+    {
+      "domain": "python",
+      "passage": "La fonction sum calcule la somme des elements.",
+      "question": "Quel est le resultat de sum([3,5,7]) ?",
+      "expected": "15",
+      "answer": "15",
+      "score": 1.0,
+      "duration_seconds": 4.04,
+      "error": null,
+      "service_result": {
+        "domain": "python",
+        "answer": "15",
+        "optimized": true,
+        "status": "generated",
+        "human_validation_required": true
+      }
+    },
+    {
+      "domain": "cybersecurite",
+      "passage": "Un VPN permet de creer un tunnel de communication protege.",
+      "question": "Quel acronyme designe ce mecanisme ?",
+      "expected": "VPN",
+      "answer": "VPN",
+      "score": 1.0,
+      "duration_seconds": 3.39,
+      "error": null,
+      "service_result": {
+        "domain": "cybersecurite",
+        "answer": "VPN",
+        "optimized": true,
+        "status": "generated",
+        "human_validation_required": true
+      }
+    },
+    {
+      "domain": "genie_electrique",
+      "passage": "La loi d'Ohm est U=R*I.",
+      "question": "Calculer U en volts pour R=6 et I=4. Donner uniquement le nombre.",
+      "expected": "24",
+      "answer": "24",
+      "score": 1.0,
+      "duration_seconds": 4.17,
+      "error": null,
+      "service_result": {
+        "domain": "genie_electrique",
+        "answer": "24",
+        "optimized": true,
+        "status": "generated",
+        "human_validation_required": true
+      }
+    },
+    {
+      "domain": "management",
+      "passage": "Une ressource limitant la capacite de production constitue un goulot d'etranglement.",
+      "question": "Comment appelle-t-on cette ressource limitante ?",
+      "expected": "goulot d'etranglement",
+      "answer": "goulot d'écoulement",
+      "score": 0.0,
+      "duration_seconds": 3.77,
+      "error": null,
+      "service_result": {
+        "domain": "management",
+        "answer": "goulot d'écoulement",
+        "optimized": true,
+        "status": "generated",
+        "human_validation_required": true
+      }
+    }
+  ]
+}

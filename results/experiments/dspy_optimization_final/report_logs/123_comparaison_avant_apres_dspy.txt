@@ -1,0 +1,101 @@
+=== EVALUATION APRES OPTIMISATION ===
+Modele : qwen2.5:3b
+Strategie : Predict + BootstrapFewShot
+Temperature : 0.0
+Ensemble : validation
+Nombre d'exemples : 10
+Cache : desactive
+
+[OPTIMIZED_DIRECT] 1/10 | MATH-02 | mathematiques
+Question : Resoudre 2*x+4=10. Donner uniquement la valeur de x.
+Attendu  : 3
+Obtenu   : 3
+Score    : 1.0
+Duree    : 18.92 s
+
+[OPTIMIZED_DIRECT] 2/10 | CYBER-10 | cybersecurite
+Question : Comment appelle-t-on une mise a jour destinee a corriger une vulnerabilite ?
+Attendu  : correctif de securite
+Obtenu   : patch
+Score    : 0.0
+Duree    : 3.39 s
+
+[OPTIMIZED_DIRECT] 3/10 | MGMT-02 | management
+Question : Quelle phase du PDCA correspond a la mise en oeuvre ?
+Attendu  : Do
+Obtenu   : Do
+Score    : 1.0
+Duree    : 3.14 s
+
+[OPTIMIZED_DIRECT] 4/10 | PY-05 | python
+Question : Quel est le resultat de sum([2,4,6]) ?
+Attendu  : 12
+Obtenu   : 12
+Score    : 1.0
+Duree    : 3.91 s
+
+[OPTIMIZED_DIRECT] 5/10 | MGMT-07 | management
+Question : Les forces et faiblesses sont-elles des facteurs internes ou externes ?
+Attendu  : internes
+Obtenu   : internes
+Score    : 1.0
+Duree    : 3.69 s
+
+[OPTIMIZED_DIRECT] 6/10 | MATH-05 | mathematiques
+Question : Developper (x+2)^2.
+Attendu  : x^2+4*x+4
+Obtenu   : x^2+4*x+4
+Score    : 1.0
+Duree    : 4.66 s
+
+[OPTIMIZED_DIRECT] 7/10 | CYBER-05 | cybersecurite
+Question : Comment appelle-t-on cette technique utilisant des messages frauduleux ?
+Attendu  : phishing
+Obtenu   : phishing
+Score    : 1.0
+Duree    : 3.47 s
+
+[OPTIMIZED_DIRECT] 8/10 | ELEC-01 | genie_electrique
+Question : Calculer U en volts pour R=10 et I=2. Donner uniquement le nombre.
+Attendu  : 20
+Obtenu   : 20
+Score    : 1.0
+Duree    : 4.50 s
+
+[OPTIMIZED_DIRECT] 9/10 | ELEC-08 | genie_electrique
+Question : Quel convertisseur transforme le courant continu en courant alternatif ?
+Attendu  : onduleur
+Obtenu   : onduleur
+Score    : 1.0
+Duree    : 3.07 s
+
+[OPTIMIZED_DIRECT] 10/10 | PY-09 | python
+Question : Quelle est la longueur de L apres L=[1,2] puis L.append(3) ?
+Attendu  : 3
+Obtenu   : 3
+Score    : 1.0
+Duree    : 3.93 s
+
+=== COMPARAISON AVANT / APRES ===
+Avant optimisation : 7/10 (70.0 %)
+Apres optimisation : 9/10 (90.0 %)
+Gain : +20.00 points
+Duree avant : 52.81 s
+Duree apres : 52.68 s
+
+=== TRANSITIONS ===
+improved                  : 3
+regressed                 : 1
+unchanged_correct         : 6
+unchanged_incorrect       : 0
+
+=== RESULTATS PAR DOMAINE ===
+cybersecurite             :  100.0 % ->   50.0 %
+genie_electrique          :   50.0 % ->  100.0 %
+management                :  100.0 % ->  100.0 %
+mathematiques             :   50.0 % ->  100.0 %
+python                    :   50.0 % ->  100.0 %
+
+=== CONCLUSION ===
+[OK] Amelioration mesuree.
+Rapport : results/dspy/before_after_validation.json

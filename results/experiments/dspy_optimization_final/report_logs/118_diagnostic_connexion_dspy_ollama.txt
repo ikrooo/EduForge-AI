@@ -1,0 +1,25 @@
+=== CONNEXION DSPY / OLLAMA ===
+DSPy : 3.5.0
+Ollama : http://172.25.0.1:11434
+
+=== DEPENDANCES ===
+[OPTIONNEL] openai non installe
+[OPTIONNEL] litellm non installe
+[OK] requests : 2.34.2
+[OK] dspy : 3.5.0
+
+=== API NATIVE OLLAMA ===
+[OK] qwen2.5:3b
+[OK] llama3.2:3b
+
+=== API COMPATIBLE OPENAI ===
+[OK] qwen2.5:3b
+[OK] llama3.2:3b
+
+=== BILAN ===
+[OK] Serveur Ollama accessible
+[OK] Modele Qwen disponible
+[OK] API native fonctionnelle
+[OK] API compatible OpenAI fonctionnelle
+Generations LLM : 0
+Installations : 0

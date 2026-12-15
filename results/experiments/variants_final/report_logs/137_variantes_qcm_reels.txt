@@ -1,0 +1,84 @@
+=== GENERATION DE VARIANTES QCM ===
+
+Original : QCM-7314016d06cf
+Concept : variables
+Bonne reponse : B
+
+Variante : QCM-V-ac1700fd1f553306
+  A. Créer un nouveau type de variable. 
+  B. Associer un nom à une valeur. [CORRECT]
+  C. Executer une fonction. 
+  D. Stocker une valeur numérique. 
+Difficulte estimee : Facile
+
+Variante : QCM-V-e62b84df6d20fbd8
+  A. Stocker une valeur numérique. 
+  B. Créer un nouveau type de variable. 
+  C. Associer un nom à une valeur. [CORRECT]
+  D. Executer une fonction. 
+Difficulte estimee : Facile
+
+Variante : QCM-V-4773f5492530372d
+  A. Stocker une valeur numérique. 
+  B. Associer un nom à une valeur. [CORRECT]
+  C. Créer un nouveau type de variable. 
+  D. Executer une fonction. 
+Difficulte estimee : Facile
+
+Original : QCM-1dfad8555cb8
+Concept : structures conditionnelles
+Bonne reponse : B
+
+Variante : QCM-V-5e1f98e38dcd4b09
+  A. Erreur 
+  B. Admis [CORRECT]
+  C. Ajourné 
+  D. Tres bien 
+Difficulte estimee : Facile
+
+Variante : QCM-V-6fe11a740cc84e4b
+  A. Tres bien 
+  B. Erreur 
+  C. Admis [CORRECT]
+  D. Ajourné 
+Difficulte estimee : Facile
+
+Variante : QCM-V-93a3edabf38b16e1
+  A. Tres bien 
+  B. Admis [CORRECT]
+  C. Erreur 
+  D. Ajourné 
+Difficulte estimee : Facile
+
+Original : QCM-7f72b0f7e736
+Concept : boucle for
+Bonne reponse : A
+
+Variante : QCM-V-24fb1e86558a2f40
+  A. 1 2 3 4 5 6 
+  B. 0 1 2 3 4 
+  C. 1 3 5 7 9 
+  D. 1 2 3 4 5 [CORRECT]
+Difficulte estimee : Intermédiaire
+
+Variante : QCM-V-f9ac0df6f097e9ef
+  A. 1 2 3 4 5 [CORRECT]
+  B. 1 2 3 4 5 6 
+  C. 0 1 2 3 4 
+  D. 1 3 5 7 9 
+Difficulte estimee : Intermédiaire
+
+Variante : QCM-V-e23b7716d25d7c24
+  A. 1 2 3 4 5 [CORRECT]
+  B. 0 1 2 3 4 
+  C. 1 2 3 4 5 6 
+  D. 1 3 5 7 9 
+Difficulte estimee : Intermédiaire
+
+=== BILAN ===
+QCM originaux : 3
+QCM compatibles : 3
+QCM refuses : 0
+Variantes generees : 9
+Appels LLM : 0
+Rapport : results/qcm_variants_report.json

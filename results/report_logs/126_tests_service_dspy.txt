@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 24 items
+
+tests/test_dspy_service.py::test_valid_answer PASSED                     [  4%]
+tests/test_dspy_service.py::test_supported_domains[mathematiques] PASSED [  8%]
+tests/test_dspy_service.py::test_supported_domains[python] PASSED        [ 12%]
+tests/test_dspy_service.py::test_supported_domains[cybersecurite] PASSED [ 16%]
+tests/test_dspy_service.py::test_supported_domains[genie_electrique] PASSED [ 20%]
+tests/test_dspy_service.py::test_supported_domains[management] PASSED    [ 25%]
+tests/test_dspy_service.py::test_invalid_domain PASSED                   [ 29%]
+tests/test_dspy_service.py::test_invalid_inputs[-Question.] PASSED       [ 33%]
+tests/test_dspy_service.py::test_invalid_inputs[Passage.-] PASSED        [ 37%]
+tests/test_dspy_service.py::test_invalid_inputs[ -Question.] PASSED      [ 41%]
+tests/test_dspy_service.py::test_invalid_inputs[Passage.- ] PASSED       [ 45%]
+tests/test_dspy_service.py::test_invalid_inputs[passage4-Question.] PASSED [ 50%]
+tests/test_dspy_service.py::test_invalid_inputs[Passage.-question5] PASSED [ 54%]
+tests/test_dspy_service.py::test_non_text_input PASSED                   [ 58%]
+tests/test_dspy_service.py::test_invalid_predictions[] PASSED            [ 62%]
+tests/test_dspy_service.py::test_invalid_predictions[ ] PASSED           [ 66%]
+tests/test_dspy_service.py::test_invalid_predictions[None] PASSED        [ 70%]
+tests/test_dspy_service.py::test_invalid_predictions[123] PASSED         [ 75%]
+tests/test_dspy_service.py::test_invalid_predictions[{answer}] PASSED    [ 79%]
+tests/test_dspy_service.py::test_invalid_predictions[{{answer}}] PASSED  [ 83%]
+tests/test_dspy_service.py::test_invalid_predictions[[answer]] PASSED    [ 87%]
+tests/test_dspy_service.py::test_invalid_predictions[<answer>] PASSED    [ 91%]
+tests/test_dspy_service.py::test_invalid_predictions[answer8] PASSED     [ 95%]
+tests/test_dspy_service.py::test_optimized_program_loading PASSED        [100%]
+
+============================== 24 passed in 1.32s ==============================

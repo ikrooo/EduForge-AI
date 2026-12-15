@@ -1,0 +1,145 @@
+{
+  "strategy": "test_baseline",
+  "split": "test",
+  "planned_examples": 10,
+  "completed_examples": 10,
+  "complete": true,
+  "summary": {
+    "total": 10,
+    "correct": 5,
+    "incorrect": 5,
+    "errors": 0,
+    "accuracy_percent": 50.0,
+    "total_duration_seconds": 46.17,
+    "average_duration_seconds": 4.62,
+    "by_domain": {
+      "cybersecurite": {
+        "total": 2,
+        "correct": 0,
+        "accuracy_percent": 0.0
+      },
+      "genie_electrique": {
+        "total": 2,
+        "correct": 0,
+        "accuracy_percent": 0.0
+      },
+      "management": {
+        "total": 2,
+        "correct": 1,
+        "accuracy_percent": 50.0
+      },
+      "mathematiques": {
+        "total": 2,
+        "correct": 2,
+        "accuracy_percent": 100.0
+      },
+      "python": {
+        "total": 2,
+        "correct": 2,
+        "accuracy_percent": 100.0
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "MGMT-04",
+      "domain": "management",
+      "question": "Quelle phase du PDCA concerne les ajustements ?",
+      "expected_answer": "Act",
+      "predicted_answer": "La phase Act",
+      "score": 0.0,
+      "duration_seconds": 10.38,
+      "error": null
+    },
+    {
+      "id": "PY-02",
+      "domain": "python",
+      "question": "Quel est le resultat de len([10,20,30]) ?",
+      "expected_answer": "3",
+      "predicted_answer": "3",
+      "score": 1.0,
+      "duration_seconds": 4.29,
+      "error": null
+    },
+    {
+      "id": "CYBER-02",
+      "domain": "cybersecurite",
+      "question": "Quel principe protege les donnees contre les modifications non autorisees ?",
+      "expected_answer": "integrite",
+      "predicted_answer": "Principe de l'intégrité",
+      "score": 0.0,
+      "duration_seconds": 3.97,
+      "error": null
+    },
+    {
+      "id": "MATH-07",
+      "domain": "mathematiques",
+      "question": "Calculer la derivee de x^2+3*x.",
+      "expected_answer": "2*x+3",
+      "predicted_answer": "2*x + 3",
+      "score": 1.0,
+      "duration_seconds": 4.45,
+      "error": null
+    },
+    {
+      "id": "ELEC-07",
+      "domain": "genie_electrique",
+      "question": "Calculer P en watts pour R=4 et I=3. Donner uniquement le nombre.",
+      "expected_answer": "36",
+      "predicted_answer": "54",
+      "score": 0.0,
+      "duration_seconds": 4.49,
+      "error": null
+    },
+    {
+      "id": "PY-06",
+      "domain": "python",
+      "question": "Quel est le resultat de max(3,7,5) ?",
+      "expected_answer": "7",
+      "predicted_answer": "7",
+      "score": 1.0,
+      "duration_seconds": 3.88,
+      "error": null
+    },
+    {
+      "id": "MATH-06",
+      "domain": "mathematiques",
+      "question": "Calculer la moyenne de 2, 4 et 6.",
+      "expected_answer": "4",
+      "predicted_answer": "4",
+      "score": 1.0,
+      "duration_seconds": 4.06,
+      "error": null
+    },
+    {
+      "id": "ELEC-10",
+      "domain": "genie_electrique",
+      "question": "Calculer la resistance equivalente en ohms de deux resistances de 20 ohms en parallele.",
+      "expected_answer": "10",
+      "predicted_answer": "40",
+      "score": 0.0,
+      "duration_seconds": 4.04,
+      "error": null
+    },
+    {
+      "id": "CYBER-01",
+      "domain": "cybersecurite",
+      "question": "Quel principe protege les informations contre les acces non autorises ?",
+      "expected_answer": "confidentialite",
+      "predicted_answer": "Le principe de la confidentialité",
+      "score": 0.0,
+      "duration_seconds": 3.37,
+      "error": null
+    },
+    {
+      "id": "MGMT-09",
+      "domain": "management",
+      "question": "Comment appelle-t-on un chemin de duree maximale dans ce reseau ?",
+      "expected_answer": "chemin critique",
+      "predicted_answer": "Chemin critique",
+      "score": 1.0,
+      "duration_seconds": 3.24,
+      "error": null
+    }
+  ]
+}

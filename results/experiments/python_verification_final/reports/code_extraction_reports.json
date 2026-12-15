@@ -1,0 +1,46 @@
+[
+  {
+    "case": "QCM initial incomplet",
+    "extraction": {
+      "status": "missing",
+      "code": null,
+      "source_field": "question",
+      "blocks": [],
+      "explanation": "Aucun bloc Python explicite detecte."
+    }
+  },
+  {
+    "case": "QCM corrige par Reflection Loop",
+    "extraction": {
+      "status": "found",
+      "code": "if note >= 16:\n    print(\"Tres bien\")\nelif note >= 10:\n    print(\"Admis\")\nelse:\n    print(\"Ajourné\")",
+      "source_field": "question",
+      "blocks": [
+        "if note >= 16:\n    print(\"Tres bien\")\nelif note >= 10:\n    print(\"Admis\")\nelse:\n    print(\"Ajourné\")"
+      ],
+      "explanation": "Bloc Python Markdown extrait."
+    }
+  },
+  {
+    "case": "Exercice pratique genere",
+    "extraction": {
+      "status": "found",
+      "code": "total = 0\nfor i in range(2, 11, 2):\n    total += i\nprint(total)",
+      "source_field": "solution_code",
+      "blocks": [
+        "total = 0\nfor i in range(2, 11, 2):\n    total += i\nprint(total)"
+      ],
+      "explanation": "Code brut extrait."
+    }
+  },
+  {
+    "case": "QCM final LangGraph",
+    "extraction": {
+      "status": "missing",
+      "code": null,
+      "source_field": "question",
+      "blocks": [],
+      "explanation": "Aucun bloc Python explicite detecte."
+    }
+  }
+]

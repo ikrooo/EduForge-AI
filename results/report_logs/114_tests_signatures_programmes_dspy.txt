@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_dspy_programs.py::test_signature_inputs PASSED                [  5%]
+tests/test_dspy_programs.py::test_signature_outputs PASSED               [ 11%]
+tests/test_dspy_programs.py::test_direct_program PASSED                  [ 17%]
+tests/test_dspy_programs.py::test_reasoning_program PASSED               [ 23%]
+tests/test_dspy_programs.py::test_invalid_strategy PASSED                [ 29%]
+tests/test_dspy_programs.py::test_example_conversion PASSED              [ 35%]
+tests/test_dspy_programs.py::test_answer_not_in_inputs PASSED            [ 41%]
+tests/test_dspy_programs.py::test_answer_in_labels PASSED                [ 47%]
+tests/test_dspy_programs.py::test_dataset_conversion[train-30] PASSED    [ 52%]
+tests/test_dspy_programs.py::test_dataset_conversion[validation-10] PASSED [ 58%]
+tests/test_dspy_programs.py::test_dataset_conversion[test-10] PASSED     [ 64%]
+tests/test_dspy_programs.py::test_forward_without_llm[direct] PASSED     [ 70%]
+tests/test_dspy_programs.py::test_forward_without_llm[reasoning] PASSED  [ 76%]
+tests/test_dspy_programs.py::test_missing_field PASSED                   [ 82%]
+tests/test_dspy_programs.py::test_empty_field PASSED                     [ 88%]
+tests/test_dspy_programs.py::test_invalid_example PASSED                 [ 94%]
+tests/test_dspy_programs.py::test_original_example_preserved PASSED      [100%]
+
+============================== 17 passed in 1.84s ==============================

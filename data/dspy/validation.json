@@ -1,0 +1,72 @@
+[
+  {
+    "id": "MATH-02",
+    "domain": "mathematiques",
+    "passage": "Pour une equation ax+b=c avec a non nul, la solution est x=(c-b)/a.",
+    "question": "Resoudre 2*x+4=10. Donner uniquement la valeur de x.",
+    "answer": "3"
+  },
+  {
+    "id": "CYBER-10",
+    "domain": "cybersecurite",
+    "passage": "Un correctif de securite permet notamment de corriger une vulnerabilite logicielle.",
+    "question": "Comment appelle-t-on une mise a jour destinee a corriger une vulnerabilite ?",
+    "answer": "correctif de securite"
+  },
+  {
+    "id": "MGMT-02",
+    "domain": "management",
+    "passage": "La phase Do du cycle PDCA correspond a la mise en oeuvre des actions planifiees.",
+    "question": "Quelle phase du PDCA correspond a la mise en oeuvre ?",
+    "answer": "Do"
+  },
+  {
+    "id": "PY-05",
+    "domain": "python",
+    "passage": "La fonction sum retourne la somme des elements numeriques.",
+    "question": "Quel est le resultat de sum([2,4,6]) ?",
+    "answer": "12"
+  },
+  {
+    "id": "MGMT-07",
+    "domain": "management",
+    "passage": "Dans une analyse SWOT, les forces et faiblesses constituent les facteurs internes.",
+    "question": "Les forces et faiblesses sont-elles des facteurs internes ou externes ?",
+    "answer": "internes"
+  },
+  {
+    "id": "MATH-05",
+    "domain": "mathematiques",
+    "passage": "L'identite remarquable (a+b)^2 est egale a a^2+2*a*b+b^2.",
+    "question": "Developper (x+2)^2.",
+    "answer": "x^2+4*x+4"
+  },
+  {
+    "id": "CYBER-05",
+    "domain": "cybersecurite",
+    "passage": "Le phishing utilise des messages frauduleux pour tromper les utilisateurs.",
+    "question": "Comment appelle-t-on cette technique utilisant des messages frauduleux ?",
+    "answer": "phishing"
+  },
+  {
+    "id": "ELEC-01",
+    "domain": "genie_electrique",
+    "passage": "La loi d'Ohm s'ecrit U=R*I, avec U en volts, R en ohms et I en amperes.",
+    "question": "Calculer U en volts pour R=10 et I=2. Donner uniquement le nombre.",
+    "answer": "20"
+  },
+  {
+    "id": "ELEC-08",
+    "domain": "genie_electrique",
+    "passage": "Un onduleur convertit une energie electrique continue en energie alternative.",
+    "question": "Quel convertisseur transforme le courant continu en courant alternatif ?",
+    "answer": "onduleur"
+  },
+  {
+    "id": "PY-09",
+    "domain": "python",
+    "passage": "La methode append ajoute un element a la fin d'une liste.",
+    "question": "Quelle est la longueur de L apres L=[1,2] puis L.append(3) ?",
+    "answer": "3"
+  }
+]

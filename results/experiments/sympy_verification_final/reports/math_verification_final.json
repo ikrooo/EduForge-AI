@@ -1,0 +1,633 @@
+{
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "duration_seconds": 0.2364,
+  "status_counts": {
+    "verified": 6,
+    "incorrect": 3,
+    "ambiguous": 1,
+    "not_verifiable": 1,
+    "requires_human_review": 1
+  },
+  "reports": [
+    {
+      "case": "QCM arithmetique correct",
+      "origin": "controlled_reference",
+      "category": "QCM",
+      "task": {
+        "operation": "calculate",
+        "expression": "2+3*4",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "QCM-7314016d06cf",
+        "question_type": "qcm",
+        "content": {
+          "question": "Calculer la valeur de 2+3*4.",
+          "option_a": "10",
+          "option_b": "14",
+          "option_c": "20",
+          "option_d": "30",
+          "correct_answer": "B",
+          "explanation": "Reference mathematique controlee."
+        },
+        "concept": "variables",
+        "learning_objective": "Expliquer le concept de variables en Python.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_1_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 1,
+        "evidence": "Les variables Une variable est un nom associé à une valeur.",
+        "status": "pending_review"
+      },
+      "expected_status": "verified",
+      "passed": true,
+      "report": {
+        "content_id": "QCM-7314016d06cf",
+        "method": "sympy",
+        "status": "verified",
+        "expected_answer": "14",
+        "computed_answer": "14",
+        "matching_options": [
+          "B"
+        ],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "Une seule proposition correspond au resultat mathematique calcule. Validation pedagogique obligatoire.",
+        "issues": [],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "QCM avec mauvaise reponse",
+      "origin": "controlled_reference",
+      "category": "QCM",
+      "task": {
+        "operation": "calculate",
+        "expression": "2+3*4",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "QCM-7314016d06cf",
+        "question_type": "qcm",
+        "content": {
+          "question": "Calculer la valeur de 2+3*4.",
+          "option_a": "10",
+          "option_b": "14",
+          "option_c": "20",
+          "option_d": "30",
+          "correct_answer": "A",
+          "explanation": "Reference mathematique controlee."
+        },
+        "concept": "variables",
+        "learning_objective": "Expliquer le concept de variables en Python.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_1_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 1,
+        "evidence": "Les variables Une variable est un nom associé à une valeur.",
+        "status": "pending_review"
+      },
+      "expected_status": "incorrect",
+      "passed": true,
+      "report": {
+        "content_id": "QCM-7314016d06cf",
+        "method": "sympy",
+        "status": "incorrect",
+        "expected_answer": "10",
+        "computed_answer": "14",
+        "matching_options": [
+          "B"
+        ],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "La reponse indiquee ne correspond pas au resultat mathematique.",
+        "issues": [
+          {
+            "category": "validation",
+            "severity": "majeure",
+            "message": "Resultat calcule : 14",
+            "line": null
+          }
+        ],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "QCM avec fractions equivalentes",
+      "origin": "controlled_reference",
+      "category": "QCM",
+      "task": {
+        "operation": "calculate",
+        "expression": "1/3+1/6",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "QCM-7314016d06cf",
+        "question_type": "qcm",
+        "content": {
+          "question": "Calculer la somme 1/3+1/6.",
+          "option_a": "1/3",
+          "option_b": "1/2",
+          "option_c": "0.5",
+          "option_d": "2/3",
+          "correct_answer": "B",
+          "explanation": "Reference mathematique controlee."
+        },
+        "concept": "variables",
+        "learning_objective": "Expliquer le concept de variables en Python.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_1_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 1,
+        "evidence": "Les variables Une variable est un nom associé à une valeur.",
+        "status": "pending_review"
+      },
+      "expected_status": "ambiguous",
+      "passed": true,
+      "report": {
+        "content_id": "QCM-7314016d06cf",
+        "method": "sympy",
+        "status": "ambiguous",
+        "expected_answer": "1/2",
+        "computed_answer": "1/2",
+        "matching_options": [
+          "B",
+          "C"
+        ],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "Plusieurs propositions sont mathematiquement equivalentes.",
+        "issues": [
+          {
+            "category": "validation",
+            "severity": "majeure",
+            "message": "Reponses equivalentes : B, C",
+            "line": null
+          }
+        ],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "QCM algebrique",
+      "origin": "controlled_reference",
+      "category": "QCM",
+      "task": {
+        "operation": "simplify",
+        "expression": "(x+1)^2",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "QCM-7314016d06cf",
+        "question_type": "qcm",
+        "content": {
+          "question": "Identifier une expression equivalente a (x+1)^2.",
+          "option_a": "x^2",
+          "option_b": "x^2+2*x+1",
+          "option_c": "x+1",
+          "option_d": "2*x",
+          "correct_answer": "B",
+          "explanation": "Reference mathematique controlee."
+        },
+        "concept": "variables",
+        "learning_objective": "Expliquer le concept de variables en Python.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_1_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 1,
+        "evidence": "Les variables Une variable est un nom associé à une valeur.",
+        "status": "pending_review"
+      },
+      "expected_status": "verified",
+      "passed": true,
+      "report": {
+        "content_id": "QCM-7314016d06cf",
+        "method": "sympy",
+        "status": "verified",
+        "expected_answer": "x^2+2*x+1",
+        "computed_answer": "(x + 1)**2",
+        "matching_options": [
+          "B"
+        ],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "Une seule proposition correspond au resultat mathematique calcule. Validation pedagogique obligatoire.",
+        "issues": [],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "QCM equation quadratique",
+      "origin": "controlled_reference",
+      "category": "QCM",
+      "task": {
+        "operation": "solve",
+        "expression": "x^2-9=0",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "QCM-7314016d06cf",
+        "question_type": "qcm",
+        "content": {
+          "question": "Resoudre dans R l'equation x^2-9=0.",
+          "option_a": "{3}",
+          "option_b": "{3, -3}",
+          "option_c": "{-3}",
+          "option_d": "{0}",
+          "correct_answer": "B",
+          "explanation": "Reference mathematique controlee."
+        },
+        "concept": "variables",
+        "learning_objective": "Expliquer le concept de variables en Python.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_1_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 1,
+        "evidence": "Les variables Une variable est un nom associé à une valeur.",
+        "status": "pending_review"
+      },
+      "expected_status": "verified",
+      "passed": true,
+      "report": {
+        "content_id": "QCM-7314016d06cf",
+        "method": "sympy",
+        "status": "verified",
+        "expected_answer": "{3, -3}",
+        "computed_answer": "{-3, 3}",
+        "matching_options": [
+          "B"
+        ],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "Une seule proposition correspond au resultat mathematique calcule. Validation pedagogique obligatoire.",
+        "issues": [],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "Exercice equation incomplete",
+      "origin": "controlled_reference",
+      "category": "Exercice",
+      "task": {
+        "operation": "solve",
+        "expression": "x^2-9=0",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "EX-11a711b3e5b9",
+        "question_type": "theorique",
+        "content": {
+          "statement": "Resoudre dans R l'equation x^2-9=0.",
+          "expected_answer": "{3}",
+          "explanation": "Reference mathematique controlee.",
+          "solution_code": ""
+        },
+        "concept": "dictionnaire",
+        "learning_objective": "Expliquer le concept d'un dictionnaire.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_4_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 4,
+        "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+        "status": "pending_review"
+      },
+      "expected_status": "incorrect",
+      "passed": true,
+      "report": {
+        "content_id": "EX-11a711b3e5b9",
+        "method": "sympy",
+        "status": "incorrect",
+        "expected_answer": "{3}",
+        "computed_answer": "{-3, 3}",
+        "matching_options": [],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "La reponse attendue differe du resultat mathematique calcule.",
+        "issues": [
+          {
+            "category": "validation",
+            "severity": "majeure",
+            "message": "Reponse attendue : {3} ; Resultat calcule : {-3, 3}",
+            "line": null
+          }
+        ],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "Exercice derivation correcte",
+      "origin": "controlled_reference",
+      "category": "Exercice",
+      "task": {
+        "operation": "differentiate",
+        "expression": "x^3",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "EX-11a711b3e5b9",
+        "question_type": "theorique",
+        "content": {
+          "statement": "Calculer la derivee de la fonction x^3.",
+          "expected_answer": "3*x^2",
+          "explanation": "Reference mathematique controlee.",
+          "solution_code": ""
+        },
+        "concept": "dictionnaire",
+        "learning_objective": "Expliquer le concept d'un dictionnaire.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_4_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 4,
+        "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+        "status": "pending_review"
+      },
+      "expected_status": "verified",
+      "passed": true,
+      "report": {
+        "content_id": "EX-11a711b3e5b9",
+        "method": "sympy",
+        "status": "verified",
+        "expected_answer": "3*x^2",
+        "computed_answer": "3*x**2",
+        "matching_options": [],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "La difference symbolique est nulle. Validation pedagogique obligatoire.",
+        "issues": [],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "Exercice derivation incorrecte",
+      "origin": "controlled_reference",
+      "category": "Exercice",
+      "task": {
+        "operation": "differentiate",
+        "expression": "x^3",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "EX-11a711b3e5b9",
+        "question_type": "theorique",
+        "content": {
+          "statement": "Calculer la derivee de la fonction x^3.",
+          "expected_answer": "2*x",
+          "explanation": "Reference mathematique controlee.",
+          "solution_code": ""
+        },
+        "concept": "dictionnaire",
+        "learning_objective": "Expliquer le concept d'un dictionnaire.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_4_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 4,
+        "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+        "status": "pending_review"
+      },
+      "expected_status": "incorrect",
+      "passed": true,
+      "report": {
+        "content_id": "EX-11a711b3e5b9",
+        "method": "sympy",
+        "status": "incorrect",
+        "expected_answer": "2*x",
+        "computed_answer": "3*x**2",
+        "matching_options": [],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "La reponse attendue differe du resultat mathematique calcule.",
+        "issues": [
+          {
+            "category": "validation",
+            "severity": "majeure",
+            "message": "Reponse attendue : 2*x ; Resultat calcule : 3*x**2",
+            "line": null
+          }
+        ],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "Exercice primitive correcte",
+      "origin": "controlled_reference",
+      "category": "Exercice",
+      "task": {
+        "operation": "integrate",
+        "expression": "2*x",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "EX-11a711b3e5b9",
+        "question_type": "theorique",
+        "content": {
+          "statement": "Determiner la primitive generale de 2*x.",
+          "expected_answer": "x^2+C",
+          "explanation": "Reference mathematique controlee.",
+          "solution_code": ""
+        },
+        "concept": "dictionnaire",
+        "learning_objective": "Expliquer le concept d'un dictionnaire.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_4_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 4,
+        "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+        "status": "pending_review"
+      },
+      "expected_status": "verified",
+      "passed": true,
+      "report": {
+        "content_id": "EX-11a711b3e5b9",
+        "method": "sympy",
+        "status": "verified",
+        "expected_answer": "x^2+C",
+        "computed_answer": "C + x**2",
+        "matching_options": [],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "La difference symbolique est nulle. Validation pedagogique obligatoire.",
+        "issues": [],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "Exercice integrale definie",
+      "origin": "controlled_reference",
+      "category": "Exercice",
+      "task": {
+        "operation": "definite_integral",
+        "expression": "2*x",
+        "variable": "x",
+        "lower": "0",
+        "upper": "2"
+      },
+      "content": {
+        "question_id": "EX-11a711b3e5b9",
+        "question_type": "theorique",
+        "content": {
+          "statement": "Calculer l'integrale de 2*x entre 0 et 2.",
+          "expected_answer": "4",
+          "explanation": "Reference mathematique controlee.",
+          "solution_code": ""
+        },
+        "concept": "dictionnaire",
+        "learning_objective": "Expliquer le concept d'un dictionnaire.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_4_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 4,
+        "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+        "status": "pending_review"
+      },
+      "expected_status": "verified",
+      "passed": true,
+      "report": {
+        "content_id": "EX-11a711b3e5b9",
+        "method": "sympy",
+        "status": "verified",
+        "expected_answer": "4",
+        "computed_answer": "4",
+        "matching_options": [],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "La difference symbolique est nulle. Validation pedagogique obligatoire.",
+        "issues": [],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "Equation avec domaine restreint",
+      "origin": "controlled_reference",
+      "category": "Exercice",
+      "task": {
+        "operation": "solve",
+        "expression": "x/x=1",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "EX-11a711b3e5b9",
+        "question_type": "theorique",
+        "content": {
+          "statement": "Resoudre dans R l'equation x/x=1.",
+          "expected_answer": "Reals",
+          "explanation": "Reference mathematique controlee.",
+          "solution_code": ""
+        },
+        "concept": "dictionnaire",
+        "learning_objective": "Expliquer le concept d'un dictionnaire.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_4_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 4,
+        "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+        "status": "pending_review"
+      },
+      "expected_status": "not_verifiable",
+      "passed": true,
+      "report": {
+        "content_id": "EX-11a711b3e5b9",
+        "method": "sympy",
+        "status": "not_verifiable",
+        "expected_answer": "Reals",
+        "computed_answer": null,
+        "matching_options": [],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "Restrictions possibles du domaine.",
+        "issues": [],
+        "human_validation_required": true
+      }
+    },
+    {
+      "case": "Reponse en langage naturel",
+      "origin": "controlled_reference",
+      "category": "Exercice",
+      "task": {
+        "operation": "calculate",
+        "expression": "2+2",
+        "variable": "x",
+        "lower": null,
+        "upper": null
+      },
+      "content": {
+        "question_id": "EX-11a711b3e5b9",
+        "question_type": "theorique",
+        "content": {
+          "statement": "Calculer la valeur de l'expression 2+2.",
+          "expected_answer": "La reponse est quatre.",
+          "explanation": "Reference mathematique controlee.",
+          "solution_code": ""
+        },
+        "concept": "dictionnaire",
+        "learning_objective": "Expliquer le concept d'un dictionnaire.",
+        "bloom_level": "Comprendre",
+        "difficulty": "Facile",
+        "source_id": "329f3447cdb0_page_4_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 4,
+        "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+        "status": "pending_review"
+      },
+      "expected_status": "requires_human_review",
+      "passed": true,
+      "report": {
+        "content_id": "EX-11a711b3e5b9",
+        "method": "sympy",
+        "status": "requires_human_review",
+        "expected_answer": "La reponse est quatre.",
+        "computed_answer": "4",
+        "matching_options": [],
+        "static_analysis": null,
+        "execution": null,
+        "explanation": "Comparaison mathematique incertaine. invalid syntax (<unknown>, line 1)",
+        "issues": [],
+        "human_validation_required": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_math_verification_isolation.py::test_correct_qcm PASSED       [  5%]
+tests/test_math_verification_isolation.py::test_incorrect_qcm PASSED     [ 11%]
+tests/test_math_verification_isolation.py::test_ambiguous_qcm PASSED     [ 17%]
+tests/test_math_verification_isolation.py::test_correct_exercise PASSED  [ 23%]
+tests/test_math_verification_isolation.py::test_incorrect_exercise PASSED [ 29%]
+tests/test_math_verification_isolation.py::test_equation_exercise PASSED [ 35%]
+tests/test_math_verification_isolation.py::test_restricted_question PASSED [ 41%]
+tests/test_math_verification_isolation.py::test_restricted_answer[x/x] PASSED [ 47%]
+tests/test_math_verification_isolation.py::test_restricted_answer[sqrt(x)] PASSED [ 52%]
+tests/test_math_verification_isolation.py::test_restricted_answer[x^(-2)] PASSED [ 58%]
+tests/test_math_verification_isolation.py::test_restricted_answer[(x^10)^10] PASSED [ 64%]
+tests/test_math_verification_isolation.py::test_restricted_answer[eval('2+2')] PASSED [ 70%]
+tests/test_math_verification_isolation.py::test_timeout PASSED           [ 76%]
+tests/test_math_verification_isolation.py::test_missing_backend PASSED   [ 82%]
+tests/test_math_verification_isolation.py::test_original_content_preserved PASSED [ 88%]
+tests/test_math_verification_isolation.py::test_invalid_input PASSED     [ 94%]
+tests/test_math_verification_isolation.py::test_invalid_timeout PASSED   [100%]
+
+============================= 17 passed in 12.76s ==============================

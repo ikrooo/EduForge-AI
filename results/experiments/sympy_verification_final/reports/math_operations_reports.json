@@ -1,0 +1,86 @@
+[
+  {
+    "operation": "Equation lineaire",
+    "expression": "2*x+4=10",
+    "status": "success",
+    "result": "{3}",
+    "explanation": "Solutions calculees dans R."
+  },
+  {
+    "operation": "Equation quadratique",
+    "expression": "x^2-9=0",
+    "status": "success",
+    "result": "{-3, 3}",
+    "explanation": "Solutions calculees dans R."
+  },
+  {
+    "operation": "Equation sans solution reelle",
+    "expression": "x^2+1=0",
+    "status": "success",
+    "result": "EmptySet",
+    "explanation": "Solutions calculees dans R."
+  },
+  {
+    "operation": "Identite",
+    "expression": "x=x",
+    "status": "success",
+    "result": "Reals",
+    "explanation": "Identite vraie pour tout reel."
+  },
+  {
+    "operation": "Equation cubique",
+    "expression": "x^3=8",
+    "status": "success",
+    "result": "{2}",
+    "explanation": "Solutions calculees dans R."
+  },
+  {
+    "operation": "Derivee polynomiale",
+    "expression": "x^3",
+    "status": "success",
+    "result": "3*x**2",
+    "explanation": "Derivee symbolique calculee."
+  },
+  {
+    "operation": "Derivee trigonometrique",
+    "expression": "sin(x)",
+    "status": "success",
+    "result": "cos(x)",
+    "explanation": "Derivee symbolique calculee."
+  },
+  {
+    "operation": "Primitive",
+    "expression": "2*x",
+    "status": "success",
+    "result": "C + x**2",
+    "explanation": "Primitive avec constante C."
+  },
+  {
+    "operation": "Integrale definie",
+    "expression": "2*x entre 0 et 2",
+    "status": "success",
+    "result": "4",
+    "explanation": "Integrale definie calculee."
+  },
+  {
+    "operation": "Equation a domaine restreint",
+    "expression": "x/x=1",
+    "status": "not_verifiable",
+    "result": null,
+    "explanation": "Restrictions possibles du domaine."
+  },
+  {
+    "operation": "Equation complexe",
+    "expression": "x^5=32",
+    "status": "not_verifiable",
+    "result": null,
+    "explanation": "Degre polynomial trop eleve."
+  },
+  {
+    "operation": "Expression invalide",
+    "expression": "1/0",
+    "status": "invalid",
+    "result": null,
+    "explanation": "Division par zero."
+  }
+]

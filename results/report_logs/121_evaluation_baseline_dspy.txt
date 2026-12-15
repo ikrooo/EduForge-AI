@@ -1,0 +1,182 @@
+=== BASELINE DSPY ===
+Modele : qwen2.5:3b
+Temperature : 0.0
+Ensemble : validation
+Exemples par strategie : 10
+Cache : desactive
+
+=== STRATEGIE DIRECT ===
+
+[DIRECT] 1/10 | MATH-02 | mathematiques
+Question : Resoudre 2*x+4=10. Donner uniquement la valeur de x.
+Attendu  : 3
+Obtenu   : x=3
+Score    : 0.0
+Duree    : 9.19 s
+
+[DIRECT] 2/10 | CYBER-10 | cybersecurite
+Question : Comment appelle-t-on une mise a jour destinee a corriger une vulnerabilite ?
+Attendu  : correctif de securite
+Obtenu   : Correctif de sécurité
+Score    : 1.0
+Duree    : 3.85 s
+
+[DIRECT] 3/10 | MGMT-02 | management
+Question : Quelle phase du PDCA correspond a la mise en oeuvre ?
+Attendu  : Do
+Obtenu   : Do
+Score    : 1.0
+Duree    : 3.48 s
+
+[DIRECT] 4/10 | PY-05 | python
+Question : Quel est le resultat de sum([2,4,6]) ?
+Attendu  : 12
+Obtenu   : 22
+Score    : 0.0
+Duree    : 4.43 s
+
+[DIRECT] 5/10 | MGMT-07 | management
+Question : Les forces et faiblesses sont-elles des facteurs internes ou externes ?
+Attendu  : internes
+Obtenu   : Internes
+Score    : 1.0
+Duree    : 3.74 s
+
+[DIRECT] 6/10 | MATH-05 | mathematiques
+Question : Developper (x+2)^2.
+Attendu  : x^2+4*x+4
+Obtenu   : x^2+4*x+4
+Score    : 1.0
+Duree    : 4.57 s
+
+[DIRECT] 7/10 | CYBER-05 | cybersecurite
+Question : Comment appelle-t-on cette technique utilisant des messages frauduleux ?
+Attendu  : phishing
+Obtenu   : phishing
+Score    : 1.0
+Duree    : 10.86 s
+
+[DIRECT] 8/10 | ELEC-01 | genie_electrique
+Question : Calculer U en volts pour R=10 et I=2. Donner uniquement le nombre.
+Attendu  : 20
+Obtenu   : 20
+Score    : 1.0
+Duree    : 4.79 s
+
+[DIRECT] 9/10 | ELEC-08 | genie_electrique
+Question : Quel convertisseur transforme le courant continu en courant alternatif ?
+Attendu  : onduleur
+Obtenu   : Un onduleur
+Score    : 0.0
+Duree    : 3.48 s
+
+[DIRECT] 10/10 | PY-09 | python
+Question : Quelle est la longueur de L apres L=[1,2] puis L.append(3) ?
+Attendu  : 3
+Obtenu   : 3
+Score    : 1.0
+Duree    : 4.42 s
+
+=== STRATEGIE REASONING ===
+
+[REASONING] 1/10 | MATH-02 | mathematiques
+Question : Resoudre 2*x+4=10. Donner uniquement la valeur de x.
+Attendu  : 3
+Obtenu   : x=3
+Score    : 0.0
+Duree    : 9.25 s
+
+[REASONING] 2/10 | CYBER-10 | cybersecurite
+Question : Comment appelle-t-on une mise a jour destinee a corriger une vulnerabilite ?
+Attendu  : correctif de securite
+Obtenu   : patch
+Score    : 0.0
+Duree    : 7.61 s
+
+[REASONING] 3/10 | MGMT-02 | management
+Question : Quelle phase du PDCA correspond a la mise en oeuvre ?
+Attendu  : Do
+Obtenu   : La phase Do du cycle PDCA correspond à la mise en œuvre des actions planifiées.
+Score    : 0.0
+Duree    : 8.35 s
+
+[REASONING] 4/10 | PY-05 | python
+Question : Quel est le resultat de sum([2,4,6]) ?
+Attendu  : 12
+Obtenu   : 12
+Score    : 1.0
+Duree    : 5.24 s
+
+[REASONING] 5/10 | MGMT-07 | management
+Question : Les forces et faiblesses sont-elles des facteurs internes ou externes ?
+Attendu  : internes
+Obtenu   : Les forces et faiblesses sont des facteurs internes.
+Score    : 0.0
+Duree    : 8.11 s
+
+[REASONING] 6/10 | MATH-05 | mathematiques
+Question : Developper (x+2)^2.
+Attendu  : x^2+4*x+4
+Obtenu   : x^2 + 4x + 4
+Score    : 0.0
+Duree    : 8.47 s
+
+[REASONING] 7/10 | CYBER-05 | cybersecurite
+Question : Comment appelle-t-on cette technique utilisant des messages frauduleux ?
+Attendu  : phishing
+Obtenu   : Phishing
+Score    : 1.0
+Duree    : 6.06 s
+
+[REASONING] 8/10 | ELEC-01 | genie_electrique
+Question : Calculer U en volts pour R=10 et I=2. Donner uniquement le nombre.
+Attendu  : 20
+Obtenu   : 10
+Score    : 0.0
+Duree    : 7.31 s
+
+[REASONING] 9/10 | ELEC-08 | genie_electrique
+Question : Quel convertisseur transforme le courant continu en courant alternatif ?
+Attendu  : onduleur
+Obtenu   : Onduleur
+Score    : 1.0
+Duree    : 8.93 s
+
+[REASONING] 10/10 | PY-09 | python
+Question : Quelle est la longueur de L apres L=[1,2] puis L.append(3) ?
+Attendu  : 3
+Obtenu   : 2
+Score    : 0.0
+Duree    : 9.41 s
+
+=== COMPARAISON FINALE ===
+
+Strategie : direct
+Reponses correctes : 7/10
+Exactitude : 70.0 %
+Erreurs techniques : 0
+Duree totale : 52.81 s
+Duree moyenne : 5.28 s
+
+Resultats par domaine :
+cybersecurite             : 2/2 (100.0 %)
+genie_electrique          : 1/2 (50.0 %)
+management                : 2/2 (100.0 %)
+mathematiques             : 1/2 (50.0 %)
+python                    : 1/2 (50.0 %)
+
+Strategie : reasoning
+Reponses correctes : 3/10
+Exactitude : 30.0 %
+Erreurs techniques : 0
+Duree totale : 78.74 s
+Duree moyenne : 7.87 s
+
+Resultats par domaine :
+cybersecurite             : 1/2 (50.0 %)
+genie_electrique          : 1/2 (50.0 %)
+management                : 0/2 (0.0 %)
+mathematiques             : 0/2 (0.0 %)
+python                    : 1/2 (50.0 %)
+
+Rapport sauvegarde : results/dspy/baseline_comparison.json

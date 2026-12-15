@@ -1,0 +1,83 @@
+=== CALIBRATION AUTOMATIQUE ===
+
+Identifiant : QCM-7314016d06cf
+Concept     : variables
+Bloom       : Comprendre
+Demandee    : Facile
+Estimee     : Facile
+Score       : 19.0 /100
+Conforme    : True
+Facteurs :
+  bloom           : 25
+  reasoning       : 15
+  technical       : 10
+  prerequisites   : 25
+  autonomy        : 20
+Conseil : La difficulte estimee correspond au niveau demande.
+
+Identifiant : QCM-1dfad8555cb8
+Concept     : structures conditionnelles
+Bloom       : Appliquer
+Demandee    : Intermédiaire
+Estimee     : Facile
+Score       : 33.5 /100
+Conforme    : False
+Facteurs :
+  bloom           : 50
+  reasoning       : 40
+  technical       : 25
+  prerequisites   : 10
+  autonomy        : 20
+Conseil : Augmenter la complexite du raisonnement ou l'autonomie demandee.
+
+Identifiant : QCM-7f72b0f7e736
+Concept     : boucle for
+Bloom       : Appliquer
+Demandee    : Difficile
+Estimee     : Intermédiaire
+Score       : 36.5 /100
+Conforme    : False
+Facteurs :
+  bloom           : 50
+  reasoning       : 40
+  technical       : 40
+  prerequisites   : 10
+  autonomy        : 20
+Conseil : Augmenter la complexite du raisonnement ou l'autonomie demandee.
+
+Identifiant : EX-11a711b3e5b9
+Concept     : dictionnaire
+Bloom       : Comprendre
+Demandee    : Facile
+Estimee     : Facile
+Score       : 22.0 /100
+Conforme    : True
+Facteurs :
+  bloom           : 25
+  reasoning       : 15
+  technical       : 10
+  prerequisites   : 25
+  autonomy        : 50
+Conseil : La difficulte estimee correspond au niveau demande.
+
+Identifiant : EX-c4072814c0c3
+Concept     : boucle for
+Bloom       : Appliquer
+Demandee    : Intermédiaire
+Estimee     : Intermédiaire
+Score       : 41.0 /100
+Conforme    : True
+Facteurs :
+  bloom           : 50
+  reasoning       : 50
+  technical       : 25
+  prerequisites   : 10
+  autonomy        : 70
+Conseil : La difficulte estimee correspond au niveau demande.
+
+=== BILAN ===
+Contenus analyses : 5
+Conformes : 3
+Ecarts : 2
+Appels LLM : 0
+Rapport : results/difficulty_real_reports.json

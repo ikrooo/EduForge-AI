@@ -1,0 +1,8 @@
+[OK] Demonstration 1 issue du train
+[OK] Demonstration 2 issue du train
+[OK] Demonstration 3 issue du train
+[OK] Demonstration 4 issue du train
+
+Demonstrations validees : 4
+Appels LLM : 0
+[OK] Programme optimise compatible

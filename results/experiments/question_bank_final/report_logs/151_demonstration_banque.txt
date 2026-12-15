@@ -1,0 +1,47 @@
+=== TABLEAU DE BORD EDUFORGE AI ===
+{
+  "contents": {
+    "approved": 0,
+    "needs_revision": 0,
+    "pending_review": 6,
+    "rejected": 0
+  },
+  "variants": {
+    "approved": 0,
+    "needs_revision": 0,
+    "pending_review": 27,
+    "rejected": 0
+  },
+  "total_items": 33,
+  "approved_items": 0
+}
+
+=== RECHERCHE PEDAGOGIQUE ===
+EX-c4072814c0c3 | boucle for | Intermédiaire
+QCM-7f72b0f7e736 | boucle for | Difficile
+
+=== FILTRE QCM ===
+QCM-1dfad8555cb8 | structures conditionnelles | pending_review
+QCM-7314016d06cf | variables | pending_review
+QCM-7f72b0f7e736 | boucle for | pending_review
+
+=== VARIANTES NUMERIQUES ===
+NUM-V-036ebe679acbf31a
+Enonce : Calculer la puissance thermique en watts pour R=4 ohms et I=5 amperes.
+Correction : 100
+NUM-V-08bdd589ee2b64d6
+Enonce : Resoudre l'equation 2*x + 4 = 48. Donner la valeur de x.
+Correction : 22
+NUM-V-2a53900f06a59048
+Enonce : Calculer la tension en volts pour une resistance de 10 ohms traversee par un courant de 3 amperes.
+Correction : 30
+
+=== BILAN ===
+Total pedagogique : 33
+Contenus approuves : 0
+[OK] Recherche fonctionnelle
+[OK] Filtrage fonctionnel
+[OK] Tableau de bord disponible
+[OK] Base de production non modifiee
+Appels LLM : 0
+Rapport : results/database_management_report.json

@@ -1,0 +1,97 @@
+# EduForge AI — État du projet
+
+## Avancement au 15 décembre 2026
+
+12/18 étapes terminées, soit 66,7 % du plan initial.
+
+| Étape | Fonctionnalité | État |
+|---|---|---|
+| 1 | Environnement | Terminé |
+| 2 | Extraction documentaire | Terminé |
+| 3 | Agent analyste | Terminé |
+| 4 | Agent générateur | Terminé |
+| 5 | Critique et Reflection Loop | Terminé |
+| 6 | LangGraph | Terminé |
+| 7 | Sandbox Python | Terminé |
+| 8 | SymPy | Terminé |
+| 9 | DSPy | Terminé |
+| 10 | Calibration | Terminé |
+| 11 | Variantes | Terminé |
+| 12 | SQLite | Terminé |
+| 13 | React et FastAPI | À réaliser |
+| 14 | Exports pédagogiques | À réaliser |
+| 15 | Psychométrie | À réaliser |
+| 16 | Évaluation et intégration finale | À réaliser |
+| 17 | Rapport | À réaliser |
+| 18 | Présentation | À réaliser |
+
+## Résultats techniques confirmés
+
+- Tests automatisés : 985/985.
+- Durée de la dernière suite : 107,78 s.
+- Contenus originaux : 6.
+- QCM originaux : 3.
+- Exercices originaux : 2.
+- Fiche de révision : 1.
+- Variantes QCM : 9.
+- Variantes numériques : 15.
+- Variantes sémantiques auditées : 3.
+- Total des variantes : 27.
+- Total des contenus candidats : 33.
+- Contenus approuvés par des enseignants : 0.
+
+## Banque SQLite
+
+- Documents : 1.
+- Contenus : 6.
+- Variantes : 27.
+- Rapports de difficulté : 5.
+- Rapports scientifiques enregistrés : 0.
+- Historique de validation : 0.
+- Six tables relationnelles.
+- Sauvegarde et restauration vérifiées.
+
+## Optimisation DSPy
+
+Dataset synthétique de 50 exemples dans cinq domaines.
+
+- Entraînement : 30 exemples.
+- Validation : 10 exemples.
+- Test indépendant : 10 exemples.
+- Validation avant optimisation : 70 %.
+- Validation après optimisation : 90 %.
+- Test avant optimisation : 50 %.
+- Test après optimisation : 90 %.
+
+Ces scores concernent une tâche de questions-réponses
+avec une métrique stricte, et non l'ensemble du système.
+
+## Calibration de la difficulté
+
+- Bloom : 30 %.
+- Raisonnement : 25 %.
+- Complexité technique : 20 %.
+- Prérequis : 15 %.
+- Autonomie : 10 %.
+- Cinq contenus examinés.
+- Trois concordances et deux écarts signalés.
+
+Il s'agit d'une estimation heuristique et non d'une
+mesure psychométrique réalisée auprès des étudiants.
+
+## Variantes sémantiques
+
+- Tentatives : 5.
+- Variantes initialement retenues : 4.
+- Variantes retenues après audit : 3.
+- Variantes rejetées : 2.
+- Durée de génération : 46,61 secondes.
+
+## Critères scientifiques restant à démontrer
+
+- Exactitude des questions après vérification >= 95 %.
+- Comparaison avec des contenus humains.
+- Validation par des enseignants.
+- Mesure du temps gagné.
+- Analyse psychométrique après passation.
+- Généralisation à plusieurs domaines.

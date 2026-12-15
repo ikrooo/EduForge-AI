@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 18 items
+
+tests/test_math_isolation.py::test_isolated_operations[calculate-2+3*4-14] PASSED [  5%]
+tests/test_math_isolation.py::test_isolated_operations[calculate-1/3+1/6-1/2] PASSED [ 11%]
+tests/test_math_isolation.py::test_isolated_operations[simplify-2*x+3*x-5*x] PASSED [ 16%]
+tests/test_math_isolation.py::test_isolated_operations[solve-x^2-9=0-{-3, 3}] PASSED [ 22%]
+tests/test_math_isolation.py::test_isolated_operations[differentiate-x^3-3*x**2] PASSED [ 27%]
+tests/test_math_isolation.py::test_isolated_operations[integrate-2*x-C + x**2] PASSED [ 33%]
+tests/test_math_isolation.py::test_invalid_expressions[1/0] PASSED       [ 38%]
+tests/test_math_isolation.py::test_invalid_expressions[2**10000000] PASSED [ 44%]
+tests/test_math_isolation.py::test_invalid_expressions[unknown] PASSED   [ 50%]
+tests/test_math_isolation.py::test_invalid_expressions[eval('2+2')] PASSED [ 55%]
+tests/test_math_isolation.py::test_invalid_expressions[x.__class__] PASSED [ 61%]
+tests/test_math_isolation.py::test_restricted_domain PASSED              [ 66%]
+tests/test_math_isolation.py::test_timeout PASSED                        [ 72%]
+tests/test_math_isolation.py::test_invalid_timeout[0] PASSED             [ 77%]
+tests/test_math_isolation.py::test_invalid_timeout[-1] PASSED            [ 83%]
+tests/test_math_isolation.py::test_invalid_timeout[11] PASSED            [ 88%]
+tests/test_math_isolation.py::test_original_task_preserved PASSED        [ 94%]
+tests/test_math_isolation.py::test_unsupported_input PASSED              [100%]
+
+============================= 18 passed in 11.11s ==============================

@@ -1,0 +1,77 @@
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 43%]
+........................................................................ [ 54%]
+........................................................................ [ 65%]
+........................................................................ [ 76%]
+........................................................................ [ 87%]
+...FFFFFFFF............................................................. [ 98%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+___________________________ test_automatic_math_qcm ____________________________
+tests/test_scientific_math_integration.py:26: in test_automatic_math_qcm
+    assert report.method == "sympy"
+E   AssertionError: assert 'none' == 'sympy'
+E     
+E     - sympy
+E     + none
+_________________________ test_automatic_math_exercise _________________________
+tests/test_scientific_math_integration.py:37: in test_automatic_math_exercise
+    assert report.method == "sympy"
+E   AssertionError: assert 'none' == 'sympy'
+E     
+E     - sympy
+E     + none
+___________________________ test_incorrect_math_qcm ____________________________
+tests/test_scientific_math_integration.py:48: in test_incorrect_math_qcm
+    assert report.method == "sympy"
+E   AssertionError: assert 'none' == 'sympy'
+E     
+E     - sympy
+E     + none
+___________________________ test_ambiguous_math_qcm ____________________________
+tests/test_scientific_math_integration.py:61: in test_ambiguous_math_qcm
+    assert report.status == "ambiguous"
+E   AssertionError: assert 'not_verifiable' == 'ambiguous'
+E     
+E     - ambiguous
+E     + not_verifiable
+_________________________ test_incorrect_math_exercise _________________________
+tests/test_scientific_math_integration.py:71: in test_incorrect_math_exercise
+    assert report.method == "sympy"
+E   AssertionError: assert 'none' == 'sympy'
+E     
+E     - sympy
+E     + none
+_________________________ test_restricted_math_domain __________________________
+tests/test_scientific_math_integration.py:81: in test_restricted_math_domain
+    assert report.method == "sympy"
+E   AssertionError: assert 'none' == 'sympy'
+E     
+E     - sympy
+E     + none
+___________________________ test_invalid_math_block ____________________________
+tests/test_scientific_math_integration.py:100: in test_invalid_math_block
+    assert report.method == "sympy"
+E   AssertionError: assert 'none' == 'sympy'
+E     
+E     - sympy
+E     + none
+__________________________ test_conflicting_statement __________________________
+tests/test_scientific_math_integration.py:119: in test_conflicting_statement
+    assert report.method == "sympy"
+E   AssertionError: assert 'none' == 'sympy'
+E     
+E     - sympy
+E     + none
+=========================== short test summary info ============================
+FAILED tests/test_scientific_math_integration.py::test_automatic_math_qcm - A...
+FAILED tests/test_scientific_math_integration.py::test_automatic_math_exercise
+FAILED tests/test_scientific_math_integration.py::test_incorrect_math_qcm - A...
+FAILED tests/test_scientific_math_integration.py::test_ambiguous_math_qcm - A...
+FAILED tests/test_scientific_math_integration.py::test_incorrect_math_exercise
+FAILED tests/test_scientific_math_integration.py::test_restricted_math_domain
+FAILED tests/test_scientific_math_integration.py::test_invalid_math_block - A...
+FAILED tests/test_scientific_math_integration.py::test_conflicting_statement
+8 failed, 647 passed in 40.32s

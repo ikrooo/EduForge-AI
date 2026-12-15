@@ -1,0 +1,34 @@
+=================================================================
+    EDUFORGE AI - ENVIRONNEMENT ISOLATION SYMPY
+=================================================================
+
+--- ENVIRONNEMENT ---
+Python : 3.12.3
+Executable : /home/ikram/venvs/eduforge/bin/python
+SymPy : 1.14.0
+CPU disponibles : 8
+
+--- OUTILS D'ISOLATION ---
+[OK] Bubblewrap
+[OK] Prlimit
+[OK] Limitation CPU
+[OK] Limitation memoire
+[OK] Limitation fichiers
+[OK] Multiprocessing spawn
+[OK] Multiprocessing fork
+
+--- CONFIGURATION ENVISAGEE ---
+Temps maximal : 5 secondes
+Temps CPU : 3 secondes
+Memoire maximale : 512 Mio
+Execution dans un processus distinct
+Evaluation dynamique de texte : INTERDITE
+Validation humaine : OBLIGATOIRE
+
+--- BILAN ---
+Controles : 7
+Disponibles : 7
+Appel LLM : NON
+Telechargement : NON
+[OK] Environnement compatible
+=================================================================

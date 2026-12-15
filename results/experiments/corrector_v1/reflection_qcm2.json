@@ -1,0 +1,154 @@
+{
+  "initial_content": {
+    "question_id": "QCM-1dfad8555cb8",
+    "question_type": "qcm",
+    "content": {
+      "question": "Quel est le résultat de l'exécution du programme suivant ?",
+      "option_a": "Tres bien",
+      "option_b": "Admis",
+      "option_c": "Ajourné",
+      "option_d": "Erreur",
+      "correct_answer": "B",
+      "explanation": "Le programme teste la note de l'étudiant. Si la note est supérieure ou égale à 16, il affiche 'Tres bien'. Si la note est supérieure ou égale à 10 mais inférieure à 16, il affiche 'Admis'. Si la note est inférieure à 10, il affiche 'Ajourné'. Pour une note de 14, la condition 'note >= 10 and note <= 16' est vraie, donc le programme affiche 'Admis'."
+    },
+    "concept": "structures conditionnelles",
+    "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+    "bloom_level": "Appliquer",
+    "difficulty": "Intermédiaire",
+    "source_id": "329f3447cdb0_page_2_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 2,
+    "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+    "status": "pending_review"
+  },
+  "final_content": {
+    "question_id": "QCM-1dfad8555cb8",
+    "question_type": "qcm",
+    "content": {
+      "question": "Quel est le résultat de l'exécution du programme suivant ?",
+      "option_a": "Tres bien",
+      "option_b": "Admis",
+      "option_c": "Ajourné",
+      "option_d": "Erreur",
+      "correct_answer": "B",
+      "explanation": "Le programme teste la note de l'étudiant. Si la note est supérieure ou égale à 16, il affiche 'Tres bien'. Si la note est supérieure ou égale à 10 mais inférieure à 16, il affiche 'Admis'. Si la note est inférieure à 10, il affiche 'Ajourné'. Pour une note de 14, la condition 'note >= 10 and note <= 16' est vraie, donc le programme affiche 'Admis'."
+    },
+    "concept": "structures conditionnelles",
+    "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+    "bloom_level": "Appliquer",
+    "difficulty": "Intermédiaire",
+    "source_id": "329f3447cdb0_page_2_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 2,
+    "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+    "status": "pending_review"
+  },
+  "history": [
+    {
+      "iteration": 1,
+      "content": {
+        "question_id": "QCM-1dfad8555cb8",
+        "question_type": "qcm",
+        "content": {
+          "question": "Quel est le résultat de l'exécution du programme suivant ?",
+          "option_a": "Tres bien",
+          "option_b": "Admis",
+          "option_c": "Ajourné",
+          "option_d": "Erreur",
+          "correct_answer": "B",
+          "explanation": "Le programme teste la note de l'étudiant. Si la note est supérieure ou égale à 16, il affiche 'Tres bien'. Si la note est supérieure ou égale à 10 mais inférieure à 16, il affiche 'Admis'. Si la note est inférieure à 10, il affiche 'Ajourné'. Pour une note de 14, la condition 'note >= 10 and note <= 16' est vraie, donc le programme affiche 'Admis'."
+        },
+        "concept": "structures conditionnelles",
+        "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+        "bloom_level": "Appliquer",
+        "difficulty": "Intermédiaire",
+        "source_id": "329f3447cdb0_page_2_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 2,
+        "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+        "status": "pending_review"
+      },
+      "review": {
+        "content_id": "QCM-1dfad8555cb8",
+        "critic_report": {
+          "review_id": "REV-85979090000a",
+          "content_id": "QCM-1dfad8555cb8",
+          "evaluation": {
+            "scores": {
+              "accuracy": 8,
+              "alignment": 9,
+              "completeness": 3,
+              "explanation": 7,
+              "bloom": 8,
+              "difficulty": 8
+            },
+            "issues": [
+              {
+                "criterion": "completeness",
+                "severity": "critique",
+                "description": "La question annonce un element suivant qui est absent de l'enonce.",
+                "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+              },
+              {
+                "criterion": "completeness",
+                "severity": "critique",
+                "description": "Le programme mentionné dans le contenu généré est absent.",
+                "suggestion": "Ajouter le programme complet et les valeurs initiales."
+              }
+            ],
+            "feedback": "Des anomalies ont ete detectees par les controles Python. Le programme mentionné dans le contenu généré est absent. Il est essentiel de fournir le programme complet pour permettre une vérification correcte."
+          },
+          "global_score": 73.0,
+          "decision": "needs_revision",
+          "source_id": "329f3447cdb0_page_2_0",
+          "iteration": 1
+        },
+        "solver_result": {
+          "status": "insufficient_information",
+          "answer": "NONE",
+          "reasoning": "Il manque des informations pour déterminer le résultat de l'exécution du programme. Les options proposées sont subjectives et ne fournissent pas de données suffisantes pour prendre une décision éclairée."
+        },
+        "solver_comparison": "missing_information",
+        "deterministic_issues": [
+          {
+            "criterion": "completeness",
+            "severity": "critique",
+            "description": "La question annonce un element suivant qui est absent de l'enonce.",
+            "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+          }
+        ],
+        "final_issues": [
+          {
+            "criterion": "completeness",
+            "severity": "critique",
+            "description": "La question annonce un element suivant qui est absent de l'enonce.",
+            "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+          },
+          {
+            "criterion": "completeness",
+            "severity": "majeure",
+            "description": "Le solveur ne dispose pas des informations necessaires.",
+            "suggestion": "Completer la question avec toutes les donnees utiles."
+          },
+          {
+            "criterion": "completeness",
+            "severity": "critique",
+            "description": "Le programme mentionné dans le contenu généré est absent.",
+            "suggestion": "Ajouter le programme complet et les valeurs initiales."
+          }
+        ],
+        "decision": "needs_revision",
+        "final_verification_required": true
+      },
+      "correction_error": "Echec de correction : Le contenu n'a pas ete modifie."
+    }
+  ],
+  "evaluations": 1,
+  "corrections": 0,
+  "status": "requires_human_review",
+  "stop_reason": "correction_failed",
+  "final_verification_required": true
+}

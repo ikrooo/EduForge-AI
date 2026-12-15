@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 39 items
+
+tests/test_math_domain_guard.py::test_allowed_expressions[2+3*4] PASSED  [  2%]
+tests/test_math_domain_guard.py::test_allowed_expressions[1/2] PASSED    [  5%]
+tests/test_math_domain_guard.py::test_allowed_expressions[1/3+1/6] PASSED [  7%]
+tests/test_math_domain_guard.py::test_allowed_expressions[0.1+0.2] PASSED [ 10%]
+tests/test_math_domain_guard.py::test_allowed_expressions[2*x+3*x] PASSED [ 12%]
+tests/test_math_domain_guard.py::test_allowed_expressions[(x+1)^2] PASSED [ 15%]
+tests/test_math_domain_guard.py::test_allowed_expressions[x^3] PASSED    [ 17%]
+tests/test_math_domain_guard.py::test_allowed_expressions[x^2-9=0] PASSED [ 20%]
+tests/test_math_domain_guard.py::test_allowed_expressions[x=x] PASSED    [ 23%]
+tests/test_math_domain_guard.py::test_allowed_expressions[sin(x)] PASSED [ 25%]
+tests/test_math_domain_guard.py::test_allowed_expressions[cos(x)] PASSED [ 28%]
+tests/test_math_domain_guard.py::test_allowed_expressions[exp(x)] PASSED [ 30%]
+tests/test_math_domain_guard.py::test_allowed_expressions[x^2+C] PASSED  [ 33%]
+tests/test_math_domain_guard.py::test_allowed_expressions[-3*x] PASSED   [ 35%]
+tests/test_math_domain_guard.py::test_allowed_expressions[2*pi] PASSED   [ 38%]
+tests/test_math_domain_guard.py::test_restricted_expressions[x/x] PASSED [ 41%]
+tests/test_math_domain_guard.py::test_restricted_expressions[1/0] PASSED [ 43%]
+tests/test_math_domain_guard.py::test_restricted_expressions[1/(x+1)] PASSED [ 46%]
+tests/test_math_domain_guard.py::test_restricted_expressions[sqrt(x)] PASSED [ 48%]
+tests/test_math_domain_guard.py::test_restricted_expressions[sqrt(x^2)] PASSED [ 51%]
+tests/test_math_domain_guard.py::test_restricted_expressions[log(x)] PASSED [ 53%]
+tests/test_math_domain_guard.py::test_restricted_expressions[tan(x)] PASSED [ 56%]
+tests/test_math_domain_guard.py::test_restricted_expressions[x^(-2)] PASSED [ 58%]
+tests/test_math_domain_guard.py::test_restricted_expressions[x^(1/2)] PASSED [ 61%]
+tests/test_math_domain_guard.py::test_restricted_expressions[x^11] PASSED [ 64%]
+tests/test_math_domain_guard.py::test_restricted_expressions[(x^10)^10] PASSED [ 66%]
+tests/test_math_domain_guard.py::test_restricted_expressions[((2^10)^10)^10] PASSED [ 69%]
+tests/test_math_domain_guard.py::test_restricted_expressions[2**10000000] PASSED [ 71%]
+tests/test_math_domain_guard.py::test_restricted_expressions[unknown] PASSED [ 74%]
+tests/test_math_domain_guard.py::test_restricted_expressions[x.__class__] PASSED [ 76%]
+tests/test_math_domain_guard.py::test_restricted_expressions[eval('2+2')] PASSED [ 79%]
+tests/test_math_domain_guard.py::test_restricted_expressions[x[0]] PASSED [ 82%]
+tests/test_math_domain_guard.py::test_restricted_expressions[[1,2,3]] PASSED [ 84%]
+tests/test_math_domain_guard.py::test_restricted_expressions[x=2=3] PASSED [ 87%]
+tests/test_math_domain_guard.py::test_restricted_expressions[] PASSED    [ 89%]
+tests/test_math_domain_guard.py::test_restricted_expressions[1000001] PASSED [ 92%]
+tests/test_math_domain_guard.py::test_restricted_expressions[expression21] PASSED [ 94%]
+tests/test_math_domain_guard.py::test_invalid_input PASSED               [ 97%]
+tests/test_math_domain_guard.py::test_result_explanation PASSED          [100%]
+
+============================== 39 passed in 0.92s ==============================

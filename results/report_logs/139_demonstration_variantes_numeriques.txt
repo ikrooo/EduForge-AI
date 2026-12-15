@@ -1,0 +1,129 @@
+=== VARIANTES NUMERIQUES ===
+
+=== MODELE : linear_equation ===
+Domaine : mathematiques
+
+Identifiant : NUM-V-c3b951e3fba45ddc
+Enonce : Resoudre l'equation 3*x + 6 = 24. Donner la valeur de x.
+Parametres : {'a': 3, 'b': 6, 'c': 24}
+Calcul : (24-6)/3
+Correction : 6
+Statut : pending_review
+
+Identifiant : NUM-V-08bdd589ee2b64d6
+Enonce : Resoudre l'equation 2*x + 4 = 48. Donner la valeur de x.
+Parametres : {'a': 2, 'b': 4, 'c': 48}
+Calcul : (48-4)/2
+Correction : 22
+Statut : pending_review
+
+Identifiant : NUM-V-acb1d8a2fb9e548f
+Enonce : Resoudre l'equation 4*x + 8 = 24. Donner la valeur de x.
+Parametres : {'a': 4, 'b': 8, 'c': 24}
+Calcul : (24-8)/4
+Correction : 4
+Statut : pending_review
+
+=== MODELE : ohm_law ===
+Domaine : genie_electrique
+
+Identifiant : NUM-V-e60bd92835ccc54c
+Enonce : Calculer la tension en volts pour une resistance de 10 ohms traversee par un courant de 5 amperes.
+Parametres : {'r': 10, 'i': 5}
+Calcul : 10*5
+Correction : 50
+Statut : pending_review
+
+Identifiant : NUM-V-8586d86d669735cc
+Enonce : Calculer la tension en volts pour une resistance de 15 ohms traversee par un courant de 3 amperes.
+Parametres : {'r': 15, 'i': 3}
+Calcul : 15*3
+Correction : 45
+Statut : pending_review
+
+Identifiant : NUM-V-2a53900f06a59048
+Enonce : Calculer la tension en volts pour une resistance de 10 ohms traversee par un courant de 3 amperes.
+Parametres : {'r': 10, 'i': 3}
+Calcul : 10*3
+Correction : 30
+Statut : pending_review
+
+=== MODELE : joule_effect ===
+Domaine : genie_electrique
+
+Identifiant : NUM-V-036ebe679acbf31a
+Enonce : Calculer la puissance thermique en watts pour R=4 ohms et I=5 amperes.
+Parametres : {'r': 4, 'i': 5}
+Calcul : 4*5**2
+Correction : 100
+Statut : pending_review
+
+Identifiant : NUM-V-5b00ea16647fdc40
+Enonce : Calculer la puissance thermique en watts pour R=6 ohms et I=3 amperes.
+Parametres : {'r': 6, 'i': 3}
+Calcul : 6*3**2
+Correction : 54
+Statut : pending_review
+
+Identifiant : NUM-V-3f1b831f789377af
+Enonce : Calculer la puissance thermique en watts pour R=4 ohms et I=3 amperes.
+Parametres : {'r': 4, 'i': 3}
+Calcul : 4*3**2
+Correction : 36
+Statut : pending_review
+
+=== MODELE : python_sum ===
+Domaine : python
+
+Identifiant : NUM-V-59b5662ed65af487
+Enonce : Quel est le resultat de sum([2, 6, 12]) en Python ?
+Parametres : {'a': 2, 'b': 6, 'c': 12}
+Calcul : 2+6+12
+Correction : 20
+Statut : pending_review
+
+Identifiant : NUM-V-b8d162bf79baa865
+Enonce : Quel est le resultat de sum([2, 7, 10]) en Python ?
+Parametres : {'a': 2, 'b': 7, 'c': 10}
+Calcul : 2+7+10
+Correction : 19
+Statut : pending_review
+
+Identifiant : NUM-V-c2a3ab98e1f82ec3
+Enonce : Quel est le resultat de sum([1, 6, 12]) en Python ?
+Parametres : {'a': 1, 'b': 6, 'c': 12}
+Calcul : 1+6+12
+Correction : 19
+Statut : pending_review
+
+=== MODELE : revenue ===
+Domaine : management
+
+Identifiant : NUM-V-a984044378d3e4ec
+Enonce : Une entreprise vend 20 produits au prix unitaire de 100 MAD. Calculer son chiffre d'affaires en MAD.
+Parametres : {'q': 20, 'p': 100}
+Calcul : 20*100
+Correction : 2000
+Statut : pending_review
+
+Identifiant : NUM-V-daba6f2b52a770ef
+Enonce : Une entreprise vend 30 produits au prix unitaire de 50 MAD. Calculer son chiffre d'affaires en MAD.
+Parametres : {'q': 30, 'p': 50}
+Calcul : 30*50
+Correction : 1500
+Statut : pending_review
+
+Identifiant : NUM-V-e9081bbe66a05f8f
+Enonce : Une entreprise vend 20 produits au prix unitaire de 50 MAD. Calculer son chiffre d'affaires en MAD.
+Parametres : {'q': 20, 'p': 50}
+Calcul : 20*50
+Correction : 1000
+Statut : pending_review
+
+=== BILAN ===
+Modeles : 5
+Variantes generees : 15
+Corrections calculees : 15
+Identifiants uniques : 15
+Appels LLM : 0
+Rapport : results/numeric_variants_report.json

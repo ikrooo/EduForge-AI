@@ -1,0 +1,40 @@
+{
+  "course": "cours_test_python.pdf",
+  "analyzed_chunks": 3,
+  "concepts": [
+    "variable",
+    "structures conditionnelles",
+    "boucle for"
+  ],
+  "objectives": [
+    {
+      "objective": "Définir ce qu'est une variable en Python.",
+      "concept": "variable",
+      "bloom_level": "Comprendre",
+      "source_id": "21b9b1b3aa1b_page_1_0",
+      "evidence": "Une variable permet de stocker une valeur."
+    },
+    {
+      "objective": "Décrire les composants d'une structure conditionnelle.",
+      "concept": "structures conditionnelles",
+      "bloom_level": "Comprendre",
+      "source_id": "21b9b1b3aa1b_page_2_0",
+      "evidence": "La structure if permet de tester une condition. else execute un bloc alternatif. elif permet de tester une autre condition."
+    },
+    {
+      "objective": "Définir ce qu'est une boucle for",
+      "concept": "boucle for",
+      "bloom_level": "Comprendre",
+      "source_id": "21b9b1b3aa1b_page_3_0",
+      "evidence": "La boucle for parcourt une sequence."
+    }
+  ],
+  "section_titles": [
+    "variable",
+    "structures conditionnelles",
+    "boucle for"
+  ],
+  "summary": "Définir ce qu'est une variable en Python.\nDécrire les composants d'une structure conditionnelle.\nDéfinir ce qu'est une boucle for",
+  "duration_seconds": 22.44,
+  "source_coverage": 1.0
+}

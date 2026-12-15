@@ -1,0 +1,47 @@
+=== VARIANTES SEMANTIQUES REELLES ===
+
+Original : QCM-7314016d06cf
+Concept : variables
+Enonce original : Quel est le rôle principal d'une variable en Python ?
+Variante : SEM-V-d56a2a9df589050b
+Nouvel enonce : Quelle est la fonction principale d'une variable dans le langage de programmation Python ?
+Difficulte : Facile
+[OK] Controles structurels valides
+
+Original : QCM-1dfad8555cb8
+Concept : structures conditionnelles
+Enonce original : Quel est le résultat de l'exécution du programme suivant ?
+Variante : SEM-V-caa2a3f8f5dfea84
+Nouvel enonce : Quel est le résultat de l'exécution du programme suivant ? 
+{program_code}
+Difficulte : Facile
+[OK] Controles structurels valides
+
+Original : QCM-7f72b0f7e736
+Concept : boucle for
+Enonce original : Quel est le résultat de l'exécution du code suivant ?
+for i in range(1, 6): print(i)
+[REFUSE] ValueError Reformulation identique.
+
+Original : EX-11a711b3e5b9
+Concept : dictionnaire
+Enonce original : Explicitez la différence entre les listes, les tuples et les dictionnaires en Python. Quelle structure choisiriez-vous pour une fiche d'étudiant contenant son nom, son âge et ses notes ?
+Variante : SEM-V-9cb495988912b158
+Nouvel enonce : Quelles sont les principales différences entre les listes, les tuples et les dictionnaires en Python ? Pour quelle structure choisiriez-vous pour stocker les informations d'un étudiant, à savoir son nom, son âge et ses notes ?
+Difficulte : Facile
+[OK] Controles structurels valides
+
+Original : EX-c4072814c0c3
+Concept : boucle for
+Enonce original : Ecrire un programme Python qui calcule la somme des entiers pairs de 2 à 10 inclus.
+Variante : SEM-V-c972cffbf8235f44
+Nouvel enonce : Écrire un programme Python qui calcule la somme des entiers pairs entre 2 et 10, inclus.
+Difficulte : Intermédiaire
+[OK] Controles structurels valides
+
+=== BILAN ===
+Tentatives : 5
+Variantes retenues : 4
+Variantes refusees : 1
+Duree totale : 46.61 s
+Rapport : results/semantic_variants_report.json

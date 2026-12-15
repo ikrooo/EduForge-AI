@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 44 items
+
+tests/test_difficulty_calibrator.py::test_weights PASSED                 [  2%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[M\xe9moriser-10] PASSED [  4%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[Comprendre-25] PASSED [  6%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[Appliquer-50] PASSED [  9%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[Analyser-70] PASSED [ 11%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[\xc9valuer-85] PASSED [ 13%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[Cr\xe9er-100] PASSED [ 15%]
+tests/test_difficulty_calibrator.py::test_thresholds[0-Facile] PASSED    [ 18%]
+tests/test_difficulty_calibrator.py::test_thresholds[34.99-Facile] PASSED [ 20%]
+tests/test_difficulty_calibrator.py::test_thresholds[35-Interm\xe9diaire] PASSED [ 22%]
+tests/test_difficulty_calibrator.py::test_thresholds[49-Interm\xe9diaire] PASSED [ 25%]
+tests/test_difficulty_calibrator.py::test_thresholds[69.99-Interm\xe9diaire] PASSED [ 27%]
+tests/test_difficulty_calibrator.py::test_thresholds[70-Difficile] PASSED [ 29%]
+tests/test_difficulty_calibrator.py::test_thresholds[100-Difficile] PASSED [ 31%]
+tests/test_difficulty_calibrator.py::test_invalid_numeric_scores[-1] PASSED [ 34%]
+tests/test_difficulty_calibrator.py::test_invalid_numeric_scores[101] PASSED [ 36%]
+tests/test_difficulty_calibrator.py::test_invalid_numeric_scores[nan] PASSED [ 38%]
+tests/test_difficulty_calibrator.py::test_invalid_numeric_scores[inf] PASSED [ 40%]
+tests/test_difficulty_calibrator.py::test_invalid_score_types[True] PASSED [ 43%]
+tests/test_difficulty_calibrator.py::test_invalid_score_types[50] PASSED [ 45%]
+tests/test_difficulty_calibrator.py::test_invalid_score_types[None] PASSED [ 47%]
+tests/test_difficulty_calibrator.py::test_unknown_bloom PASSED           [ 50%]
+tests/test_difficulty_calibrator.py::test_weighted_calculation PASSED    [ 52%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[20-Facile-Facile-0] PASSED [ 54%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[50-Interm\xe9diaire-Interm\xe9diaire-0] PASSED [ 56%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[90-Difficile-Difficile-0] PASSED [ 59%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[90-Facile-Difficile-2] PASSED [ 61%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[20-Difficile-Facile--2] PASSED [ 63%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[50-Facile-Interm\xe9diaire-1] PASSED [ 65%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[50-Difficile-Interm\xe9diaire--1] PASSED [ 68%]
+tests/test_difficulty_calibrator.py::test_invalid_factor PASSED          [ 70%]
+tests/test_difficulty_calibrator.py::test_invalid_requested_level PASSED [ 72%]
+tests/test_difficulty_calibrator.py::test_serialization PASSED           [ 75%]
+tests/test_difficulty_estimator.py::test_pattern_count PASSED            [ 77%]
+tests/test_difficulty_estimator.py::test_qcm_factors PASSED              [ 79%]
+tests/test_difficulty_estimator.py::test_exercise_factors PASSED         [ 81%]
+tests/test_difficulty_estimator.py::test_qcm_report PASSED               [ 84%]
+tests/test_difficulty_estimator.py::test_exercise_report PASSED          [ 86%]
+tests/test_difficulty_estimator.py::test_deterministic_estimation PASSED [ 88%]
+tests/test_difficulty_estimator.py::test_requested_level_independent PASSED [ 90%]
+tests/test_difficulty_estimator.py::test_original_preserved PASSED       [ 93%]
+tests/test_difficulty_estimator.py::test_unsupported_content PASSED      [ 95%]
+tests/test_difficulty_estimator.py::test_report_serialization PASSED     [ 97%]
+tests/test_difficulty_estimator.py::test_complex_reasoning PASSED        [100%]
+
+============================== 44 passed in 1.22s ==============================

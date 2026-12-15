@@ -1,0 +1,53 @@
+{
+  "course": "cours_test_python.pdf",
+  "analyzed_chunks": 3,
+  "concepts": [
+    "{'chunk_id': '21b9b1b3aa1b_page_1_0', 'evidence': 'Python est un langage de programmation interprete. Une variable permet de stocker une valeur. Les types principaux sont int, float, str et bool.', 'objectifs': [{'objectif': 'Identifier les types de variables en Python', 'niveau_bloom': 'Comprendre'}, {'objectif': 'Comprendre la notion de langage de programmation', 'niveau_bloom': 'Comprendre'}], 'result': 'Le passage introduit Python comme un langage de programmation interprété et explique les types de variables en Python.'}",
+    "{'chunk_id': '21b9b1b3aa1b_page_2_0', 'evidence': 'La structure if permet de tester une condition. else execute un bloc alternatif. elif permet de tester une autre condition.', 'objectifs': [{'objectif': 'Comparer les structures conditionnelles if, else et elif', 'niveau_bloom': 'Analyser'}, {'objectif': 'Examiner la structure de la structure conditionnelle if', 'niveau_bloom': 'Analyser'}], 'result': 'Le passage compare et examine les structures conditionnelles if, else et elif en Python.'}",
+    "{\"chunk_id\": \"21b9b1b3aa1b_page_3_0\", \"text\": \"Les boucles La boucle for parcourt une sequence. La boucle while se repete tant que sa condition est vraie. range(5) produit les entiers de 0 a 4.\", \"objectives\": [{\"id\": \"1\", \"text\": \"Utiliser la fonction range() pour générer une séquence d'entiers\", \"bloom\": \"Appliquer\"}, {\"id\": \"2\", \"text\": \"Comprendre la différence entre les boucles for et while\", \"bloom\": \"Analyser\"}], \"evidence\": \"Les boucles La boucle for parcourt une sequence. La boucle while se repete tant que sa condition est vraie. range(5) produit les entiers de 0 a 4.\"}"
+  ],
+  "objectives": [
+    {
+      "objective": "Identifier les types de variables en Python",
+      "concept": "Comprendre",
+      "bloom_level": "Comprendre",
+      "source_id": "21b9b1b3aa1b_page_1_0",
+      "evidence": "Python est un langage de programmation interprete. Une variable permet de stocker une valeur. Les types principaux sont int, float, str et bool."
+    },
+    {
+      "objective": "Comparer les structures conditionnelles if, else et elif",
+      "concept": "Analyser",
+      "bloom_level": "Analyser",
+      "source_id": "21b9b1b3aa1b_page_2_0",
+      "evidence": "La structure if permet de tester une condition. else execute un bloc alternatif. elif permet de tester une autre condition."
+    },
+    {
+      "objective": "Examiner la structure de la structure conditionnelle if",
+      "concept": "Analyser",
+      "bloom_level": "Analyser",
+      "source_id": "21b9b1b3aa1b_page_2_0",
+      "evidence": "La structure if permet de tester une condition. else execute un bloc alternatif. elif permet de tester une autre condition."
+    },
+    {
+      "objective": "Utiliser la fonction range() pour générer une séquence d'entiers",
+      "concept": "12b9b1b3aa1b_page_3_0",
+      "bloom_level": "Appliquer",
+      "source_id": "21b9b1b3aa1b_page_3_0",
+      "evidence": "Les boucles La boucle for parcourt une sequence. La boucle while se repete tant que sa condition est vraie. range(5) produit les entiers de 0 a 4."
+    },
+    {
+      "objective": "Comprendre la différence entre les boucles for et while",
+      "concept": "21b9b1b3aa1b_page_3_0",
+      "bloom_level": "Analyser",
+      "source_id": "21b9b1b3aa1b_page_3_0",
+      "evidence": "Les boucles La boucle for parcourt une sequence. La boucle while se repete tant que sa condition est vraie. range(5) produit les entiers de 0 a 4."
+    }
+  ],
+  "section_titles": [
+    "Analyse des passages du support pédagogique",
+    "Analyse des passages"
+  ],
+  "summary": "Le premier passage introduit les types de variables en Python, tandis que le second compare et examine les structures conditionnelles if, else et elif.\nLe passage explique les boucles for et while ainsi que la fonction range() pour générer une séquence d'entiers. Il met en évidence la différence entre les deux boucles et la manière de générer une séquence d'entiers avec range().",
+  "duration_seconds": 171.97,
+  "source_coverage": 1.0
+}

@@ -1,0 +1,84 @@
+# Limites connues et améliorations prioritaires
+
+## Extraction documentaire
+
+- PDF textuels et PPTX pris en charge.
+- OCR des documents scannés non implémenté.
+- Compréhension des figures et diagrammes non garantie.
+- Préservation de l'indentation du code à améliorer.
+
+## Génération et critique
+
+- Les LLM peuvent produire des réponses incorrectes.
+- Le critique peut accepter un contenu imparfait.
+- Certaines questions restent en attente de révision.
+- Détecter les programmes annoncés mais absents.
+- Renforcer la détection des placeholders.
+- Contrôler les formulations ambiguës et les doublons
+  de réponses sur le plan sémantique.
+
+## Vérification scientifique
+
+- Le sandbox Python utilise Bubblewrap sous Linux.
+- Aucun repli vers une exécution non isolée.
+- La sécurité du sandbox n'est pas certifiée.
+- SymPy traite un sous-ensemble contrôlé d'expressions.
+- Le processus SymPy possède des limites de ressources,
+  mais ne constitue pas une isolation réseau et fichiers.
+- Les calculs physiques et les unités ne sont pas
+  systématiquement vérifiés.
+- Vérifier l'intention réelle des QCM contenant du code.
+- Ne pas confondre cohérence d'une solution et
+  exactitude pédagogique complète.
+
+## Optimisation DSPy
+
+- Dataset expérimental synthétique de petite taille.
+- Pas de réentraînement des poids du LLM.
+- Métrique stricte pouvant refuser des synonymes.
+- Service optimisé indépendant du workflow principal.
+
+## Calibration
+
+- Pondérations et seuils heuristiques.
+- Dépendance au niveau de Bloom déclaré.
+- Estimation lexicale de la difficulté.
+- Validation empirique auprès des étudiants absente.
+
+## Variantes
+
+- Équivalence sémantique non démontrée formellement.
+- Équivalence psychométrique non mesurée.
+- Risque de conserver les erreurs du contenu original.
+- Certaines variantes numériques ont la même réponse.
+- Modèles numériques prédéfinis.
+- Validation humaine nécessaire.
+
+## SQLite
+
+- Authentification et autorisations à implémenter.
+- Identité du validateur actuellement déclarative.
+- Rapports scientifiques à intégrer.
+- Identifier les documents par leur empreinte réelle.
+- Empêcher la réutilisation de rapports obsolètes.
+- Harmoniser le statut SQL avec les données affichées.
+- Ne pas considérer les 33 contenus comme approuvés.
+
+## Évaluation
+
+- Les 985 tests ne prouvent pas une exactitude de 95 %.
+- L'évaluation humaine reste à réaliser.
+- La comparaison IA/humains reste à réaliser.
+- Le temps gagné reste à mesurer.
+- Les supports synthétiques doivent être identifiés.
+- Aucun résultat d'étudiant ne doit être inventé.
+
+## Priorités d'intégration
+
+1. Backend fonctionnel et sécurisé.
+2. Connexion des modules existants.
+3. Interface graphique.
+4. Exports obligatoires.
+5. Analyse psychométrique.
+6. Évaluation scientifique finale.
+7. Documentation et soutenance.

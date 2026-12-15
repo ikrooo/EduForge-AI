@@ -1,0 +1,32 @@
+# IA generative et agentique
+ollama
+langchain
+langchain-ollama
+langgraph
+dspy
+
+# Extraction des supports pedagogiques
+pymupdf
+python-pptx
+
+# Validation et configuration
+pydantic
+python-dotenv
+requests
+
+# Verification mathematique
+sympy
+
+# Interface utilisateur
+streamlit
+plotly
+
+# Export des documents
+python-docx
+
+# Analyse psychometrique
+pandas
+numpy
+
+# Tests
+pytest

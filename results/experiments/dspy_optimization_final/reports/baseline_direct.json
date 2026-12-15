@@ -1,0 +1,145 @@
+{
+  "strategy": "direct",
+  "split": "validation",
+  "planned_examples": 10,
+  "completed_examples": 10,
+  "complete": true,
+  "summary": {
+    "total": 10,
+    "correct": 7,
+    "incorrect": 3,
+    "errors": 0,
+    "accuracy_percent": 70.0,
+    "total_duration_seconds": 52.81,
+    "average_duration_seconds": 5.28,
+    "by_domain": {
+      "cybersecurite": {
+        "total": 2,
+        "correct": 2,
+        "accuracy_percent": 100.0
+      },
+      "genie_electrique": {
+        "total": 2,
+        "correct": 1,
+        "accuracy_percent": 50.0
+      },
+      "management": {
+        "total": 2,
+        "correct": 2,
+        "accuracy_percent": 100.0
+      },
+      "mathematiques": {
+        "total": 2,
+        "correct": 1,
+        "accuracy_percent": 50.0
+      },
+      "python": {
+        "total": 2,
+        "correct": 1,
+        "accuracy_percent": 50.0
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "MATH-02",
+      "domain": "mathematiques",
+      "question": "Resoudre 2*x+4=10. Donner uniquement la valeur de x.",
+      "expected_answer": "3",
+      "predicted_answer": "x=3",
+      "score": 0.0,
+      "duration_seconds": 9.19,
+      "error": null
+    },
+    {
+      "id": "CYBER-10",
+      "domain": "cybersecurite",
+      "question": "Comment appelle-t-on une mise a jour destinee a corriger une vulnerabilite ?",
+      "expected_answer": "correctif de securite",
+      "predicted_answer": "Correctif de sécurité",
+      "score": 1.0,
+      "duration_seconds": 3.85,
+      "error": null
+    },
+    {
+      "id": "MGMT-02",
+      "domain": "management",
+      "question": "Quelle phase du PDCA correspond a la mise en oeuvre ?",
+      "expected_answer": "Do",
+      "predicted_answer": "Do",
+      "score": 1.0,
+      "duration_seconds": 3.48,
+      "error": null
+    },
+    {
+      "id": "PY-05",
+      "domain": "python",
+      "question": "Quel est le resultat de sum([2,4,6]) ?",
+      "expected_answer": "12",
+      "predicted_answer": "22",
+      "score": 0.0,
+      "duration_seconds": 4.43,
+      "error": null
+    },
+    {
+      "id": "MGMT-07",
+      "domain": "management",
+      "question": "Les forces et faiblesses sont-elles des facteurs internes ou externes ?",
+      "expected_answer": "internes",
+      "predicted_answer": "Internes",
+      "score": 1.0,
+      "duration_seconds": 3.74,
+      "error": null
+    },
+    {
+      "id": "MATH-05",
+      "domain": "mathematiques",
+      "question": "Developper (x+2)^2.",
+      "expected_answer": "x^2+4*x+4",
+      "predicted_answer": "x^2+4*x+4",
+      "score": 1.0,
+      "duration_seconds": 4.57,
+      "error": null
+    },
+    {
+      "id": "CYBER-05",
+      "domain": "cybersecurite",
+      "question": "Comment appelle-t-on cette technique utilisant des messages frauduleux ?",
+      "expected_answer": "phishing",
+      "predicted_answer": "phishing",
+      "score": 1.0,
+      "duration_seconds": 10.86,
+      "error": null
+    },
+    {
+      "id": "ELEC-01",
+      "domain": "genie_electrique",
+      "question": "Calculer U en volts pour R=10 et I=2. Donner uniquement le nombre.",
+      "expected_answer": "20",
+      "predicted_answer": "20",
+      "score": 1.0,
+      "duration_seconds": 4.79,
+      "error": null
+    },
+    {
+      "id": "ELEC-08",
+      "domain": "genie_electrique",
+      "question": "Quel convertisseur transforme le courant continu en courant alternatif ?",
+      "expected_answer": "onduleur",
+      "predicted_answer": "Un onduleur",
+      "score": 0.0,
+      "duration_seconds": 3.48,
+      "error": null
+    },
+    {
+      "id": "PY-09",
+      "domain": "python",
+      "question": "Quelle est la longueur de L apres L=[1,2] puis L.append(3) ?",
+      "expected_answer": "3",
+      "predicted_answer": "3",
+      "score": 1.0,
+      "duration_seconds": 4.42,
+      "error": null
+    }
+  ]
+}

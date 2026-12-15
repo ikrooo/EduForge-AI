@@ -1,0 +1,739 @@
+{
+  "duration_seconds": 489.11,
+  "simulation": false,
+  "workflow": {
+    "document_path": "data/courses/cours_reel.pdf",
+    "content_type": "qcm",
+    "difficulty": "Intermédiaire",
+    "objective_index": 1,
+    "max_corrections": 2,
+    "document": {
+      "filename": "cours_reel.pdf",
+      "format": "PDF",
+      "section_count": 7,
+      "word_count": 1474,
+      "sections": [
+        {
+          "source": "cours_reel.pdf",
+          "type": "page",
+          "number": 1,
+          "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 01. Variables et types\n\n Fondamentaux de Python 3 | Niveau débutant | Support original généré pour EduForge AI, non\n fourni par un enseignant.\n\n Objectif : Identifier les types de base, affecter une valeur et effectuer des conversions simples.\n\n 1. Les variables\n\n Une variable est un nom associé à une valeur. En Python, le type dépend de la valeur affectée. Le\n signe = réalise une affectation, tandis que == teste une égalité. Les noms sont sensibles à la casse\n et ne peuvent pas commencer par un chiffre.\n\n age = 20\n nom = \"Sara\"\n prix = 12.5\n actif = True\n\n 2. Les types fondamentaux\n\n int représente les entiers, float les nombres à virgule flottante, str les chaînes de caractères et bool\n les valeurs True ou False. La fonction type() permet de connaître le type d’une valeur.\n\n print(type(age)) # <class 'int'>\n print(int(\"12\") + 3) # 15\n\n 3. Entrées et sorties\n\n print() affiche une valeur. input() renvoie toujours une chaîne de caractères ; une conversion est\n donc nécessaire avant un calcul numérique.\n\n note = float(input(\"Note : \"))\n print(note + 1)\n\n À retenir\n\n Une conversion incompatible, par exemple int(\"abc\"), provoque une ValueError. Une chaîne\n numérique et un entier ne peuvent pas être additionnés directement.\n\nEduForge AI | Cours de test - Python 3 1"
+        },
+        {
+          "source": "cours_reel.pdf",
+          "type": "page",
+          "number": 2,
+          "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 02. Opérateurs et conditions\n\n Objectif : Calculer une expression, distinguer les opérateurs et écrire une décision conditionnelle.\n\n 1. Opérateurs arithmétiques\n\n Les opérateurs +, -, * et / réalisent les opérations usuelles. // effectue une division entière par\n plancher, % donne le reste et ** réalise une puissance. Les parenthèses permettent de fixer la\n priorité.\n\n print(17 // 5) # 3\n print(17 % 5) # 2\n print(2 ** 3) # 8\n\n 2. Comparaisons et logique\n\n Les comparaisons ==, !=, <, >, <= et >= produisent des booléens. and exige que les deux conditions\n soient vraies ; or exige au moins une condition vraie ; not inverse une valeur logique.\n\n note = 14\n print(note >= 10 and note <= 20) # True\n\n 3. Structures conditionnelles\n\n if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes\n sont fausses. else couvre les autres cas. L’indentation délimite les blocs.\n\n if note >= 16:\n print(\"Tres bien\")\n elif note >= 10:\n print(\"Admis\")\n else:\n print(\"Ajourné\")\n\n Exemple\n\n Pour une note de 14, le programme affiche Admis. Pour une note de 8, il affiche Ajourné. Une seule\n branche de cette structure est exécutée.\n\nEduForge AI | Cours de test - Python 3 2"
+        },
+        {
+          "source": "cours_reel.pdf",
+          "type": "page",
+          "number": 3,
+          "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 03. Boucles et itérations\n\n Objectif : Utiliser for et while, interpréter range() et calculer une somme.\n\n 1. La boucle for\n\n Une boucle for parcourt les éléments d’un objet itérable. range(n) produit les entiers de 0 à n-1.\n range(debut, fin, pas) exclut la borne fin.\n\n for i in range(1, 6):\n print(i)\n\n 2. La boucle while\n\n while répète un bloc tant que sa condition est vraie. Il faut faire évoluer les variables de la condition\n pour éviter une boucle infinie.\n\n i = 0\n while i < 3:\n print(i)\n i += 1\n\n 3. Accumulation\n\n Un accumulateur conserve un résultat intermédiaire. Pour sommer des entiers, on initialise la\n somme à zéro puis on ajoute chaque valeur.\n\n total = 0\n for i in range(1, 6):\n total += i\n print(total) # 15\n\n 4. Contrôle de boucle\n\n break termine la boucle courante. continue passe directement à l’itération suivante. Dans une\n boucle imbriquée, break ne termine que la boucle dans laquelle il est exécuté.\n\nEduForge AI | Cours de test - Python 3 3"
+        },
+        {
+          "source": "cours_reel.pdf",
+          "type": "page",
+          "number": 4,
+          "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 04. Collections de données\n\n Objectif : Manipuler les listes, les tuples et les dictionnaires ; choisir une collection adaptée.\n\n 1. Les listes\n\n Une liste est une collection ordonnée et modifiable. Les indices commencent à zéro. append()\n ajoute un élément à la fin ; len() renvoie le nombre d’éléments. Un indice hors limites provoque\n IndexError.\n\n notes = [12, 15, 9]\n notes.append(14)\n print(notes[0]) # 12\n print(len(notes)) # 4\n\n 2. Les tuples\n\n Un tuple est ordonné mais non modifiable : il est utile pour représenter des données fixes, par\n exemple des coordonnées. On peut accéder à ses éléments avec un indice.\n\n point = (3, 5)\n print(point[1]) # 5\n\n 3. Les dictionnaires\n\n Un dictionnaire associe des clés uniques à des valeurs. On accède à une valeur par sa clé. get()\n permet de fournir une valeur par défaut si la clé est absente.\n\n etudiant = {\"nom\": \"Sara\", \"note\": 15}\n print(etudiant[\"note\"]) # 15\n print(etudiant.get(\"age\", 0)) # 0\n\n 4. Choisir une structure\n\n Une liste convient à une suite de notes modifiable, un tuple à une paire fixe et un dictionnaire à une\n fiche contenant des champs nommés. La fonction sum() additionne les éléments numériques d’une\n collection.\n\nEduForge AI | Cours de test - Python 3 4"
+        },
+        {
+          "source": "cours_reel.pdf",
+          "type": "page",
+          "number": 5,
+          "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 05. Fonctions et erreurs\n\n Objectif : Définir une fonction, distinguer return et print, gérer une erreur de conversion.\n\n 1. Définition et appel\n\n Le mot-clé def introduit une fonction. Les paramètres reçoivent les arguments transmis lors de\n l’appel. return termine la fonction et renvoie une valeur ; sans return explicite, la fonction renvoie\n None.\n\n def carre(x):\n return x * x\n\n print(carre(4)) # 16\n\n 2. Calcul de moyenne\n\n La moyenne arithmétique est la somme des valeurs divisée par leur nombre. Une liste vide ne\n permet pas de calculer cette moyenne ; la fonction suivante renvoie None dans ce cas.\n\n def moyenne(notes):\n if len(notes) == 0:\n return None\n return sum(notes) / len(notes)\n\n print(moyenne([10, 14, 18])) # 14.0\n\n 3. Gestion des exceptions\n\n try contient une opération susceptible d’échouer. except permet de traiter une exception précise, par\n exemple ValueError lors d’une conversion invalide.\n\n try:\n age = int(\"abc\")\n except ValueError:\n print(\"Conversion impossible\")\n\n À retenir\n\n print() affiche une information, alors que return transmet une valeur à l’appelant. Une fonction qui\n renvoie une valeur est plus facile à réutiliser et à tester.\n\nEduForge AI | Cours de test - Python 3 5"
+        },
+        {
+          "source": "cours_reel.pdf",
+          "type": "page",
+          "number": 6,
+          "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 06. Exercices et corrigés\n\n Objectif : Appliquer les notions du cours et vérifier les résultats attendus.\n\n Exercice 1 - Calcul\n\n Déterminer le résultat de 23 // 4 et de 23 % 4. Corrigé : le quotient entier vaut 5 et le reste vaut 3,\n puisque 23 = 4 × 5 + 3.\n\n Exercice 2 - Conditions\n\n Écrire une fonction qui renvoie True si une note est comprise entre 10 et 20 inclus, sinon False.\n Corrigé :\n\n def est_admis(note):\n return 10 <= note <= 20\n\n assert est_admis(12) is True\n assert est_admis(8) is False\n\n Exercice 3 - Boucles\n\n Calculer la somme des entiers pairs de 2 à 10 inclus. Corrigé : la somme vaut 30.\n\n total = 0\n for i in range(2, 11, 2):\n total += i\n assert total == 30\n\n Exercice 4 - Collections\n\n Compter le nombre de notes supérieures ou égales à 10 dans une liste. Pour [8, 12, 10, 7], le\n résultat attendu est 2.\n\n def compter_admis(notes):\n return sum(1 for n in notes if n >= 10)\n\n assert compter_admis([8, 12, 10, 7]) == 2\n\nEduForge AI | Cours de test - Python 3 6"
+        },
+        {
+          "source": "cours_reel.pdf",
+          "type": "page",
+          "number": 7,
+          "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 07. Référentiel et auto-évaluation\n\n Objectif : Relier chaque objectif pédagogique à une activité et vérifier les connaissances acquises.\n\n Référentiel pédagogique proposé\n\n O1 - Mémoriser : reconnaître les types int, float, str et bool. O2 - Comprendre : expliquer la\n différence entre affectation et comparaison. O3 - Appliquer : écrire une condition ou une boucle. O4\n - Analyser : identifier une erreur de type ou une erreur de borne. O5 - Évaluer : justifier le choix\n d’une collection. O6 - Créer : écrire une fonction répondant à un besoin simple. Ces objectifs\n constituent un référentiel de test, non un référentiel institutionnel.\n\n QCM 1 - Types (O1)\n\n Quel est le type de 3.5 ? A. int ; B. float ; C. bool ; D. str. Réponse : B. Le littéral 3.5 est un nombre à\n virgule flottante.\n\n QCM 2 - Boucles (O3)\n\n Combien de valeurs produit range(2, 8, 2) ? A. 2 ; B. 3 ; C. 4 ; D. 6. Réponse : B. Les valeurs sont 2,\n 4 et 6.\n\n QCM 3 - Fonctions (O2)\n\n Que renvoie une fonction sans return explicite ? A. 0 ; B. False ; C. None ; D. Une chaîne vide.\n Réponse : C.\n\n Activité de synthèse (O6)\n\n Créer une fonction qui reçoit une liste de notes et renvoie la moyenne des notes, ou None si la liste\n est vide. Tester les cas [10, 20] et []. Les résultats attendus sont 15.0 et None.\n\n Critères de réussite\n\n Le programme doit respecter les entrées et sorties demandées, traiter le cas vide et fournir les\n résultats corrects sur les exemples. Les questions de ce document sont des exemples de test, et ne\n constituent pas une banque humaine indépendante.\n\nEduForge AI | Cours de test - Python 3 7"
+        }
+      ],
+      "full_text": "[page 1]\nPYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 01. Variables et types\n\n Fondamentaux de Python 3 | Niveau débutant | Support original généré pour EduForge AI, non\n fourni par un enseignant.\n\n Objectif : Identifier les types de base, affecter une valeur et effectuer des conversions simples.\n\n 1. Les variables\n\n Une variable est un nom associé à une valeur. En Python, le type dépend de la valeur affectée. Le\n signe = réalise une affectation, tandis que == teste une égalité. Les noms sont sensibles à la casse\n et ne peuvent pas commencer par un chiffre.\n\n age = 20\n nom = \"Sara\"\n prix = 12.5\n actif = True\n\n 2. Les types fondamentaux\n\n int représente les entiers, float les nombres à virgule flottante, str les chaînes de caractères et bool\n les valeurs True ou False. La fonction type() permet de connaître le type d’une valeur.\n\n print(type(age)) # <class 'int'>\n print(int(\"12\") + 3) # 15\n\n 3. Entrées et sorties\n\n print() affiche une valeur. input() renvoie toujours une chaîne de caractères ; une conversion est\n donc nécessaire avant un calcul numérique.\n\n note = float(input(\"Note : \"))\n print(note + 1)\n\n À retenir\n\n Une conversion incompatible, par exemple int(\"abc\"), provoque une ValueError. Une chaîne\n numérique et un entier ne peuvent pas être additionnés directement.\n\nEduForge AI | Cours de test - Python 3 1\n\n[page 2]\nPYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 02. Opérateurs et conditions\n\n Objectif : Calculer une expression, distinguer les opérateurs et écrire une décision conditionnelle.\n\n 1. Opérateurs arithmétiques\n\n Les opérateurs +, -, * et / réalisent les opérations usuelles. // effectue une division entière par\n plancher, % donne le reste et ** réalise une puissance. Les parenthèses permettent de fixer la\n priorité.\n\n print(17 // 5) # 3\n print(17 % 5) # 2\n print(2 ** 3) # 8\n\n 2. Comparaisons et logique\n\n Les comparaisons ==, !=, <, >, <= et >= produisent des booléens. and exige que les deux conditions\n soient vraies ; or exige au moins une condition vraie ; not inverse une valeur logique.\n\n note = 14\n print(note >= 10 and note <= 20) # True\n\n 3. Structures conditionnelles\n\n if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes\n sont fausses. else couvre les autres cas. L’indentation délimite les blocs.\n\n if note >= 16:\n print(\"Tres bien\")\n elif note >= 10:\n print(\"Admis\")\n else:\n print(\"Ajourné\")\n\n Exemple\n\n Pour une note de 14, le programme affiche Admis. Pour une note de 8, il affiche Ajourné. Une seule\n branche de cette structure est exécutée.\n\nEduForge AI | Cours de test - Python 3 2\n\n[page 3]\nPYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 03. Boucles et itérations\n\n Objectif : Utiliser for et while, interpréter range() et calculer une somme.\n\n 1. La boucle for\n\n Une boucle for parcourt les éléments d’un objet itérable. range(n) produit les entiers de 0 à n-1.\n range(debut, fin, pas) exclut la borne fin.\n\n for i in range(1, 6):\n print(i)\n\n 2. La boucle while\n\n while répète un bloc tant que sa condition est vraie. Il faut faire évoluer les variables de la condition\n pour éviter une boucle infinie.\n\n i = 0\n while i < 3:\n print(i)\n i += 1\n\n 3. Accumulation\n\n Un accumulateur conserve un résultat intermédiaire. Pour sommer des entiers, on initialise la\n somme à zéro puis on ajoute chaque valeur.\n\n total = 0\n for i in range(1, 6):\n total += i\n print(total) # 15\n\n 4. Contrôle de boucle\n\n break termine la boucle courante. continue passe directement à l’itération suivante. Dans une\n boucle imbriquée, break ne termine que la boucle dans laquelle il est exécuté.\n\nEduForge AI | Cours de test - Python 3 3\n\n[page 4]\nPYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 04. Collections de données\n\n Objectif : Manipuler les listes, les tuples et les dictionnaires ; choisir une collection adaptée.\n\n 1. Les listes\n\n Une liste est une collection ordonnée et modifiable. Les indices commencent à zéro. append()\n ajoute un élément à la fin ; len() renvoie le nombre d’éléments. Un indice hors limites provoque\n IndexError.\n\n notes = [12, 15, 9]\n notes.append(14)\n print(notes[0]) # 12\n print(len(notes)) # 4\n\n 2. Les tuples\n\n Un tuple est ordonné mais non modifiable : il est utile pour représenter des données fixes, par\n exemple des coordonnées. On peut accéder à ses éléments avec un indice.\n\n point = (3, 5)\n print(point[1]) # 5\n\n 3. Les dictionnaires\n\n Un dictionnaire associe des clés uniques à des valeurs. On accède à une valeur par sa clé. get()\n permet de fournir une valeur par défaut si la clé est absente.\n\n etudiant = {\"nom\": \"Sara\", \"note\": 15}\n print(etudiant[\"note\"]) # 15\n print(etudiant.get(\"age\", 0)) # 0\n\n 4. Choisir une structure\n\n Une liste convient à une suite de notes modifiable, un tuple à une paire fixe et un dictionnaire à une\n fiche contenant des champs nommés. La fonction sum() additionne les éléments numériques d’une\n collection.\n\nEduForge AI | Cours de test - Python 3 4\n\n[page 5]\nPYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 05. Fonctions et erreurs\n\n Objectif : Définir une fonction, distinguer return et print, gérer une erreur de conversion.\n\n 1. Définition et appel\n\n Le mot-clé def introduit une fonction. Les paramètres reçoivent les arguments transmis lors de\n l’appel. return termine la fonction et renvoie une valeur ; sans return explicite, la fonction renvoie\n None.\n\n def carre(x):\n return x * x\n\n print(carre(4)) # 16\n\n 2. Calcul de moyenne\n\n La moyenne arithmétique est la somme des valeurs divisée par leur nombre. Une liste vide ne\n permet pas de calculer cette moyenne ; la fonction suivante renvoie None dans ce cas.\n\n def moyenne(notes):\n if len(notes) == 0:\n return None\n return sum(notes) / len(notes)\n\n print(moyenne([10, 14, 18])) # 14.0\n\n 3. Gestion des exceptions\n\n try contient une opération susceptible d’échouer. except permet de traiter une exception précise, par\n exemple ValueError lors d’une conversion invalide.\n\n try:\n age = int(\"abc\")\n except ValueError:\n print(\"Conversion impossible\")\n\n À retenir\n\n print() affiche une information, alors que return transmet une valeur à l’appelant. Une fonction qui\n renvoie une valeur est plus facile à réutiliser et à tester.\n\nEduForge AI | Cours de test - Python 3 5\n\n[page 6]\nPYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 06. Exercices et corrigés\n\n Objectif : Appliquer les notions du cours et vérifier les résultats attendus.\n\n Exercice 1 - Calcul\n\n Déterminer le résultat de 23 // 4 et de 23 % 4. Corrigé : le quotient entier vaut 5 et le reste vaut 3,\n puisque 23 = 4 × 5 + 3.\n\n Exercice 2 - Conditions\n\n Écrire une fonction qui renvoie True si une note est comprise entre 10 et 20 inclus, sinon False.\n Corrigé :\n\n def est_admis(note):\n return 10 <= note <= 20\n\n assert est_admis(12) is True\n assert est_admis(8) is False\n\n Exercice 3 - Boucles\n\n Calculer la somme des entiers pairs de 2 à 10 inclus. Corrigé : la somme vaut 30.\n\n total = 0\n for i in range(2, 11, 2):\n total += i\n assert total == 30\n\n Exercice 4 - Collections\n\n Compter le nombre de notes supérieures ou égales à 10 dans une liste. Pour [8, 12, 10, 7], le\n résultat attendu est 2.\n\n def compter_admis(notes):\n return sum(1 for n in notes if n >= 10)\n\n assert compter_admis([8, 12, 10, 7]) == 2\n\nEduForge AI | Cours de test - Python 3 6\n\n[page 7]\nPYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 07. Référentiel et auto-évaluation\n\n Objectif : Relier chaque objectif pédagogique à une activité et vérifier les connaissances acquises.\n\n Référentiel pédagogique proposé\n\n O1 - Mémoriser : reconnaître les types int, float, str et bool. O2 - Comprendre : expliquer la\n différence entre affectation et comparaison. O3 - Appliquer : écrire une condition ou une boucle. O4\n - Analyser : identifier une erreur de type ou une erreur de borne. O5 - Évaluer : justifier le choix\n d’une collection. O6 - Créer : écrire une fonction répondant à un besoin simple. Ces objectifs\n constituent un référentiel de test, non un référentiel institutionnel.\n\n QCM 1 - Types (O1)\n\n Quel est le type de 3.5 ? A. int ; B. float ; C. bool ; D. str. Réponse : B. Le littéral 3.5 est un nombre à\n virgule flottante.\n\n QCM 2 - Boucles (O3)\n\n Combien de valeurs produit range(2, 8, 2) ? A. 2 ; B. 3 ; C. 4 ; D. 6. Réponse : B. Les valeurs sont 2,\n 4 et 6.\n\n QCM 3 - Fonctions (O2)\n\n Que renvoie une fonction sans return explicite ? A. 0 ; B. False ; C. None ; D. Une chaîne vide.\n Réponse : C.\n\n Activité de synthèse (O6)\n\n Créer une fonction qui reçoit une liste de notes et renvoie la moyenne des notes, ou None si la liste\n est vide. Tester les cas [10, 20] et []. Les résultats attendus sont 15.0 et None.\n\n Critères de réussite\n\n Le programme doit respecter les entrées et sorties demandées, traiter le cas vide et fournir les\n résultats corrects sur les exemples. Les questions de ce document sont des exemples de test, et ne\n constituent pas une banque humaine indépendante.\n\nEduForge AI | Cours de test - Python 3 7"
+    },
+    "sections": [
+      {
+        "source": "cours_reel.pdf",
+        "type": "page",
+        "number": 1,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 01. Variables et types\n\n Fondamentaux de Python 3 | Niveau débutant | Support original généré pour EduForge AI, non\n fourni par un enseignant.\n\n Objectif : Identifier les types de base, affecter une valeur et effectuer des conversions simples.\n\n 1. Les variables\n\n Une variable est un nom associé à une valeur. En Python, le type dépend de la valeur affectée. Le\n signe = réalise une affectation, tandis que == teste une égalité. Les noms sont sensibles à la casse\n et ne peuvent pas commencer par un chiffre.\n\n age = 20\n nom = \"Sara\"\n prix = 12.5\n actif = True\n\n 2. Les types fondamentaux\n\n int représente les entiers, float les nombres à virgule flottante, str les chaînes de caractères et bool\n les valeurs True ou False. La fonction type() permet de connaître le type d’une valeur.\n\n print(type(age)) # <class 'int'>\n print(int(\"12\") + 3) # 15\n\n 3. Entrées et sorties\n\n print() affiche une valeur. input() renvoie toujours une chaîne de caractères ; une conversion est\n donc nécessaire avant un calcul numérique.\n\n note = float(input(\"Note : \"))\n print(note + 1)\n\n À retenir\n\n Une conversion incompatible, par exemple int(\"abc\"), provoque une ValueError. Une chaîne\n numérique et un entier ne peuvent pas être additionnés directement.\n\nEduForge AI | Cours de test - Python 3 1"
+      },
+      {
+        "source": "cours_reel.pdf",
+        "type": "page",
+        "number": 2,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 02. Opérateurs et conditions\n\n Objectif : Calculer une expression, distinguer les opérateurs et écrire une décision conditionnelle.\n\n 1. Opérateurs arithmétiques\n\n Les opérateurs +, -, * et / réalisent les opérations usuelles. // effectue une division entière par\n plancher, % donne le reste et ** réalise une puissance. Les parenthèses permettent de fixer la\n priorité.\n\n print(17 // 5) # 3\n print(17 % 5) # 2\n print(2 ** 3) # 8\n\n 2. Comparaisons et logique\n\n Les comparaisons ==, !=, <, >, <= et >= produisent des booléens. and exige que les deux conditions\n soient vraies ; or exige au moins une condition vraie ; not inverse une valeur logique.\n\n note = 14\n print(note >= 10 and note <= 20) # True\n\n 3. Structures conditionnelles\n\n if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes\n sont fausses. else couvre les autres cas. L’indentation délimite les blocs.\n\n if note >= 16:\n print(\"Tres bien\")\n elif note >= 10:\n print(\"Admis\")\n else:\n print(\"Ajourné\")\n\n Exemple\n\n Pour une note de 14, le programme affiche Admis. Pour une note de 8, il affiche Ajourné. Une seule\n branche de cette structure est exécutée.\n\nEduForge AI | Cours de test - Python 3 2"
+      },
+      {
+        "source": "cours_reel.pdf",
+        "type": "page",
+        "number": 3,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 03. Boucles et itérations\n\n Objectif : Utiliser for et while, interpréter range() et calculer une somme.\n\n 1. La boucle for\n\n Une boucle for parcourt les éléments d’un objet itérable. range(n) produit les entiers de 0 à n-1.\n range(debut, fin, pas) exclut la borne fin.\n\n for i in range(1, 6):\n print(i)\n\n 2. La boucle while\n\n while répète un bloc tant que sa condition est vraie. Il faut faire évoluer les variables de la condition\n pour éviter une boucle infinie.\n\n i = 0\n while i < 3:\n print(i)\n i += 1\n\n 3. Accumulation\n\n Un accumulateur conserve un résultat intermédiaire. Pour sommer des entiers, on initialise la\n somme à zéro puis on ajoute chaque valeur.\n\n total = 0\n for i in range(1, 6):\n total += i\n print(total) # 15\n\n 4. Contrôle de boucle\n\n break termine la boucle courante. continue passe directement à l’itération suivante. Dans une\n boucle imbriquée, break ne termine que la boucle dans laquelle il est exécuté.\n\nEduForge AI | Cours de test - Python 3 3"
+      },
+      {
+        "source": "cours_reel.pdf",
+        "type": "page",
+        "number": 4,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 04. Collections de données\n\n Objectif : Manipuler les listes, les tuples et les dictionnaires ; choisir une collection adaptée.\n\n 1. Les listes\n\n Une liste est une collection ordonnée et modifiable. Les indices commencent à zéro. append()\n ajoute un élément à la fin ; len() renvoie le nombre d’éléments. Un indice hors limites provoque\n IndexError.\n\n notes = [12, 15, 9]\n notes.append(14)\n print(notes[0]) # 12\n print(len(notes)) # 4\n\n 2. Les tuples\n\n Un tuple est ordonné mais non modifiable : il est utile pour représenter des données fixes, par\n exemple des coordonnées. On peut accéder à ses éléments avec un indice.\n\n point = (3, 5)\n print(point[1]) # 5\n\n 3. Les dictionnaires\n\n Un dictionnaire associe des clés uniques à des valeurs. On accède à une valeur par sa clé. get()\n permet de fournir une valeur par défaut si la clé est absente.\n\n etudiant = {\"nom\": \"Sara\", \"note\": 15}\n print(etudiant[\"note\"]) # 15\n print(etudiant.get(\"age\", 0)) # 0\n\n 4. Choisir une structure\n\n Une liste convient à une suite de notes modifiable, un tuple à une paire fixe et un dictionnaire à une\n fiche contenant des champs nommés. La fonction sum() additionne les éléments numériques d’une\n collection.\n\nEduForge AI | Cours de test - Python 3 4"
+      },
+      {
+        "source": "cours_reel.pdf",
+        "type": "page",
+        "number": 5,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 05. Fonctions et erreurs\n\n Objectif : Définir une fonction, distinguer return et print, gérer une erreur de conversion.\n\n 1. Définition et appel\n\n Le mot-clé def introduit une fonction. Les paramètres reçoivent les arguments transmis lors de\n l’appel. return termine la fonction et renvoie une valeur ; sans return explicite, la fonction renvoie\n None.\n\n def carre(x):\n return x * x\n\n print(carre(4)) # 16\n\n 2. Calcul de moyenne\n\n La moyenne arithmétique est la somme des valeurs divisée par leur nombre. Une liste vide ne\n permet pas de calculer cette moyenne ; la fonction suivante renvoie None dans ce cas.\n\n def moyenne(notes):\n if len(notes) == 0:\n return None\n return sum(notes) / len(notes)\n\n print(moyenne([10, 14, 18])) # 14.0\n\n 3. Gestion des exceptions\n\n try contient une opération susceptible d’échouer. except permet de traiter une exception précise, par\n exemple ValueError lors d’une conversion invalide.\n\n try:\n age = int(\"abc\")\n except ValueError:\n print(\"Conversion impossible\")\n\n À retenir\n\n print() affiche une information, alors que return transmet une valeur à l’appelant. Une fonction qui\n renvoie une valeur est plus facile à réutiliser et à tester.\n\nEduForge AI | Cours de test - Python 3 5"
+      },
+      {
+        "source": "cours_reel.pdf",
+        "type": "page",
+        "number": 6,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 06. Exercices et corrigés\n\n Objectif : Appliquer les notions du cours et vérifier les résultats attendus.\n\n Exercice 1 - Calcul\n\n Déterminer le résultat de 23 // 4 et de 23 % 4. Corrigé : le quotient entier vaut 5 et le reste vaut 3,\n puisque 23 = 4 × 5 + 3.\n\n Exercice 2 - Conditions\n\n Écrire une fonction qui renvoie True si une note est comprise entre 10 et 20 inclus, sinon False.\n Corrigé :\n\n def est_admis(note):\n return 10 <= note <= 20\n\n assert est_admis(12) is True\n assert est_admis(8) is False\n\n Exercice 3 - Boucles\n\n Calculer la somme des entiers pairs de 2 à 10 inclus. Corrigé : la somme vaut 30.\n\n total = 0\n for i in range(2, 11, 2):\n total += i\n assert total == 30\n\n Exercice 4 - Collections\n\n Compter le nombre de notes supérieures ou égales à 10 dans une liste. Pour [8, 12, 10, 7], le\n résultat attendu est 2.\n\n def compter_admis(notes):\n return sum(1 for n in notes if n >= 10)\n\n assert compter_admis([8, 12, 10, 7]) == 2\n\nEduForge AI | Cours de test - Python 3 6"
+      },
+      {
+        "source": "cours_reel.pdf",
+        "type": "page",
+        "number": 7,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST\n 07. Référentiel et auto-évaluation\n\n Objectif : Relier chaque objectif pédagogique à une activité et vérifier les connaissances acquises.\n\n Référentiel pédagogique proposé\n\n O1 - Mémoriser : reconnaître les types int, float, str et bool. O2 - Comprendre : expliquer la\n différence entre affectation et comparaison. O3 - Appliquer : écrire une condition ou une boucle. O4\n - Analyser : identifier une erreur de type ou une erreur de borne. O5 - Évaluer : justifier le choix\n d’une collection. O6 - Créer : écrire une fonction répondant à un besoin simple. Ces objectifs\n constituent un référentiel de test, non un référentiel institutionnel.\n\n QCM 1 - Types (O1)\n\n Quel est le type de 3.5 ? A. int ; B. float ; C. bool ; D. str. Réponse : B. Le littéral 3.5 est un nombre à\n virgule flottante.\n\n QCM 2 - Boucles (O3)\n\n Combien de valeurs produit range(2, 8, 2) ? A. 2 ; B. 3 ; C. 4 ; D. 6. Réponse : B. Les valeurs sont 2,\n 4 et 6.\n\n QCM 3 - Fonctions (O2)\n\n Que renvoie une fonction sans return explicite ? A. 0 ; B. False ; C. None ; D. Une chaîne vide.\n Réponse : C.\n\n Activité de synthèse (O6)\n\n Créer une fonction qui reçoit une liste de notes et renvoie la moyenne des notes, ou None si la liste\n est vide. Tester les cas [10, 20] et []. Les résultats attendus sont 15.0 et None.\n\n Critères de réussite\n\n Le programme doit respecter les entrées et sorties demandées, traiter le cas vide et fournir les\n résultats corrects sur les exemples. Les questions de ce document sont des exemples de test, et ne\n constituent pas une banque humaine indépendante.\n\nEduForge AI | Cours de test - Python 3 7"
+      }
+    ],
+    "chunks": [
+      {
+        "chunk_id": "329f3447cdb0_page_1_0",
+        "source": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 1,
+        "word_start": 0,
+        "word_end": 215,
+        "word_count": 215,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST 01. Variables et types Fondamentaux de Python 3 | Niveau débutant | Support original généré pour EduForge AI, non fourni par un enseignant. Objectif : Identifier les types de base, affecter une valeur et effectuer des conversions simples. 1. Les variables Une variable est un nom associé à une valeur. En Python, le type dépend de la valeur affectée. Le signe = réalise une affectation, tandis que == teste une égalité. Les noms sont sensibles à la casse et ne peuvent pas commencer par un chiffre. age = 20 nom = \"Sara\" prix = 12.5 actif = True 2. Les types fondamentaux int représente les entiers, float les nombres à virgule flottante, str les chaînes de caractères et bool les valeurs True ou False. La fonction type() permet de connaître le type d’une valeur. print(type(age)) # <class 'int'> print(int(\"12\") + 3) # 15 3. Entrées et sorties print() affiche une valeur. input() renvoie toujours une chaîne de caractères ; une conversion est donc nécessaire avant un calcul numérique. note = float(input(\"Note : \")) print(note + 1) À retenir Une conversion incompatible, par exemple int(\"abc\"), provoque une ValueError. Une chaîne numérique et un entier ne peuvent pas être additionnés directement. EduForge AI | Cours de test - Python 3 1"
+      },
+      {
+        "chunk_id": "329f3447cdb0_page_2_0",
+        "source": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 2,
+        "word_start": 0,
+        "word_end": 205,
+        "word_count": 205,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST 02. Opérateurs et conditions Objectif : Calculer une expression, distinguer les opérateurs et écrire une décision conditionnelle. 1. Opérateurs arithmétiques Les opérateurs +, -, * et / réalisent les opérations usuelles. // effectue une division entière par plancher, % donne le reste et ** réalise une puissance. Les parenthèses permettent de fixer la priorité. print(17 // 5) # 3 print(17 % 5) # 2 print(2 ** 3) # 8 2. Comparaisons et logique Les comparaisons ==, !=, <, >, <= et >= produisent des booléens. and exige que les deux conditions soient vraies ; or exige au moins une condition vraie ; not inverse une valeur logique. note = 14 print(note >= 10 and note <= 20) # True 3. Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas. L’indentation délimite les blocs. if note >= 16: print(\"Tres bien\") elif note >= 10: print(\"Admis\") else: print(\"Ajourné\") Exemple Pour une note de 14, le programme affiche Admis. Pour une note de 8, il affiche Ajourné. Une seule branche de cette structure est exécutée. EduForge AI | Cours de test - Python 3 2"
+      },
+      {
+        "chunk_id": "329f3447cdb0_page_3_0",
+        "source": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 3,
+        "word_start": 0,
+        "word_end": 172,
+        "word_count": 172,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST 03. Boucles et itérations Objectif : Utiliser for et while, interpréter range() et calculer une somme. 1. La boucle for Une boucle for parcourt les éléments d’un objet itérable. range(n) produit les entiers de 0 à n-1. range(debut, fin, pas) exclut la borne fin. for i in range(1, 6): print(i) 2. La boucle while while répète un bloc tant que sa condition est vraie. Il faut faire évoluer les variables de la condition pour éviter une boucle infinie. i = 0 while i < 3: print(i) i += 1 3. Accumulation Un accumulateur conserve un résultat intermédiaire. Pour sommer des entiers, on initialise la somme à zéro puis on ajoute chaque valeur. total = 0 for i in range(1, 6): total += i print(total) # 15 4. Contrôle de boucle break termine la boucle courante. continue passe directement à l’itération suivante. Dans une boucle imbriquée, break ne termine que la boucle dans laquelle il est exécuté. EduForge AI | Cours de test - Python 3 3"
+      },
+      {
+        "chunk_id": "329f3447cdb0_page_4_0",
+        "source": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 4,
+        "word_start": 0,
+        "word_end": 205,
+        "word_count": 205,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST 04. Collections de données Objectif : Manipuler les listes, les tuples et les dictionnaires ; choisir une collection adaptée. 1. Les listes Une liste est une collection ordonnée et modifiable. Les indices commencent à zéro. append() ajoute un élément à la fin ; len() renvoie le nombre d’éléments. Un indice hors limites provoque IndexError. notes = [12, 15, 9] notes.append(14) print(notes[0]) # 12 print(len(notes)) # 4 2. Les tuples Un tuple est ordonné mais non modifiable : il est utile pour représenter des données fixes, par exemple des coordonnées. On peut accéder à ses éléments avec un indice. point = (3, 5) print(point[1]) # 5 3. Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs. On accède à une valeur par sa clé. get() permet de fournir une valeur par défaut si la clé est absente. etudiant = {\"nom\": \"Sara\", \"note\": 15} print(etudiant[\"note\"]) # 15 print(etudiant.get(\"age\", 0)) # 0 4. Choisir une structure Une liste convient à une suite de notes modifiable, un tuple à une paire fixe et un dictionnaire à une fiche contenant des champs nommés. La fonction sum() additionne les éléments numériques d’une collection. EduForge AI | Cours de test - Python 3 4"
+      },
+      {
+        "chunk_id": "329f3447cdb0_page_5_0",
+        "source": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 5,
+        "word_start": 0,
+        "word_end": 190,
+        "word_count": 190,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST 05. Fonctions et erreurs Objectif : Définir une fonction, distinguer return et print, gérer une erreur de conversion. 1. Définition et appel Le mot-clé def introduit une fonction. Les paramètres reçoivent les arguments transmis lors de l’appel. return termine la fonction et renvoie une valeur ; sans return explicite, la fonction renvoie None. def carre(x): return x * x print(carre(4)) # 16 2. Calcul de moyenne La moyenne arithmétique est la somme des valeurs divisée par leur nombre. Une liste vide ne permet pas de calculer cette moyenne ; la fonction suivante renvoie None dans ce cas. def moyenne(notes): if len(notes) == 0: return None return sum(notes) / len(notes) print(moyenne([10, 14, 18])) # 14.0 3. Gestion des exceptions try contient une opération susceptible d’échouer. except permet de traiter une exception précise, par exemple ValueError lors d’une conversion invalide. try: age = int(\"abc\") except ValueError: print(\"Conversion impossible\") À retenir print() affiche une information, alors que return transmet une valeur à l’appelant. Une fonction qui renvoie une valeur est plus facile à réutiliser et à tester. EduForge AI | Cours de test - Python 3 5"
+      },
+      {
+        "chunk_id": "329f3447cdb0_page_6_0",
+        "source": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 6,
+        "word_start": 0,
+        "word_end": 191,
+        "word_count": 191,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST 06. Exercices et corrigés Objectif : Appliquer les notions du cours et vérifier les résultats attendus. Exercice 1 - Calcul Déterminer le résultat de 23 // 4 et de 23 % 4. Corrigé : le quotient entier vaut 5 et le reste vaut 3, puisque 23 = 4 × 5 + 3. Exercice 2 - Conditions Écrire une fonction qui renvoie True si une note est comprise entre 10 et 20 inclus, sinon False. Corrigé : def est_admis(note): return 10 <= note <= 20 assert est_admis(12) is True assert est_admis(8) is False Exercice 3 - Boucles Calculer la somme des entiers pairs de 2 à 10 inclus. Corrigé : la somme vaut 30. total = 0 for i in range(2, 11, 2): total += i assert total == 30 Exercice 4 - Collections Compter le nombre de notes supérieures ou égales à 10 dans une liste. Pour [8, 12, 10, 7], le résultat attendu est 2. def compter_admis(notes): return sum(1 for n in notes if n >= 10) assert compter_admis([8, 12, 10, 7]) == 2 EduForge AI | Cours de test - Python 3 6"
+      },
+      {
+        "chunk_id": "329f3447cdb0_page_7_0",
+        "source": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 7,
+        "word_start": 0,
+        "word_end": 250,
+        "word_count": 250,
+        "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST 07. Référentiel et auto-évaluation Objectif : Relier chaque objectif pédagogique à une activité et vérifier les connaissances acquises. Référentiel pédagogique proposé O1 - Mémoriser : reconnaître les types int, float, str et bool. O2 - Comprendre : expliquer la différence entre affectation et comparaison. O3 - Appliquer : écrire une condition ou une boucle. O4 - Analyser : identifier une erreur de type ou une erreur de borne. O5 - Évaluer : justifier le choix d’une collection. O6 - Créer : écrire une fonction répondant à un besoin simple. Ces objectifs constituent un référentiel de test, non un référentiel institutionnel. QCM 1 - Types (O1) Quel est le type de 3.5 ? A. int ; B. float ; C. bool ; D. str. Réponse : B. Le littéral 3.5 est un nombre à virgule flottante. QCM 2 - Boucles (O3) Combien de valeurs produit range(2, 8, 2) ? A. 2 ; B. 3 ; C. 4 ; D. 6. Réponse : B. Les valeurs sont 2, 4 et 6. QCM 3 - Fonctions (O2) Que renvoie une fonction sans return explicite ? A. 0 ; B. False ; C. None ; D. Une chaîne vide. Réponse : C. Activité de synthèse (O6) Créer une fonction qui reçoit une liste de notes et renvoie la moyenne des notes, ou None si la liste est vide. Tester les cas [10, 20] et []. Les résultats attendus sont 15.0 et None. Critères de réussite Le programme doit"
+      },
+      {
+        "chunk_id": "329f3447cdb0_page_7_210",
+        "source": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 7,
+        "word_start": 210,
+        "word_end": 296,
+        "word_count": 86,
+        "text": "fonction qui reçoit une liste de notes et renvoie la moyenne des notes, ou None si la liste est vide. Tester les cas [10, 20] et []. Les résultats attendus sont 15.0 et None. Critères de réussite Le programme doit respecter les entrées et sorties demandées, traiter le cas vide et fournir les résultats corrects sur les exemples. Les questions de ce document sont des exemples de test, et ne constituent pas une banque humaine indépendante. EduForge AI | Cours de test - Python 3 7"
+      }
+    ],
+    "analysis": {
+      "course": "cours_reel.pdf",
+      "analyzed_chunks": 8,
+      "concepts": [
+        "variables",
+        "structures conditionnelles",
+        "boucle for",
+        "dictionnaire",
+        "fonction",
+        "fonction sans return explicite",
+        "moyenne des notes"
+      ],
+      "objectives": [
+        {
+          "objective": "Expliquer le concept de variables en Python.",
+          "concept": "variables",
+          "bloom_level": "Comprendre",
+          "source_id": "329f3447cdb0_page_1_0",
+          "evidence": "Les variables Une variable est un nom associé à une valeur."
+        },
+        {
+          "objective": "Appliquer les structures conditionnelles if, elif et else.",
+          "concept": "structures conditionnelles",
+          "bloom_level": "Appliquer",
+          "source_id": "329f3447cdb0_page_2_0",
+          "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas."
+        },
+        {
+          "objective": "Utiliser la boucle for pour parcourir les éléments d'un objet itérable.",
+          "concept": "boucle for",
+          "bloom_level": "Appliquer",
+          "source_id": "329f3447cdb0_page_3_0",
+          "evidence": "La boucle for Une boucle for parcourt les éléments d’un objet itérable. range(n) produit les entiers de 0 à n-1. range(debut, fin, pas) exclut la borne fin. for i in range(1, 6): print(i) 2."
+        },
+        {
+          "objective": "Expliquer le concept d'un dictionnaire.",
+          "concept": "dictionnaire",
+          "bloom_level": "Comprendre",
+          "source_id": "329f3447cdb0_page_4_0",
+          "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs."
+        },
+        {
+          "objective": "Définir une fonction, distinguer return et print, gérer une erreur de conversion",
+          "concept": "fonction",
+          "bloom_level": "Appliquer",
+          "source_id": "329f3447cdb0_page_5_0",
+          "evidence": "Fonctions et erreurs Objectif : Définir une fonction, distinguer return et print, gérer une erreur de conversion. 1."
+        },
+        {
+          "objective": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+          "concept": "boucle for",
+          "bloom_level": "Appliquer",
+          "source_id": "329f3447cdb0_page_6_0",
+          "evidence": "Corrigé : la somme vaut 30. total = 0 for i in range(2, 11, 2): total += i assert total == 30 Exercice 4 - Collections Compter le nombre de notes supérieures ou égales à 10 dans une liste."
+        },
+        {
+          "objective": "Évaluer le choix d'une fonction sans return explicite.",
+          "concept": "fonction sans return explicite",
+          "bloom_level": "Évaluer",
+          "source_id": "329f3447cdb0_page_7_0",
+          "evidence": "False ; C."
+        },
+        {
+          "objective": "Tester le fonctionnement de la fonction de moyenne des notes.",
+          "concept": "moyenne des notes",
+          "bloom_level": "Appliquer",
+          "source_id": "329f3447cdb0_page_7_210",
+          "evidence": "Tester les cas [10, 20] et []."
+        }
+      ],
+      "section_titles": [
+        "variables",
+        "structures conditionnelles",
+        "boucle for",
+        "dictionnaire",
+        "fonction",
+        "fonction sans return explicite",
+        "moyenne des notes"
+      ],
+      "summary": "Expliquer le concept de variables en Python.\nAppliquer les structures conditionnelles if, elif et else.\nUtiliser la boucle for pour parcourir les éléments d'un objet itérable.\nExpliquer le concept d'un dictionnaire.\nDéfinir une fonction, distinguer return et print, gérer une erreur de conversion\nAppliquer une boucle for pour calculer la somme des entiers pairs.\nÉvaluer le choix d'une fonction sans return explicite.\nTester le fonctionnement de la fonction de moyenne des notes."
+    },
+    "objectives": [
+      {
+        "objective": "Expliquer le concept de variables en Python.",
+        "concept": "variables",
+        "bloom_level": "Comprendre",
+        "source_id": "329f3447cdb0_page_1_0",
+        "evidence": "Les variables Une variable est un nom associé à une valeur."
+      },
+      {
+        "objective": "Appliquer les structures conditionnelles if, elif et else.",
+        "concept": "structures conditionnelles",
+        "bloom_level": "Appliquer",
+        "source_id": "329f3447cdb0_page_2_0",
+        "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas."
+      },
+      {
+        "objective": "Utiliser la boucle for pour parcourir les éléments d'un objet itérable.",
+        "concept": "boucle for",
+        "bloom_level": "Appliquer",
+        "source_id": "329f3447cdb0_page_3_0",
+        "evidence": "La boucle for Une boucle for parcourt les éléments d’un objet itérable. range(n) produit les entiers de 0 à n-1. range(debut, fin, pas) exclut la borne fin. for i in range(1, 6): print(i) 2."
+      },
+      {
+        "objective": "Expliquer le concept d'un dictionnaire.",
+        "concept": "dictionnaire",
+        "bloom_level": "Comprendre",
+        "source_id": "329f3447cdb0_page_4_0",
+        "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs."
+      },
+      {
+        "objective": "Définir une fonction, distinguer return et print, gérer une erreur de conversion",
+        "concept": "fonction",
+        "bloom_level": "Appliquer",
+        "source_id": "329f3447cdb0_page_5_0",
+        "evidence": "Fonctions et erreurs Objectif : Définir une fonction, distinguer return et print, gérer une erreur de conversion. 1."
+      },
+      {
+        "objective": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+        "concept": "boucle for",
+        "bloom_level": "Appliquer",
+        "source_id": "329f3447cdb0_page_6_0",
+        "evidence": "Corrigé : la somme vaut 30. total = 0 for i in range(2, 11, 2): total += i assert total == 30 Exercice 4 - Collections Compter le nombre de notes supérieures ou égales à 10 dans une liste."
+      },
+      {
+        "objective": "Évaluer le choix d'une fonction sans return explicite.",
+        "concept": "fonction sans return explicite",
+        "bloom_level": "Évaluer",
+        "source_id": "329f3447cdb0_page_7_0",
+        "evidence": "False ; C."
+      },
+      {
+        "objective": "Tester le fonctionnement de la fonction de moyenne des notes.",
+        "concept": "moyenne des notes",
+        "bloom_level": "Appliquer",
+        "source_id": "329f3447cdb0_page_7_210",
+        "evidence": "Tester les cas [10, 20] et []."
+      }
+    ],
+    "selected_objective": {
+      "objective": "Appliquer les structures conditionnelles if, elif et else.",
+      "concept": "structures conditionnelles",
+      "bloom_level": "Appliquer",
+      "source_id": "329f3447cdb0_page_2_0",
+      "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas."
+    },
+    "selected_chunk": {
+      "chunk_id": "329f3447cdb0_page_2_0",
+      "source": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 2,
+      "word_start": 0,
+      "word_end": 205,
+      "word_count": 205,
+      "text": "PYTHON • SUPPORT PÉDAGOGIQUE DE TEST 02. Opérateurs et conditions Objectif : Calculer une expression, distinguer les opérateurs et écrire une décision conditionnelle. 1. Opérateurs arithmétiques Les opérateurs +, -, * et / réalisent les opérations usuelles. // effectue une division entière par plancher, % donne le reste et ** réalise une puissance. Les parenthèses permettent de fixer la priorité. print(17 // 5) # 3 print(17 % 5) # 2 print(2 ** 3) # 8 2. Comparaisons et logique Les comparaisons ==, !=, <, >, <= et >= produisent des booléens. and exige que les deux conditions soient vraies ; or exige au moins une condition vraie ; not inverse une valeur logique. note = 14 print(note >= 10 and note <= 20) # True 3. Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas. L’indentation délimite les blocs. if note >= 16: print(\"Tres bien\") elif note >= 10: print(\"Admis\") else: print(\"Ajourné\") Exemple Pour une note de 14, le programme affiche Admis. Pour une note de 8, il affiche Ajourné. Une seule branche de cette structure est exécutée. EduForge AI | Cours de test - Python 3 2"
+    },
+    "initial_content": {
+      "question_id": "QCM-eb887ef85f24",
+      "question_type": "qcm",
+      "content": {
+        "question": "Voici un programme Python qui calcule une note de classe. Quelle est la sortie pour une note de 14 ?",
+        "option_a": "Tres bien",
+        "option_b": "Admis",
+        "option_c": "Ajourné",
+        "option_d": "Erreur",
+        "correct_answer": "B",
+        "explanation": "La note de 14 correspond à la condition 'elif note >= 10: print(\"Admis\")'. Cette condition est vraie car 14 est supérieur ou égal à 10. Par conséquent, le programme affiche 'Admis'. Les autres conditions précédentes (note >= 16 et note < 10) sont fausses, donc elles ne sont pas exécutées."
+      },
+      "concept": "structures conditionnelles",
+      "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "source_id": "329f3447cdb0_page_2_0",
+      "source_file": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 2,
+      "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+      "status": "pending_review"
+    },
+    "current_content": {
+      "question_id": "QCM-eb887ef85f24",
+      "question_type": "qcm",
+      "content": {
+        "question": "Écrire un programme Python qui calcule une note d'étudiant basée sur une note de 0 à 20. Si la note est supérieure ou égale à 16, imprime 'Tres bien'. Si la note est supérieure ou égale à 10, imprime 'Admis'. Sinon, imprime 'Ajourné'. Pour une note de 14, le programme doit afficher 'Admis'. Quelle est la bonne réponse ?",
+        "option_a": "print('Tres bien')",
+        "option_b": "print('Admis')",
+        "option_c": "print('Ajourné')",
+        "option_d": "print('Tres bien') if note >= 16 else print('Admis' if note >= 10 else print('Ajourné'))",
+        "correct_answer": "B",
+        "explanation": "Le programme Python doit être écrit de manière à ce que la condition 'note >= 10' soit vérifiée avant celle de 'note >= 16'. Si la note est supérieure ou égale à 10, le programme imprime 'Admis'. Si la note est supérieure ou égale à 16, le programme imprime 'Tres bien'. Si la note est entre 10 et 16, le programme imprime 'Admis'. Pour une note de 14, la condition 'note >= 10' est vraie, donc le programme imprime 'Admis'. La réponse correcte est donc 'print('Admis')'."
+      },
+      "concept": "structures conditionnelles",
+      "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "source_id": "329f3447cdb0_page_2_0",
+      "source_file": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 2,
+      "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+      "status": "pending_review"
+    },
+    "current_review": {
+      "content_id": "QCM-eb887ef85f24",
+      "critic_report": {
+        "review_id": "REV-f7a55850c8ad",
+        "content_id": "QCM-eb887ef85f24",
+        "evaluation": {
+          "scores": {
+            "accuracy": 8,
+            "alignment": 9,
+            "completeness": 4,
+            "explanation": 7,
+            "bloom": 8,
+            "difficulty": 8
+          },
+          "issues": [
+            {
+              "criterion": "completeness",
+              "severity": "critique",
+              "description": "Le programme mentionne est absent.",
+              "suggestion": "Ajouter le programme complet et les valeurs initiales."
+            }
+          ],
+          "feedback": "La question doit être complète avant utilisation."
+        },
+        "global_score": 74.5,
+        "decision": "needs_revision",
+        "source_id": "329f3447cdb0_page_2_0",
+        "iteration": 3
+      },
+      "solver_result": {
+        "status": "solvable",
+        "answer": "D",
+        "reasoning": "Le programme doit vérifier la note de manière conditionnelle. La bonne réponse est donc la condition qui vérifie si la note est supérieure ou égale à 10, puis affiche 'Admis' si c'est le cas, et si la note est inférieure à 10, vérifie si la note est supérieure ou égale à 16, puis affiche 'Tres bien' si c'est le cas. La condition 'print('Tres bien')' est répétée, ce qui n'est pas correct. La bonne réponse est donc la condition qui vérifie la note de manière correcte et unique, qui est la condition 'print('Tres bien') if note >= 16 else print('Admis' if note >= 10 else print('Ajourné'))'."
+      },
+      "solver_comparison": "answer_mismatch",
+      "deterministic_issues": [],
+      "final_issues": [
+        {
+          "criterion": "accuracy",
+          "severity": "majeure",
+          "description": "Desaccord entre le generateur et le solveur independant.",
+          "suggestion": "Verifier la question et le corrige avant toute acceptation."
+        },
+        {
+          "criterion": "completeness",
+          "severity": "critique",
+          "description": "Le programme mentionne est absent.",
+          "suggestion": "Ajouter le programme complet et les valeurs initiales."
+        }
+      ],
+      "decision": "needs_revision",
+      "final_verification_required": true
+    },
+    "corrections": 2,
+    "evaluations": 3,
+    "history": [
+      {
+        "iteration": 1,
+        "content": {
+          "question_id": "QCM-eb887ef85f24",
+          "question_type": "qcm",
+          "content": {
+            "question": "Voici un programme Python qui calcule une note de classe. Quelle est la sortie pour une note de 14 ?",
+            "option_a": "Tres bien",
+            "option_b": "Admis",
+            "option_c": "Ajourné",
+            "option_d": "Erreur",
+            "correct_answer": "B",
+            "explanation": "La note de 14 correspond à la condition 'elif note >= 10: print(\"Admis\")'. Cette condition est vraie car 14 est supérieur ou égal à 10. Par conséquent, le programme affiche 'Admis'. Les autres conditions précédentes (note >= 16 et note < 10) sont fausses, donc elles ne sont pas exécutées."
+          },
+          "concept": "structures conditionnelles",
+          "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+          "bloom_level": "Appliquer",
+          "difficulty": "Intermédiaire",
+          "source_id": "329f3447cdb0_page_2_0",
+          "source_file": "cours_reel.pdf",
+          "source_type": "page",
+          "source_number": 2,
+          "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+          "status": "pending_review"
+        },
+        "review": {
+          "content_id": "QCM-eb887ef85f24",
+          "critic_report": {
+            "review_id": "REV-fdaaf5b37d8e",
+            "content_id": "QCM-eb887ef85f24",
+            "evaluation": {
+              "scores": {
+                "accuracy": 8,
+                "alignment": 9,
+                "completeness": 4,
+                "explanation": 7,
+                "bloom": 8,
+                "difficulty": 8
+              },
+              "issues": [
+                {
+                  "criterion": "completeness",
+                  "severity": "mineure",
+                  "description": "Le programme mentionné dans le contenu est absent.",
+                  "suggestion": "Ajouter le programme complet pour clarifier les conditions de calcul de la note."
+                }
+              ],
+              "feedback": "Le contenu manque le programme complet pour clarifier les conditions de calcul de la note. Il est important de fournir cette information pour une compréhension complète."
+            },
+            "global_score": 74.5,
+            "decision": "needs_revision",
+            "source_id": "329f3447cdb0_page_2_0",
+            "iteration": 1
+          },
+          "solver_result": {
+            "status": "solvable",
+            "answer": "B",
+            "reasoning": "Le programme Python calcule une note de classe en fonction de la note reçue. Sans plus de informations, il est impossible de déterminer la formule exacte utilisée pour calculer la note. Cependant, si on suppose que la note est calculée en fonction de la moyenne des notes obtenues, une note de 14 pourrait correspondre à une note d'admission. La proposition B « Admis » est donc la plus raisonnablement correcte."
+          },
+          "solver_comparison": "answer_agreement",
+          "deterministic_issues": [],
+          "final_issues": [
+            {
+              "criterion": "completeness",
+              "severity": "mineure",
+              "description": "Le programme mentionné dans le contenu est absent.",
+              "suggestion": "Ajouter le programme complet pour clarifier les conditions de calcul de la note."
+            }
+          ],
+          "decision": "needs_revision",
+          "final_verification_required": true
+        }
+      },
+      {
+        "iteration": 2,
+        "content": {
+          "question_id": "QCM-eb887ef85f24",
+          "question_type": "qcm",
+          "content": {
+            "question": "Pour une note de 14, le programme Python suivant affiche :\n```python\nif note >= 16: print(\"Tres bien\")\nelif note >= 10: print(\"Admis\")\nelse: print(\"Ajourné\")\n```\nQuelle est la bonne réponse ?",
+            "option_a": "Tres bien",
+            "option_b": "Admis",
+            "option_c": "Ajourné",
+            "option_d": "Tous les trois sont corrects",
+            "correct_answer": "B",
+            "explanation": "Le programme Python mentionné dans le contenu est absent. Cependant, en supposant que la note est calculée en fonction de la moyenne des notes obtenues, une note de 14 pourrait correspondre à une note d'admission. La proposition B « Admis » est donc la plus raisonnablement correcte."
+          },
+          "concept": "structures conditionnelles",
+          "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+          "bloom_level": "Appliquer",
+          "difficulty": "Intermédiaire",
+          "source_id": "329f3447cdb0_page_2_0",
+          "source_file": "cours_reel.pdf",
+          "source_type": "page",
+          "source_number": 2,
+          "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+          "status": "pending_review"
+        },
+        "review": {
+          "content_id": "QCM-eb887ef85f24",
+          "critic_report": {
+            "review_id": "REV-e19d8716285d",
+            "content_id": "QCM-eb887ef85f24",
+            "evaluation": {
+              "scores": {
+                "accuracy": 8,
+                "alignment": 9,
+                "completeness": 4,
+                "explanation": 7,
+                "bloom": 8,
+                "difficulty": 8
+              },
+              "issues": [
+                {
+                  "criterion": "completeness",
+                  "severity": "critique",
+                  "description": "Le programme mentionné dans le contenu est absent.",
+                  "suggestion": "Ajouter le programme complet et les valeurs initiales."
+                }
+              ],
+              "feedback": "La question doit être complète avant utilisation."
+            },
+            "global_score": 74.5,
+            "decision": "needs_revision",
+            "source_id": "329f3447cdb0_page_2_0",
+            "iteration": 2
+          },
+          "solver_result": {
+            "status": "solvable",
+            "answer": "B",
+            "reasoning": "Le programme Python affiche 'Tres bien' lorsque la note est supérieure ou égale à 16, mais la note donnée est de 14. Par conséquent, la condition 'note >= 16' ne sera jamais vraie. La condition 'note >= 10' sera vraie, mais le programme affichera 'Admis' au lieu de 'Tres bien'. La bonne réponse est donc 'Admis'."
+          },
+          "solver_comparison": "answer_agreement",
+          "deterministic_issues": [],
+          "final_issues": [
+            {
+              "criterion": "completeness",
+              "severity": "critique",
+              "description": "Le programme mentionné dans le contenu est absent.",
+              "suggestion": "Ajouter le programme complet et les valeurs initiales."
+            }
+          ],
+          "decision": "needs_revision",
+          "final_verification_required": true
+        }
+      },
+      {
+        "iteration": 3,
+        "content": {
+          "question_id": "QCM-eb887ef85f24",
+          "question_type": "qcm",
+          "content": {
+            "question": "Écrire un programme Python qui calcule une note d'étudiant basée sur une note de 0 à 20. Si la note est supérieure ou égale à 16, imprime 'Tres bien'. Si la note est supérieure ou égale à 10, imprime 'Admis'. Sinon, imprime 'Ajourné'. Pour une note de 14, le programme doit afficher 'Admis'. Quelle est la bonne réponse ?",
+            "option_a": "print('Tres bien')",
+            "option_b": "print('Admis')",
+            "option_c": "print('Ajourné')",
+            "option_d": "print('Tres bien') if note >= 16 else print('Admis' if note >= 10 else print('Ajourné'))",
+            "correct_answer": "B",
+            "explanation": "Le programme Python doit être écrit de manière à ce que la condition 'note >= 10' soit vérifiée avant celle de 'note >= 16'. Si la note est supérieure ou égale à 10, le programme imprime 'Admis'. Si la note est supérieure ou égale à 16, le programme imprime 'Tres bien'. Si la note est entre 10 et 16, le programme imprime 'Admis'. Pour une note de 14, la condition 'note >= 10' est vraie, donc le programme imprime 'Admis'. La réponse correcte est donc 'print('Admis')'."
+          },
+          "concept": "structures conditionnelles",
+          "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+          "bloom_level": "Appliquer",
+          "difficulty": "Intermédiaire",
+          "source_id": "329f3447cdb0_page_2_0",
+          "source_file": "cours_reel.pdf",
+          "source_type": "page",
+          "source_number": 2,
+          "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+          "status": "pending_review"
+        },
+        "review": {
+          "content_id": "QCM-eb887ef85f24",
+          "critic_report": {
+            "review_id": "REV-f7a55850c8ad",
+            "content_id": "QCM-eb887ef85f24",
+            "evaluation": {
+              "scores": {
+                "accuracy": 8,
+                "alignment": 9,
+                "completeness": 4,
+                "explanation": 7,
+                "bloom": 8,
+                "difficulty": 8
+              },
+              "issues": [
+                {
+                  "criterion": "completeness",
+                  "severity": "critique",
+                  "description": "Le programme mentionne est absent.",
+                  "suggestion": "Ajouter le programme complet et les valeurs initiales."
+                }
+              ],
+              "feedback": "La question doit être complète avant utilisation."
+            },
+            "global_score": 74.5,
+            "decision": "needs_revision",
+            "source_id": "329f3447cdb0_page_2_0",
+            "iteration": 3
+          },
+          "solver_result": {
+            "status": "solvable",
+            "answer": "D",
+            "reasoning": "Le programme doit vérifier la note de manière conditionnelle. La bonne réponse est donc la condition qui vérifie si la note est supérieure ou égale à 10, puis affiche 'Admis' si c'est le cas, et si la note est inférieure à 10, vérifie si la note est supérieure ou égale à 16, puis affiche 'Tres bien' si c'est le cas. La condition 'print('Tres bien')' est répétée, ce qui n'est pas correct. La bonne réponse est donc la condition qui vérifie la note de manière correcte et unique, qui est la condition 'print('Tres bien') if note >= 16 else print('Admis' if note >= 10 else print('Ajourné'))'."
+          },
+          "solver_comparison": "answer_mismatch",
+          "deterministic_issues": [],
+          "final_issues": [
+            {
+              "criterion": "accuracy",
+              "severity": "majeure",
+              "description": "Desaccord entre le generateur et le solveur independant.",
+              "suggestion": "Verifier la question et le corrige avant toute acceptation."
+            },
+            {
+              "criterion": "completeness",
+              "severity": "critique",
+              "description": "Le programme mentionne est absent.",
+              "suggestion": "Ajouter le programme complet et les valeurs initiales."
+            }
+          ],
+          "decision": "needs_revision",
+          "final_verification_required": true
+        }
+      }
+    ],
+    "seen_contents": [
+      "5dac1f1c23462bfd69e451964b485e1f73552e2f04667a6d829d39e7538a8494",
+      "0571b8e4a178a974519e76b023bec771037ab6f67782d224536c71beb340dc7d",
+      "f221fb59eaf43850788b8d0358bbccf63c3a46c9958d0a83607ff6ec7f49474e"
+    ],
+    "status": "requires_human_review",
+    "current_step": "finalize",
+    "events": [
+      {
+        "agent": "load",
+        "message": "cours_reel.pdf charge : 7 sections",
+        "timestamp": "2026-12-14T12:26:38.762269+00:00"
+      },
+      {
+        "agent": "chunk",
+        "message": "8 passages disponibles",
+        "timestamp": "2026-12-14T12:26:38.763793+00:00"
+      },
+      {
+        "agent": "analyst",
+        "message": "8 objectifs identifies",
+        "timestamp": "2026-12-14T12:29:45.672237+00:00"
+      },
+      {
+        "agent": "selection",
+        "message": "Objectif : structures conditionnelles | Bloom : Appliquer",
+        "timestamp": "2026-12-14T12:29:45.674441+00:00"
+      },
+      {
+        "agent": "generator",
+        "message": "Contenu genere : qcm",
+        "timestamp": "2026-12-14T12:30:24.876732+00:00"
+      },
+      {
+        "agent": "critic",
+        "message": "Iteration 1 | Score : 74.5/100 | Decision : needs_revision",
+        "timestamp": "2026-12-14T12:31:49.882626+00:00"
+      },
+      {
+        "agent": "corrector",
+        "message": "Correction 1 effectuee",
+        "timestamp": "2026-12-14T12:32:44.614345+00:00"
+      },
+      {
+        "agent": "critic",
+        "message": "Iteration 2 | Score : 74.5/100 | Decision : needs_revision",
+        "timestamp": "2026-12-14T12:33:22.750878+00:00"
+      },
+      {
+        "agent": "corrector",
+        "message": "Correction 2 effectuee",
+        "timestamp": "2026-12-14T12:33:53.720364+00:00"
+      },
+      {
+        "agent": "critic",
+        "message": "Iteration 3 | Score : 74.5/100 | Decision : needs_revision",
+        "timestamp": "2026-12-14T12:34:47.695232+00:00"
+      },
+      {
+        "agent": "workflow",
+        "message": "Fin du traitement : requires_human_review",
+        "timestamp": "2026-12-14T12:34:47.696607+00:00"
+      }
+    ],
+    "stop_reason": "max_corrections_reached",
+    "error": null,
+    "final_verification_required": true
+  }
+}

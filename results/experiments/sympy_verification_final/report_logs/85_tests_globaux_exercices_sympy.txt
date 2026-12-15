@@ -1,0 +1,296 @@
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+...........................FFFFFFFFFFFFFFFFFFFFFFFFF...F................ [ 44%]
+........................................................................ [ 59%]
+........................................................................ [ 74%]
+........................................................................ [ 89%]
+.....................................................                    [100%]
+=================================== FAILURES ===================================
+___________________ test_correct_answers[calculate-2+3*4-14] ___________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='2+3*4', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+_________________ test_correct_answers[calculate-1/3+1/6-0.5] __________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='1/3+1/6', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+_________________ test_correct_answers[calculate-0.1+0.2-0.3] __________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='0.1+0.2', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+__________________ test_correct_answers[simplify-2*x+3*x-5*x] __________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='2*x+3*x', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+_______________ test_correct_answers[simplify-(x+1)^2-x^2+2*x+1] _______________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='(x+1)^2', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+___________________ test_correct_answers[solve-2*x+4=10-{3}] ___________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='2*x+4=10', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+_________________ test_correct_answers[solve-x^2-9=0-{3, -3}] __________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='x^2-9=0', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+_________________ test_correct_answers[solve-x^2+1=0-EmptySet] _________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='x^2+1=0', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+____________________ test_correct_answers[solve-x=x-Reals] _____________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='x=x', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+________________ test_correct_answers[differentiate-x^3-3*x^2] _________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='x^3', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+______________ test_correct_answers[differentiate-sin(x)-cos(x)] _______________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='sin(x)', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+__________________ test_correct_answers[integrate-2*x-x^2+C] ___________________
+tests/test_math_exercise_verifier.py:71: in test_correct_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='2*x', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+__________________ test_incorrect_answers[calculate-2+3*4-20] __________________
+tests/test_math_exercise_verifier.py:112: in test_incorrect_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='2+3*4', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+________________ test_incorrect_answers[calculate-1/3+1/6-1/3] _________________
+tests/test_math_exercise_verifier.py:112: in test_incorrect_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='1/3+1/6', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+_________________ test_incorrect_answers[simplify-2*x+3*x-6*x] _________________
+tests/test_math_exercise_verifier.py:112: in test_incorrect_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='2*x+3*x', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+__________________ test_incorrect_answers[solve-x^2-9=0-{3}] ___________________
+tests/test_math_exercise_verifier.py:112: in test_incorrect_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='x^2-9=0', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+__________________ test_incorrect_answers[solve-2*x+4=10-{5}] __________________
+tests/test_math_exercise_verifier.py:112: in test_incorrect_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='2*x+4=10', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+________________ test_incorrect_answers[differentiate-x^3-2*x] _________________
+tests/test_math_exercise_verifier.py:112: in test_incorrect_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='x^3', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+_________________ test_incorrect_answers[integrate-2*x-x^3+C] __________________
+tests/test_math_exercise_verifier.py:112: in test_incorrect_answers
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='2*x', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+____________________ test_restricted_tasks[calculate-1/0-0] ____________________
+tests/test_math_exercise_verifier.py:149: in test_restricted_tasks
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='1/0', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+___________________ test_restricted_tasks[solve-x/x=1-Reals] ___________________
+tests/test_math_exercise_verifier.py:149: in test_restricted_tasks
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='x/x=1', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+___________________ test_restricted_tasks[solve-x^5=32-{2}] ____________________
+tests/test_math_exercise_verifier.py:149: in test_restricted_tasks
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='x^5=32', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+________________ test_restricted_tasks[differentiate-sqrt(x)-1] ________________
+tests/test_math_exercise_verifier.py:149: in test_restricted_tasks
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='sqrt(x)', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+______________ test_restricted_tasks[integrate-sin(x)--cos(x)+C] _______________
+tests/test_math_exercise_verifier.py:149: in test_restricted_tasks
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='sin(x)', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+____________________________ test_uncertain_answer _____________________________
+tests/test_math_exercise_verifier.py:169: in test_uncertain_answer
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='Calculer 2+2.', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+_______________________ test_original_content_preserved ________________________
+tests/test_math_exercise_verifier.py:226: in test_original_content_preserved
+    item = make_exercise(
+tests/test_math_exercise_verifier.py:43: in make_exercise
+    return GeneratedExercise.model_validate(data)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   pydantic_core._pydantic_core.ValidationError: 1 validation error for GeneratedExercise
+E   content.statement
+E     String should have at least 15 characters [type=string_too_short, input_value='Calculer 2+2.', input_type=str]
+E       For further information visit https://errors.pydantic.dev/2.14/v/string_too_short
+=========================== short test summary info ============================
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[calculate-2+3*4-14]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[calculate-1/3+1/6-0.5]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[calculate-0.1+0.2-0.3]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[simplify-2*x+3*x-5*x]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[simplify-(x+1)^2-x^2+2*x+1]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[solve-2*x+4=10-{3}]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[solve-x^2-9=0-{3, -3}]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[solve-x^2+1=0-EmptySet]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[solve-x=x-Reals]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[differentiate-x^3-3*x^2]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[differentiate-sin(x)-cos(x)]
+FAILED tests/test_math_exercise_verifier.py::test_correct_answers[integrate-2*x-x^2+C]
+FAILED tests/test_math_exercise_verifier.py::test_incorrect_answers[calculate-2+3*4-20]
+FAILED tests/test_math_exercise_verifier.py::test_incorrect_answers[calculate-1/3+1/6-1/3]
+FAILED tests/test_math_exercise_verifier.py::test_incorrect_answers[simplify-2*x+3*x-6*x]
+FAILED tests/test_math_exercise_verifier.py::test_incorrect_answers[solve-x^2-9=0-{3}]
+FAILED tests/test_math_exercise_verifier.py::test_incorrect_answers[solve-2*x+4=10-{5}]
+FAILED tests/test_math_exercise_verifier.py::test_incorrect_answers[differentiate-x^3-2*x]
+FAILED tests/test_math_exercise_verifier.py::test_incorrect_answers[integrate-2*x-x^3+C]
+FAILED tests/test_math_exercise_verifier.py::test_restricted_tasks[calculate-1/0-0]
+FAILED tests/test_math_exercise_verifier.py::test_restricted_tasks[solve-x/x=1-Reals]
+FAILED tests/test_math_exercise_verifier.py::test_restricted_tasks[solve-x^5=32-{2}]
+FAILED tests/test_math_exercise_verifier.py::test_restricted_tasks[differentiate-sqrt(x)-1]
+FAILED tests/test_math_exercise_verifier.py::test_restricted_tasks[integrate-sin(x)--cos(x)+C]
+FAILED tests/test_math_exercise_verifier.py::test_uncertain_answer - pydantic...
+FAILED tests/test_math_exercise_verifier.py::test_original_content_preserved
+26 failed, 459 passed in 12.28s

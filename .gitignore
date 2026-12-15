@@ -1,0 +1,90 @@
+# Configuration personnelle et secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend React
+node_modules/
+dist/
+.vite/
+coverage/
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.swp
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Bases SQLite locales
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Supports pedagogiques non autorises par defaut
+/data/courses/*
+!/data/courses/cours_reel.pdf
+!/data/courses/cours_test_python.pdf
+!/data/courses/cours_test_ia.pptx
+
+/data/referentials/*
+/data/uploads/
+/data/student_responses/
+
+# Exports generes (pas le code source)
+/exports/generated/
+/exports/output/
+
+# Archives et sauvegardes personnelles
+*.zip
+*.tar.gz
+*.7z
+
+
+# Preuves scientifiques conservees
+!/captures/
+!/captures/**
+!/results/report_logs/
+!/results/report_logs/**
+!/results/experiments/
+!/results/experiments/**
+
+# Maintenir l'exclusion des fichiers sensibles
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.bak
+__pycache__/

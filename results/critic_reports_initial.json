@@ -1,0 +1,129 @@
+[
+  {
+    "review_id": "REV-755450dc9e6d",
+    "content_id": "QCM-7314016d06cf",
+    "evaluation": {
+      "scores": {
+        "accuracy": 10,
+        "alignment": 10,
+        "completeness": 10,
+        "explanation": 10,
+        "bloom": 8,
+        "difficulty": 8
+      },
+      "issues": [],
+      "feedback": "Le contenu est conforme au passage source et à l'objectif. Il est clair, complet et respecte le niveau de compréhension demandé. Les explications sont précises et pertinentes. La difficulté est adaptée au niveau débutant."
+    },
+    "global_score": 96.0,
+    "decision": "accepted_by_critic",
+    "source_id": "329f3447cdb0_page_1_0",
+    "iteration": 1
+  },
+  {
+    "review_id": "REV-1e406299de55",
+    "content_id": "QCM-1dfad8555cb8",
+    "evaluation": {
+      "scores": {
+        "accuracy": 10,
+        "alignment": 10,
+        "completeness": 10,
+        "explanation": 10,
+        "bloom": 10,
+        "difficulty": 10
+      },
+      "issues": [],
+      "feedback": "Le contenu fourni est conforme à l'objectif et au passage source, sans aucune erreur majeure ou critique. Il respecte parfaitement la structure et les instructions demandées."
+    },
+    "global_score": 100.0,
+    "decision": "accepted_by_critic",
+    "source_id": "329f3447cdb0_page_2_0",
+    "iteration": 1
+  },
+  {
+    "review_id": "REV-5e362f955b7a",
+    "content_id": "QCM-7f72b0f7e736",
+    "evaluation": {
+      "scores": {
+        "accuracy": 10,
+        "alignment": 10,
+        "completeness": 10,
+        "explanation": 10,
+        "bloom": 10,
+        "difficulty": 10
+      },
+      "issues": [],
+      "feedback": "Le contenu est conforme à l'objectif et aligné avec le passage source. Il est autonome, complet et conforme aux exigences. Le niveau de compréhension demandé est correctement respecté. La difficulté est adaptée. Il n'y a aucune erreur à signaler."
+    },
+    "global_score": 100.0,
+    "decision": "accepted_by_critic",
+    "source_id": "329f3447cdb0_page_3_0",
+    "iteration": 1
+  },
+  {
+    "review_id": "REV-ccb010a2d1ef",
+    "content_id": "EX-11a711b3e5b9",
+    "evaluation": {
+      "scores": {
+        "accuracy": 10,
+        "alignment": 10,
+        "completeness": 10,
+        "explanation": 10,
+        "bloom": 8,
+        "difficulty": 8
+      },
+      "issues": [],
+      "feedback": "Le contenu est conforme au concept de dictionnaire, aligné avec l'objectif et le passage source, complet, et fournit une explication précise. Le niveau de compréhension est correct, et la difficulté est adaptée. Aucune amélioration nécessaire."
+    },
+    "global_score": 96.0,
+    "decision": "accepted_by_critic",
+    "source_id": "329f3447cdb0_page_4_0",
+    "iteration": 1
+  },
+  {
+    "review_id": "REV-4b52228e0211",
+    "content_id": "EX-c4072814c0c3",
+    "evaluation": {
+      "scores": {
+        "accuracy": 10,
+        "alignment": 10,
+        "completeness": 10,
+        "explanation": 10,
+        "bloom": 8,
+        "difficulty": 8
+      },
+      "issues": [],
+      "feedback": "Le contenu est conforme au passage source et à l'objectif. Il est bien écrit, autonome et complet. La réponse est précise et la solution est correcte. Le code est cohérent avec le résultat attendu."
+    },
+    "global_score": 96.0,
+    "decision": "accepted_by_critic",
+    "source_id": "329f3447cdb0_page_6_0",
+    "iteration": 1
+  },
+  {
+    "review_id": "REV-c3ec215b2280",
+    "content_id": "SUM-b4177e766f9c",
+    "evaluation": {
+      "scores": {
+        "accuracy": 8,
+        "alignment": 9,
+        "completeness": 7,
+        "explanation": 7,
+        "bloom": 8,
+        "difficulty": 8
+      },
+      "issues": [
+        {
+          "criterion": "completeness",
+          "severity": "mineure",
+          "description": "Le contenu manque de donner un exemple complet de la structure conditionnelle avec tous les cas possibles.",
+          "suggestion": "Ajouter un exemple complet avec toutes les conditions couvertes (par exemple, une note de 8)."
+        }
+      ],
+      "feedback": "Le contenu est bien structuré et aligné avec le passage source. Cependant, il manque un exemple complet couvrant tous les cas possibles. Ajouter cet exemple permettra une meilleure compréhension et utilisation des structures conditionnelles."
+    },
+    "global_score": 79.0,
+    "decision": "needs_revision",
+    "source_id": "329f3447cdb0_page_2_0",
+    "iteration": 1
+  }
+]

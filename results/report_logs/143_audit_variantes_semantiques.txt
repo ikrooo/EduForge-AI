@@ -1,0 +1,14 @@
+=== AUDIT DES VARIANTES SEMANTIQUES ===
+[OK] SEM-V-d56a2a9df589050b
+[REFUSE] SEM-V-caa2a3f8f5dfea84 Placeholder non remplace dans l'enonce.
+[OK] SEM-V-9cb495988912b158
+[OK] SEM-V-c972cffbf8235f44
+
+=== BILAN APRES AUDIT ===
+Tentatives : 5
+Variantes initialement retenues : 4
+Variantes retenues apres audit : 3
+Variantes refusees : 2
+Appels LLM supplementaires : 0
+Rapport original conserve
+Rapport audite : results/semantic_variants_audited.json

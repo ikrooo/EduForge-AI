@@ -1,0 +1,83 @@
+{
+  "course": "cours_reel.pdf",
+  "analyzed_chunks": 8,
+  "concepts": [
+    "variables",
+    "structures conditionnelles",
+    "boucle for",
+    "dictionnaire",
+    "fonction",
+    "fonction sans return explicite",
+    "moyenne des notes"
+  ],
+  "objectives": [
+    {
+      "objective": "Expliquer le concept de variables en Python.",
+      "concept": "variables",
+      "bloom_level": "Comprendre",
+      "source_id": "329f3447cdb0_page_1_0",
+      "evidence": "Les variables Une variable est un nom associé à une valeur."
+    },
+    {
+      "objective": "Appliquer les structures conditionnelles if, elif et else.",
+      "concept": "structures conditionnelles",
+      "bloom_level": "Appliquer",
+      "source_id": "329f3447cdb0_page_2_0",
+      "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas."
+    },
+    {
+      "objective": "Utiliser la boucle for pour parcourir les éléments d'un objet itérable.",
+      "concept": "boucle for",
+      "bloom_level": "Appliquer",
+      "source_id": "329f3447cdb0_page_3_0",
+      "evidence": "La boucle for Une boucle for parcourt les éléments d’un objet itérable. range(n) produit les entiers de 0 à n-1. range(debut, fin, pas) exclut la borne fin. for i in range(1, 6): print(i) 2."
+    },
+    {
+      "objective": "Expliquer le concept d'un dictionnaire.",
+      "concept": "dictionnaire",
+      "bloom_level": "Comprendre",
+      "source_id": "329f3447cdb0_page_4_0",
+      "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs."
+    },
+    {
+      "objective": "Définir une fonction, distinguer return et print, gérer une erreur de conversion",
+      "concept": "fonction",
+      "bloom_level": "Appliquer",
+      "source_id": "329f3447cdb0_page_5_0",
+      "evidence": "Fonctions et erreurs Objectif : Définir une fonction, distinguer return et print, gérer une erreur de conversion. 1."
+    },
+    {
+      "objective": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+      "concept": "boucle for",
+      "bloom_level": "Appliquer",
+      "source_id": "329f3447cdb0_page_6_0",
+      "evidence": "Corrigé : la somme vaut 30. total = 0 for i in range(2, 11, 2): total += i assert total == 30 Exercice 4 - Collections Compter le nombre de notes supérieures ou égales à 10 dans une liste."
+    },
+    {
+      "objective": "Évaluer le choix d'une fonction sans return explicite.",
+      "concept": "fonction sans return explicite",
+      "bloom_level": "Évaluer",
+      "source_id": "329f3447cdb0_page_7_0",
+      "evidence": "False ; C."
+    },
+    {
+      "objective": "Tester le fonctionnement de la fonction de moyenne des notes.",
+      "concept": "moyenne des notes",
+      "bloom_level": "Appliquer",
+      "source_id": "329f3447cdb0_page_7_210",
+      "evidence": "Tester les cas [10, 20] et []."
+    }
+  ],
+  "section_titles": [
+    "variables",
+    "structures conditionnelles",
+    "boucle for",
+    "dictionnaire",
+    "fonction",
+    "fonction sans return explicite",
+    "moyenne des notes"
+  ],
+  "summary": "Expliquer le concept de variables en Python.\nAppliquer les structures conditionnelles if, elif et else.\nUtiliser la boucle for pour parcourir les éléments d'un objet itérable.\nExpliquer le concept d'un dictionnaire.\nDéfinir une fonction, distinguer return et print, gérer une erreur de conversion\nAppliquer une boucle for pour calculer la somme des entiers pairs.\nÉvaluer le choix d'une fonction sans return explicite.\nTester le fonctionnement de la fonction de moyenne des notes.",
+  "duration_seconds": 214.77,
+  "source_coverage": 1.0
+}

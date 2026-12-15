@@ -1,0 +1,78 @@
+{
+  "stage": 10,
+  "files_copied": 11,
+  "confirmed_global_tests": 833,
+  "missing_log_numbers": [],
+  "controlled_scenarios": 5,
+  "real_contents": 5,
+  "aligned": 3,
+  "gaps": 2,
+  "files": [
+    {
+      "source": "tools/difficulty_calibrator.py",
+      "destination": "results/experiments/difficulty_calibration_final/tools/difficulty_calibrator.py",
+      "sha256": "257ed2033b5c3b566f523a310f27cfdbb2327903646a176309ed465498ed9660",
+      "size_bytes": 3596
+    },
+    {
+      "source": "tools/difficulty_estimator.py",
+      "destination": "results/experiments/difficulty_calibration_final/tools/difficulty_estimator.py",
+      "sha256": "14e5b1e9f4047a72d557573cff13f552a2896da50fc3a3f47ebeee5bdaf69de8",
+      "size_bytes": 3418
+    },
+    {
+      "source": "tests/test_difficulty_calibrator.py",
+      "destination": "results/experiments/difficulty_calibration_final/tests/test_difficulty_calibrator.py",
+      "sha256": "cca7eaaaeeeba7ee8243233b06aeb4cd5bafeab226c107d9006df3dec2305777",
+      "size_bytes": 3121
+    },
+    {
+      "source": "tests/test_difficulty_estimator.py",
+      "destination": "results/experiments/difficulty_calibration_final/tests/test_difficulty_estimator.py",
+      "sha256": "71437b9946aa51dbfb21c845e7f975a6fa7728b4ba0f924b68b86bba57b7c3f8",
+      "size_bytes": 3293
+    },
+    {
+      "source": "results/difficulty_calibration_demo.json",
+      "destination": "results/experiments/difficulty_calibration_final/reports/difficulty_calibration_demo.json",
+      "sha256": "23d34f4bd477055909186400ea36fae40ae4c49d541dc2ee2be718bf422d1b9b",
+      "size_bytes": 3233
+    },
+    {
+      "source": "results/difficulty_real_reports.json",
+      "destination": "results/experiments/difficulty_calibration_final/reports/difficulty_real_reports.json",
+      "sha256": "894b3ae5a33f43d33299eaf022230ae1e532844bcaaebd3fe6a3826c8d919b86",
+      "size_bytes": 3625
+    },
+    {
+      "source": "results/report_logs/130_tests_calibration_difficulte.txt",
+      "destination": "results/experiments/difficulty_calibration_final/report_logs/130_tests_calibration_difficulte.txt",
+      "sha256": "63e2806b6354dda9a5867cddb41cc82084213dff8fd9a0aee277e27735ae4d89",
+      "size_bytes": 3341
+    },
+    {
+      "source": "results/report_logs/131_demonstration_calibration.txt",
+      "destination": "results/experiments/difficulty_calibration_final/report_logs/131_demonstration_calibration.txt",
+      "sha256": "ac9dc814965b2bc3e27270fe8be9761d681e97618fa672d6204bd748d6489e35",
+      "size_bytes": 1129
+    },
+    {
+      "source": "results/report_logs/132_tests_estimation_automatique.txt",
+      "destination": "results/experiments/difficulty_calibration_final/report_logs/132_tests_estimation_automatique.txt",
+      "sha256": "d2457b3cae0b29a12f6a9ef134319c19639078ae35497444e269aa7daba6b64b",
+      "size_bytes": 4224
+    },
+    {
+      "source": "results/report_logs/133_calibration_contenus_reels.txt",
+      "destination": "results/experiments/difficulty_calibration_final/report_logs/133_calibration_contenus_reels.txt",
+      "sha256": "e0e95ba7b9301ce68e2e01c0a4a00cf0b926d5fc3957f60a97a5df7d8dd41b24",
+      "size_bytes": 2006
+    },
+    {
+      "source": "results/report_logs/134_tests_globaux_calibration.txt",
+      "destination": "results/experiments/difficulty_calibration_final/report_logs/134_tests_globaux_calibration.txt",
+      "sha256": "303867dd9fa151c7fd40d06cbc952e1419d896302b2ca455b3da05df4c6d90a3",
+      "size_bytes": 991
+    }
+  ]
+}

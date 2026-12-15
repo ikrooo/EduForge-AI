@@ -1,0 +1,62 @@
+[
+  {
+    "chunk_id": "21b9b1b3aa1b_page_1_0",
+    "source": "cours_test_python.pdf",
+    "source_type": "page",
+    "source_number": 1,
+    "word_start": 0,
+    "word_end": 26,
+    "word_count": 26,
+    "text": "Introduction a Python Python est un langage de programmation interprete. Une variable permet de stocker une valeur. Les types principaux sont int, float, str et bool."
+  },
+  {
+    "chunk_id": "21b9b1b3aa1b_page_2_0",
+    "source": "cours_test_python.pdf",
+    "source_type": "page",
+    "source_number": 2,
+    "word_start": 0,
+    "word_end": 22,
+    "word_count": 22,
+    "text": "Structures conditionnelles La structure if permet de tester une condition. else execute un bloc alternatif. elif permet de tester une autre condition."
+  },
+  {
+    "chunk_id": "21b9b1b3aa1b_page_3_0",
+    "source": "cours_test_python.pdf",
+    "source_type": "page",
+    "source_number": 3,
+    "word_start": 0,
+    "word_end": 27,
+    "word_count": 27,
+    "text": "Les boucles La boucle for parcourt une sequence. La boucle while se repete tant que sa condition est vraie. range(5) produit les entiers de 0 a 4."
+  },
+  {
+    "chunk_id": "c2e6075c7479_slide_1_0",
+    "source": "cours_test_ia.pptx",
+    "source_type": "slide",
+    "source_number": 1,
+    "word_start": 0,
+    "word_end": 14,
+    "word_count": 14,
+    "text": "Introduction a l'intelligence artificielle L'intelligence artificielle permet aux machines de realiser des taches intelligentes."
+  },
+  {
+    "chunk_id": "c2e6075c7479_slide_2_0",
+    "source": "cours_test_ia.pptx",
+    "source_type": "slide",
+    "source_number": 2,
+    "word_start": 0,
+    "word_end": 16,
+    "word_count": 16,
+    "text": "Apprentissage automatique L'apprentissage supervise utilise des donnees etiquetees. L'apprentissage non supervise utilise des donnees non etiquetees."
+  },
+  {
+    "chunk_id": "c2e6075c7479_slide_3_0",
+    "source": "cours_test_ia.pptx",
+    "source_type": "slide",
+    "source_number": 3,
+    "word_start": 0,
+    "word_end": 16,
+    "word_count": 16,
+    "text": "Evaluation des modeles L'accuracy mesure la proportion de predictions correctes. Le F1-score combine precision et rappel."
+  }
+]

@@ -1,0 +1,159 @@
+[
+  {
+    "type": "theorique",
+    "feedback_origin": "human",
+    "initial": {
+      "question_id": "EX-11a711b3e5b9",
+      "question_type": "theorique",
+      "content": {
+        "statement": "Explicitez la différence entre les listes, les tuples et les dictionnaires en Python. Quelle structure choisiriez-vous pour une fiche d'étudiant contenant son nom, son âge et ses notes ?",
+        "expected_answer": "dictionnaire",
+        "explanation": "Un dictionnaire est idéal pour représenter une fiche d'étudiant car il permet d'associer des clés (par exemple, 'nom', 'âge', 'notes') à des valeurs (par exemple, 'Sara', 15, [12, 15, 9]). Les listes et les tuples ne permettent pas de faire cette association de manière nommée.",
+        "solution_code": ""
+      },
+      "concept": "dictionnaire",
+      "learning_objective": "Expliquer le concept d'un dictionnaire.",
+      "bloom_level": "Comprendre",
+      "difficulty": "Facile",
+      "source_id": "329f3447cdb0_page_4_0",
+      "source_file": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 4,
+      "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+      "status": "pending_review"
+    },
+    "corrected": {
+      "question_id": "EX-11a711b3e5b9",
+      "question_type": "theorique",
+      "content": {
+        "statement": "Enoncé complet : \n\nExpliquer le concept d'un dictionnaire. \n\n1. Les listes Une liste est une collection ordonnée et modifiable. Les indices commencent à zéro. append() ajoute un élément à la fin ; len() renvoie le nombre d’éléments. Un indice hors limites provoque IndexError. \n\n2. Les tuples Un tuple est ordonné mais non modifiable : il est utile pour représenter des données fixes, par exemple des coordonnées. On peut accéder à ses éléments avec un indice. \n\n3. Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs. On accède à une valeur par sa clé. get() permet de fournir une valeur par défaut si la clé est absente. \n\n4. Choisir une structure Une liste convient à une suite de notes modifiable, un tuple à une paire fixe et un dictionnaire à une fiche contenant des champs nommés. \n\n5. La fonction sum() additionne les éléments numériques d’une collection. \n\nExemple : \n\n1. Liste : \nnotes = [12, 15, 9] \nnotes.append(14) \nprint(notes[0]) # 12 \nprint(len(notes)) # 4 \n\n2. Tuple : \npoint = (3, 5) \nprint(point[1]) # 5 \n\n3. Dictionnaire : \netudiant = {\"nom\": \"Sara\", \"note\": 15} \nprint(etudiant[\"note\"]) # 15 \nprint(etudiant.get(\"age\", 0)) # 0 \n\n4. Choix d'une structure : \nune liste convient à une suite de notes modifiable, un tuple à une paire fixe et un dictionnaire à une fiche contenant des champs nommés. \n\n5. Utilisation de la fonction sum() : \nLa fonction sum() additionne les éléments numériques d’une collection. \n\nRéponse à toutes les demandes : \n\n1. Définition :",
+        "expected_answer": "Un dictionnaire est une structure de données qui associe des clés uniques à des valeurs. Les clés permettent d'accéder de manière unique et rapide aux valeurs associées. Les dictionnaires sont utiles pour stocker des informations où la clé est souvent utilisée pour identifier la valeur correspondante.",
+        "explanation": "La réponse attendue explique le concept d'un dictionnaire en fournissant une définition concise et précise.",
+        "solution_code": "def solution_code():\n    dictionnaire = {\"clé1\": \"valeur1\", \"clé2\": \"valeur2\"}\n    print(dictionnaire)\n    print(dictionnaire[\"clé1\"]) # Affiche la valeur associée à la clé \"clé1\""
+      },
+      "concept": "dictionnaire",
+      "learning_objective": "Expliquer le concept d'un dictionnaire.",
+      "bloom_level": "Comprendre",
+      "difficulty": "Facile",
+      "source_id": "329f3447cdb0_page_4_0",
+      "source_file": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 4,
+      "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+      "status": "pending_review"
+    },
+    "status": "regenerated"
+  },
+  {
+    "type": "pratique",
+    "feedback_origin": "human",
+    "initial": {
+      "question_id": "EX-c4072814c0c3",
+      "question_type": "pratique",
+      "content": {
+        "statement": "Ecrire un programme Python qui calcule la somme des entiers pairs de 2 à 10 inclus.",
+        "expected_answer": "30",
+        "explanation": "La boucle parcourt les entiers pairs de 2 à 10 et additionne chaque entier au total.",
+        "solution_code": "total = 0\nfor i in range(2, 11, 2):\n    total += i\nprint(total)"
+      },
+      "concept": "boucle for",
+      "learning_objective": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "source_id": "329f3447cdb0_page_6_0",
+      "source_file": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 6,
+      "evidence": "Corrigé : la somme vaut 30. total = 0 for i in range(2, 11, 2): total += i assert total == 30 Exercice 4 - Collections Compter le nombre de notes supérieures ou égales à 10 dans une liste.",
+      "status": "pending_review"
+    },
+    "corrected": {
+      "question_id": "EX-c4072814c0c3",
+      "question_type": "pratique",
+      "content": {
+        "statement": "Calculer la somme des entiers pairs de 2 à 10 inclus.",
+        "expected_answer": "30",
+        "explanation": "La somme des entiers pairs de 2 à 10 est 2 + 4 + 6 + 8 + 10 = 30.",
+        "solution_code": "total = 0\nfor i in range(2, 11, 2):\n    total += i\nassert total == 30\nprint(total)"
+      },
+      "concept": "boucle for",
+      "learning_objective": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "source_id": "329f3447cdb0_page_6_0",
+      "source_file": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 6,
+      "evidence": "Corrigé : la somme vaut 30. total = 0 for i in range(2, 11, 2): total += i assert total == 30 Exercice 4 - Collections Compter le nombre de notes supérieures ou égales à 10 dans une liste.",
+      "status": "pending_review"
+    },
+    "status": "regenerated"
+  },
+  {
+    "type": "fiche_revision",
+    "feedback_origin": "human",
+    "initial": {
+      "summary_id": "SUM-b4177e766f9c",
+      "content": {
+        "title": "Structures conditionnelles if, elif et else en Python",
+        "definition": "Les structures conditionnelles if, elif et else permettent de faire des décisions basées sur des conditions logiques.",
+        "key_points": [
+          "if teste une condition et exécute un bloc de code si la condition est vraie.",
+          "elif teste une condition supplémentaire si les précédentes sont fausses.",
+          "else couvre les cas où aucune des conditions précédentes ne sont vraies.",
+          "Les structures conditionnelles sont délimitées par des indentations.",
+          "Les opérateurs logiques and, or et not sont utilisés pour combiner des conditions.",
+          "Les structures conditionnelles peuvent être utilisées pour prendre des décisions basées sur des comparaisons."
+        ],
+        "example": "note = 14\nif note >= 16: \n    print(\"Tres bien\")\nelif note >= 10: \n    print(\"Admis\")\nelse: \n    print(\"Ajourné\")",
+        "common_mistakes": [
+          "Omettre l'indentation pour les blocs if, elif et else.",
+          "Utiliser des comparaisons incorrectes ou manquer de tester une condition supplémentaire.",
+          "Utiliser des opérateurs logiques incorrects ou manquer de les utiliser.",
+          "Omettre de couvrir tous les cas possibles avec une else."
+        ],
+        "takeaway": "Les structures conditionnelles permettent de prendre des décisions basées sur des conditions logiques en Python."
+      },
+      "concept": "structures conditionnelles",
+      "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+      "bloom_level": "Appliquer",
+      "source_id": "329f3447cdb0_page_2_0",
+      "source_file": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 2,
+      "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+      "status": "pending_review"
+    },
+    "corrected": {
+      "summary_id": "SUM-b4177e766f9c",
+      "content": {
+        "title": "Structures conditionnelles if, elif et else en Python",
+        "definition": "Les structures conditionnelles if, elif et else permettent d'exécuter des blocs de code selon des conditions spécifiques. L'opérateur if teste une condition et exécute un bloc de code si la condition est vraie. L'opérateur elif teste une condition supplémentaire si les conditions précédentes sont fausses. L'opérateur else couvre les autres cas. La structure conditionnelle est délimitée par l'indentation.",
+        "key_points": [
+          "if: teste une condition et exécute un bloc de code si la condition est vraie.",
+          "elif: teste une condition supplémentaire si les conditions précédentes sont fausses.",
+          "else: couvre les autres cas.",
+          "La structure conditionnelle est délimitée par l'indentation."
+        ],
+        "example": "Voici un exemple de structure conditionnelle en Python :\n```python\ntaille = 17\nif taille >= 16:\n    print('Tres bien')\nelif taille >= 10:\n    print('Admis')\nelse:\n    print('Ajourné')\n```\nSi la variable `taille` vaut 14, le programme affiche `Admis`.",
+        "common_mistakes": [
+          "Omettre l'opérateur else : l'opérateur else est facultatif en Python et couvre les cas non spécifiés.",
+          "Omettre l'opérateur elif : l'opérateur elif permet de tester une condition supplémentaire si les conditions précédentes sont fausses.",
+          "Omettre l'opérateur if : l'opérateur if est nécessaire pour tester une condition et exécuter un bloc de code si la condition est vraie.",
+          "Omettre l'indentation : la structure conditionnelle est délimitée par l'indentation, donc il est important de bien indenter les blocs de code."
+        ],
+        "takeaway": "En utilisant les structures conditionnelles if, elif et else, vous pouvez contrôler le flux de votre programme en fonction des conditions spécifiques. L'opérateur else est facultatif en Python et couvre les cas non spécifiés. L'opérateur elif permet de tester une condition supplémentaire si les conditions précédentes sont fausses. L'opérateur if est nécessaire pour tester une condition et exécuter"
+      },
+      "concept": "structures conditionnelles",
+      "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+      "bloom_level": "Appliquer",
+      "source_id": "329f3447cdb0_page_2_0",
+      "source_file": "cours_reel.pdf",
+      "source_type": "page",
+      "source_number": 2,
+      "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+      "status": "pending_review"
+    },
+    "status": "regenerated"
+  }
+]

@@ -1,0 +1,2888 @@
+
+===========================================================================
+workflows/state.py
+===========================================================================
+
+from typing import Literal, TypedDict
+
+from agents.schemas import LearningObjective
+
+from agents.generation_schemas import (
+    GeneratedQCM,
+    GeneratedExercise,
+    GeneratedSummary,
+    Difficulty
+)
+
+from agents.critic_schemas import HybridReview
+
+from tools.verification_schemas import (
+    ScientificVerificationReport,
+    SandboxLimits
+)
+
+
+ContentType = Literal[
+    "qcm",
+    "theorique",
+    "pratique",
+    "fiche_revision"
+]
+
+GeneratedContent = (
+    GeneratedQCM
+    | GeneratedExercise
+    | GeneratedSummary
+)
+
+WorkflowStatus = Literal[
+    "initialized",
+    "document_loaded",
+    "document_chunked",
+    "analyzed",
+    "generated",
+    "evaluated",
+    "scientifically_checked",
+    "corrected",
+    "accepted_pending_verification",
+    "requires_human_review",
+    "failed"
+]
+
+
+class GraphState(TypedDict, total=False):
+
+    # Configuration utilisateur
+    document_path: str
+    content_type: ContentType
+    difficulty: Difficulty
+    objective_index: int
+    max_corrections: int
+
+    # Traitement documentaire
+    document: dict
+    sections: list[dict]
+    chunks: list[dict]
+
+    # Analyse pedagogique
+    analysis: dict
+    objectives: list[LearningObjective]
+    selected_objective: LearningObjective
+    selected_chunk: dict
+
+    # Generation
+    initial_content: GeneratedContent
+    current_content: GeneratedContent
+
+    # Evaluation critique
+    current_review: HybridReview | None
+
+    # Verification scientifique
+    scientific_report: ScientificVerificationReport | None
+    scientific_history: list[dict]
+    scientific_checks: int
+    scientific_limits: SandboxLimits
+
+    # Reflection Loop
+    corrections: int
+    evaluations: int
+    history: list[dict]
+    seen_contents: list[str]
+
+    # Suivi du workflow
+    status: WorkflowStatus
+    current_step: str
+    events: list[dict]
+    stop_reason: str
+
+    # Gestion des erreurs
+    error: str | None
+
+    # Verification finale
+    final_verification_required: bool
+
+
+def create_initial_state(
+    document_path: str,
+    content_type: ContentType = "qcm",
+    difficulty: Difficulty = "Intermédiaire",
+    objective_index: int = 0,
+    max_corrections: int = 2
+) -> GraphState:
+
+    if not document_path.strip():
+        raise ValueError("Chemin du document vide.")
+
+    if content_type not in (
+        "qcm",
+        "theorique",
+        "pratique",
+        "fiche_revision"
+    ):
+        raise ValueError("Type de contenu invalide.")
+
+    if difficulty not in (
+        "Facile",
+        "Intermédiaire",
+        "Difficile"
+    ):
+        raise ValueError("Difficulte invalide.")
+
+    if type(objective_index) is not int or objective_index < 0:
+        raise ValueError("Indice objectif invalide.")
+
+    if type(max_corrections) is not int or max_corrections < 0:
+        raise ValueError("Limite de corrections invalide.")
+
+    return GraphState(
+        document_path=document_path,
+        content_type=content_type,
+        difficulty=difficulty,
+        objective_index=objective_index,
+        max_corrections=max_corrections,
+
+        sections=[],
+        chunks=[],
+        analysis={},
+        objectives=[],
+
+        scientific_report=None,
+        scientific_history=[],
+        scientific_checks=0,
+        scientific_limits=SandboxLimits(),
+
+        corrections=0,
+        evaluations=0,
+        history=[],
+        seen_contents=[],
+        events=[],
+
+        status="initialized",
+        current_step="initialization",
+        stop_reason="",
+        error=None,
+
+        final_verification_required=True
+    )
+
+
+===========================================================================
+workflows/nodes.py
+===========================================================================
+
+from tools.scientific_feedback import enrich_review
+
+import json
+import hashlib
+from pathlib import Path
+from datetime import datetime, timezone
+
+from workflows.state import GraphState
+
+from tools.document_loader import load_document
+from tools.chunker import chunk_document
+
+from agents.analyst import analyze_course
+from agents.schemas import LearningObjective
+
+from agents.generator import (
+    generate_qcm,
+    generate_exercise,
+    generate_summary
+)
+
+from agents.hybrid_critic import evaluate_hybrid
+from agents.corrector import correct_content
+
+
+# ==================================================
+# FONCTIONS UTILITAIRES
+# ==================================================
+
+def add_event(state, agent, message):
+
+    event = {
+        "agent": agent,
+        "message": message,
+        "timestamp": datetime.now(
+            timezone.utc
+        ).isoformat()
+    }
+
+    print(f"[{agent.upper()}] {message}", flush=True)
+
+    return state.get("events", []) + [event]
+
+
+def fail_node(state, step, error):
+
+    return {
+        "status": "failed",
+        "current_step": step,
+        "error": str(error),
+        "stop_reason": f"{step}_failed",
+        "events": add_event(
+            state, step, f"Erreur : {error}"
+        )
+    }
+
+
+def fingerprint(item):
+
+    payload = json.dumps(
+        item.content.model_dump(),
+        ensure_ascii=False,
+        sort_keys=True
+    )
+
+    return hashlib.sha256(
+        payload.encode("utf-8")
+    ).hexdigest()
+
+
+# ==================================================
+# NOEUD 1 : CHARGEMENT DU DOCUMENT
+# ==================================================
+
+def load_node(state: GraphState):
+
+    try:
+
+        path = Path(state["document_path"])
+
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"Document introuvable : {path}"
+            )
+
+        document = load_document(path)
+
+        return {
+            "document": document,
+            "sections": document["sections"],
+            "status": "document_loaded",
+            "current_step": "load",
+            "events": add_event(
+                state,
+                "load",
+                f"{document['filename']} charge : "
+                f"{len(document['sections'])} sections"
+            )
+        }
+
+    except Exception as error:
+        return fail_node(state, "load", error)
+
+
+# ==================================================
+# NOEUD 2 : DECOUPAGE
+# ==================================================
+
+def chunk_node(state: GraphState):
+
+    try:
+
+        chunks = chunk_document(
+            state["document"],
+            chunk_size=250,
+            overlap=40
+        )
+
+        if not chunks:
+            raise ValueError("Aucun passage disponible.")
+
+        return {
+            "chunks": chunks,
+            "status": "document_chunked",
+            "current_step": "chunk",
+            "events": add_event(
+                state,
+                "chunk",
+                f"{len(chunks)} passages disponibles"
+            )
+        }
+
+    except Exception as error:
+        return fail_node(state, "chunk", error)
+
+
+# ==================================================
+# NOEUD 3 : ANALYSE PEDAGOGIQUE
+# ==================================================
+
+def analyze_node(state: GraphState):
+
+    try:
+
+        analysis = analyze_course(
+            state["chunks"],
+            batch_size=1
+        )
+
+        if hasattr(analysis, "model_dump"):
+            analysis = analysis.model_dump()
+
+        if not isinstance(analysis, dict):
+            raise TypeError(
+                "Format d'analyse inattendu."
+            )
+
+        objectives = [
+            LearningObjective.model_validate(obj)
+            for obj in analysis["objectives"]
+        ]
+
+        if not objectives:
+            raise ValueError(
+                "Aucun objectif pedagogique disponible."
+            )
+
+        return {
+            "analysis": analysis,
+            "objectives": objectives,
+            "status": "analyzed",
+            "current_step": "analyze",
+            "events": add_event(
+                state,
+                "analyst",
+                f"{len(objectives)} objectifs identifies"
+            )
+        }
+
+    except Exception as error:
+        return fail_node(state, "analyze", error)
+
+
+# ==================================================
+# NOEUD 4 : SELECTION DE L'OBJECTIF
+# ==================================================
+
+def select_node(state: GraphState):
+
+    try:
+
+        index = state["objective_index"]
+        objectives = state["objectives"]
+
+        if index >= len(objectives):
+            raise IndexError(
+                f"Objectif {index} indisponible. "
+                f"Nombre d'objectifs : {len(objectives)}"
+            )
+
+        objective = LearningObjective.model_validate(
+            objectives[index]
+        )
+
+        chunk = next(
+            (
+                c for c in state["chunks"]
+                if c["chunk_id"] == objective.source_id
+            ),
+            None
+        )
+
+        if chunk is None:
+            raise ValueError(
+                "Passage source introuvable."
+            )
+
+        return {
+            "selected_objective": objective,
+            "selected_chunk": chunk,
+            "current_step": "select",
+            "events": add_event(
+                state,
+                "selection",
+                f"Objectif : {objective.concept} | "
+                f"Bloom : {objective.bloom_level}"
+            )
+        }
+
+    except Exception as error:
+        return fail_node(state, "select", error)
+
+
+# ==================================================
+# NOEUD 5 : GENERATION
+# ==================================================
+
+def generate_node(state: GraphState):
+
+    try:
+
+        objective = state["selected_objective"]
+        chunk = state["selected_chunk"]
+
+        kind = state["content_type"]
+        difficulty = state["difficulty"]
+
+        if kind == "qcm":
+
+            item = generate_qcm(
+                objective,
+                chunk,
+                difficulty=difficulty
+            )
+
+        elif kind in ("theorique", "pratique"):
+
+            item = generate_exercise(
+                objective,
+                chunk,
+                exercise_type=kind,
+                difficulty=difficulty
+            )
+
+        elif kind == "fiche_revision":
+
+            item = generate_summary(
+                objective,
+                chunk
+            )
+
+        else:
+            raise ValueError(
+                f"Type de contenu invalide : {kind}"
+            )
+
+        return {
+            "initial_content": item,
+            "current_content": item,
+            "seen_contents": [fingerprint(item)],
+            "status": "generated",
+            "current_step": "generate",
+            "events": add_event(
+                state,
+                "generator",
+                f"Contenu genere : {kind}"
+            )
+        }
+
+    except Exception as error:
+        return fail_node(state, "generate", error)
+
+
+# ==================================================
+# NOEUD 6 : EVALUATION HYBRIDE
+# ==================================================
+
+def evaluate_node(state: GraphState):
+
+    try:
+
+        item = state["current_content"]
+        chunk = state["selected_chunk"]
+
+        iteration = state["evaluations"] + 1
+
+        review = evaluate_hybrid(
+            item,
+            chunk,
+            iteration=iteration
+        )
+
+        history = state["history"] + [
+            {
+                "iteration": iteration,
+                "content": item.model_dump(),
+                "review": review.model_dump()
+            }
+        ]
+
+        return {
+            "current_review": review,
+            "evaluations": iteration,
+            "history": history,
+            "status": "evaluated",
+            "current_step": "evaluate",
+            "events": add_event(
+                state,
+                "critic",
+                f"Iteration {iteration} | "
+                f"Score : "
+                f"{review.critic_report.global_score}/100 | "
+                f"Decision : {review.decision}"
+            )
+        }
+
+    except Exception as error:
+
+        return {
+            "status": "requires_human_review",
+            "current_step": "evaluate",
+            "error": str(error),
+            "stop_reason": "evaluation_failed",
+            "events": add_event(
+                state,
+                "critic",
+                f"Evaluation impossible : {error}"
+            )
+        }
+
+
+# ==================================================
+# NOEUD 7 : CORRECTION
+# ==================================================
+
+def correct_node(state: GraphState):
+
+    try:
+
+        if state["corrections"] >= state["max_corrections"]:
+
+            return {
+                "status": "requires_human_review",
+                "current_step": "correct",
+                "stop_reason": "max_corrections_reached",
+                "events": add_event(
+                    state,
+                    "corrector",
+                    "Limite de corrections atteinte"
+                )
+            }
+
+        review = state["current_review"]
+
+        scientific_report = state.get("scientific_report")
+
+        if scientific_report is not None:
+
+            history = state.get("scientific_history", [])
+
+            if not history:
+                raise ValueError(
+                    "Historique scientifique absent."
+                )
+
+            if history[-1]["content_fingerprint"] != fingerprint(
+                state["current_content"]
+            ):
+                raise ValueError(
+                    "Rapport scientifique obsolete."
+                )
+
+            review = enrich_review(
+                review,
+                scientific_report
+            )
+
+        corrected = correct_content(
+            state["current_content"],
+            state["selected_chunk"],
+            review
+        )
+
+        signature = fingerprint(corrected)
+
+        if signature in state["seen_contents"]:
+
+            return {
+                "status": "requires_human_review",
+                "current_step": "correct",
+                "stop_reason": "repeated_content",
+                "events": add_event(
+                    state,
+                    "corrector",
+                    "Contenu deja rencontre. Arret."
+                )
+            }
+
+        count = state["corrections"] + 1
+
+        return {
+            "current_content": corrected,
+            "current_review": None,
+            "scientific_report": None,
+            "corrections": count,
+            "seen_contents": (
+                state["seen_contents"] + [signature]
+            ),
+            "status": "corrected",
+            "current_step": "correct",
+            "events": add_event(
+                state,
+                "corrector",
+                f"Correction {count} effectuee"
+            )
+        }
+
+    except Exception as error:
+
+        return {
+            "status": "requires_human_review",
+            "current_step": "correct",
+            "error": str(error),
+            "stop_reason": "correction_failed",
+            "events": add_event(
+                state,
+                "corrector",
+                f"Correction impossible : {error}"
+            )
+        }
+
+
+# ==================================================
+# NOEUD 8 : FINALISATION
+# ==================================================
+
+def finalize_node(state: GraphState):
+
+    status = state["status"]
+    reason = state.get("stop_reason", "")
+
+    review = state.get("current_review")
+    report = state.get("scientific_report")
+
+    history = state.get("scientific_history", [])
+    item = state.get("current_content")
+
+    fresh_report = bool(
+        report is not None
+        and history
+        and item is not None
+        and history[-1]["content_fingerprint"]
+        == fingerprint(item)
+    )
+
+    if status in ("failed", "requires_human_review"):
+        pass
+
+    elif (
+        report is not None
+        and report.execution is not None
+        and report.execution.status in (
+            "isolation_unavailable",
+            "internal_error"
+        )
+    ):
+
+        status = "requires_human_review"
+        reason = "scientific_backend_failure"
+
+    elif (
+        status == "scientifically_checked"
+        and review is not None
+        and fresh_report
+        and review.decision == "accepted_by_critic"
+        and report.status in (
+            "verified",
+            "not_applicable"
+        )
+    ):
+
+        status = "accepted_pending_verification"
+        reason = "combined_acceptance"
+
+    elif state["corrections"] >= state["max_corrections"]:
+
+        status = "requires_human_review"
+        reason = "max_corrections_reached"
+
+    else:
+
+        status = "requires_human_review"
+        reason = "verification_required"
+
+    return {
+        "status": status,
+        "stop_reason": reason,
+        "current_step": "finalize",
+        "final_verification_required": True,
+        "events": add_event(
+            state,
+            "workflow",
+            f"Fin du traitement : {status}"
+        )
+    }
+
+
+# ==================================================
+# NOEUD : VERIFICATION SCIENTIFIQUE
+# ==================================================
+
+from tools.scientific_verifier import verify_content
+
+from tools.verification_schemas import (
+    ScientificVerificationReport,
+    SecurityIssue
+)
+
+
+def verify_node(state: GraphState):
+
+    item = state["current_content"]
+
+    content_id = getattr(
+        item,
+        "question_id",
+        getattr(item, "summary_id", None)
+    )
+
+    try:
+
+        report = verify_content(
+            item,
+            state["scientific_limits"]
+        )
+
+    except Exception as error:
+
+        report = ScientificVerificationReport(
+            content_id=content_id,
+            method="none",
+            status="requires_human_review",
+            explanation=(
+                "Erreur du verificateur scientifique."
+            ),
+            issues=[
+                SecurityIssue(
+                    category="execution",
+                    severity="majeure",
+                    message=str(error)
+                )
+            ]
+        )
+
+    count = state["scientific_checks"] + 1
+
+    history = state["scientific_history"] + [
+        {
+            "iteration": state["evaluations"],
+            "verification_number": count,
+            "content_fingerprint": fingerprint(item),
+            "report": report.model_dump(mode="json")
+        }
+    ]
+
+    return {
+        "scientific_report": report,
+        "scientific_history": history,
+        "scientific_checks": count,
+        "status": "scientifically_checked",
+        "current_step": "verify",
+        "final_verification_required": True,
+        "events": add_event(
+            state,
+            "scientific_verifier",
+            f"Verification {count} | "
+            f"Methode : {report.method} | "
+            f"Statut : {report.status}"
+        )
+    }
+
+
+===========================================================================
+workflows/routing.py
+===========================================================================
+
+from typing import Literal
+
+from workflows.state import GraphState
+
+
+TERMINAL_STATUSES = {
+    "failed",
+    "requires_human_review",
+    "accepted_pending_verification"
+}
+
+
+def is_terminal(state: GraphState) -> bool:
+
+    return state.get("status") in TERMINAL_STATUSES
+
+
+# ==========================================
+# TRANSITIONS DU TRAITEMENT DOCUMENTAIRE
+# ==========================================
+
+def route_after_load(
+    state: GraphState
+) -> Literal["chunk", "finalize"]:
+
+    if is_terminal(state):
+        return "finalize"
+
+    return "chunk"
+
+
+def route_after_chunk(
+    state: GraphState
+) -> Literal["analyze", "finalize"]:
+
+    if is_terminal(state):
+        return "finalize"
+
+    return "analyze"
+
+
+def route_after_analyze(
+    state: GraphState
+) -> Literal["select", "finalize"]:
+
+    if is_terminal(state):
+        return "finalize"
+
+    return "select"
+
+
+def route_after_select(
+    state: GraphState
+) -> Literal["generate", "finalize"]:
+
+    if is_terminal(state):
+        return "finalize"
+
+    return "generate"
+
+
+def route_after_generate(
+    state: GraphState
+) -> Literal["evaluate", "finalize"]:
+
+    if is_terminal(state):
+        return "finalize"
+
+    return "evaluate"
+
+
+# ==========================================
+# TRANSITIONS DE LA REFLECTION LOOP
+# ==========================================
+
+def route_after_evaluate(
+    state: GraphState
+) -> Literal["verify", "finalize"]:
+
+    if is_terminal(state):
+        return "finalize"
+
+    if state.get("current_review") is None:
+        return "finalize"
+
+    return "verify"
+
+
+def route_after_verify(
+    state: GraphState
+) -> Literal["correct", "finalize"]:
+
+    if is_terminal(state):
+        return "finalize"
+
+    review = state.get("current_review")
+    report = state.get("scientific_report")
+
+    if review is None or report is None:
+        return "finalize"
+
+    # Une panne technique du backend ne doit pas
+    # provoquer une regeneration inutile du contenu.
+
+    if (
+        report.execution is not None
+        and report.execution.status in (
+            "isolation_unavailable",
+            "internal_error"
+        )
+    ):
+        return "finalize"
+
+    if (
+        review.decision == "accepted_by_critic"
+        and report.status in (
+            "verified",
+            "not_applicable"
+        )
+    ):
+        return "finalize"
+
+    if state["corrections"] >= state["max_corrections"]:
+        return "finalize"
+
+    return "correct"
+
+
+def route_after_correct(
+    state: GraphState
+) -> Literal["evaluate", "finalize"]:
+
+    if is_terminal(state):
+        return "finalize"
+
+    if state.get("status") != "corrected":
+        return "finalize"
+
+    return "evaluate"
+
+
+===========================================================================
+workflows/graph.py
+===========================================================================
+
+from langgraph.graph import StateGraph, START, END
+
+from workflows.state import (
+    GraphState,
+    ContentType,
+    Difficulty,
+    create_initial_state
+)
+
+from workflows.nodes import (
+    load_node,
+    chunk_node,
+    analyze_node,
+    select_node,
+    generate_node,
+    evaluate_node,
+    verify_node,
+    correct_node,
+    finalize_node
+)
+
+from workflows.routing import (
+    route_after_load,
+    route_after_chunk,
+    route_after_analyze,
+    route_after_select,
+    route_after_generate,
+    route_after_evaluate,
+    route_after_verify,
+    route_after_correct
+)
+
+
+# ==================================================
+# CONSTRUCTION DU GRAPHE SCIENTIFIQUE
+# ==================================================
+
+def build_graph():
+
+    builder = StateGraph(GraphState)
+
+    # Enregistrement des neuf noeuds
+
+    builder.add_node("load", load_node)
+    builder.add_node("chunk", chunk_node)
+    builder.add_node("analyze", analyze_node)
+    builder.add_node("select", select_node)
+    builder.add_node("generate", generate_node)
+    builder.add_node("evaluate", evaluate_node)
+    builder.add_node("verify", verify_node)
+    builder.add_node("correct", correct_node)
+    builder.add_node("finalize", finalize_node)
+
+    # Point d'entree
+
+    builder.add_edge(START, "load")
+
+    # Traitement documentaire
+
+    builder.add_conditional_edges(
+        "load",
+        route_after_load,
+        {
+            "chunk": "chunk",
+            "finalize": "finalize"
+        }
+    )
+
+    builder.add_conditional_edges(
+        "chunk",
+        route_after_chunk,
+        {
+            "analyze": "analyze",
+            "finalize": "finalize"
+        }
+    )
+
+    # Analyse pedagogique
+
+    builder.add_conditional_edges(
+        "analyze",
+        route_after_analyze,
+        {
+            "select": "select",
+            "finalize": "finalize"
+        }
+    )
+
+    builder.add_conditional_edges(
+        "select",
+        route_after_select,
+        {
+            "generate": "generate",
+            "finalize": "finalize"
+        }
+    )
+
+    # Generation
+
+    builder.add_conditional_edges(
+        "generate",
+        route_after_generate,
+        {
+            "evaluate": "evaluate",
+            "finalize": "finalize"
+        }
+    )
+
+    # Critique pedagogique
+
+    builder.add_conditional_edges(
+        "evaluate",
+        route_after_evaluate,
+        {
+            "verify": "verify",
+            "finalize": "finalize"
+        }
+    )
+
+    # Verification scientifique
+
+    builder.add_conditional_edges(
+        "verify",
+        route_after_verify,
+        {
+            "correct": "correct",
+            "finalize": "finalize"
+        }
+    )
+
+    # Reflection Loop
+
+    builder.add_conditional_edges(
+        "correct",
+        route_after_correct,
+        {
+            "evaluate": "evaluate",
+            "finalize": "finalize"
+        }
+    )
+
+    # Point de sortie
+
+    builder.add_edge("finalize", END)
+
+    return builder.compile()
+
+
+# ==================================================
+# EXECUTION DU WORKFLOW
+# ==================================================
+
+def run_workflow(
+    document_path: str,
+    content_type: ContentType = "qcm",
+    difficulty: Difficulty = "Intermédiaire",
+    objective_index: int = 0,
+    max_corrections: int = 2
+):
+
+    state = create_initial_state(
+        document_path=document_path,
+        content_type=content_type,
+        difficulty=difficulty,
+        objective_index=objective_index,
+        max_corrections=max_corrections
+    )
+
+    graph = build_graph()
+
+    recursion_limit = 25 + 3 * max_corrections
+
+    return graph.invoke(
+        state,
+        config={
+            "recursion_limit": recursion_limit
+        }
+    )
+
+
+===========================================================================
+tools/scientific_feedback.py
+===========================================================================
+
+from agents.critic_schemas import (
+    HybridReview,
+    DetectedIssue
+)
+
+from tools.verification_schemas import (
+    ScientificVerificationReport
+)
+
+
+BLOCKING_STATUSES = {
+    "incorrect",
+    "ambiguous",
+    "not_verifiable",
+    "requires_human_review"
+}
+
+
+def scientific_feedback(
+    report: ScientificVerificationReport
+) -> list[DetectedIssue]:
+
+    if report.status not in BLOCKING_STATUSES:
+        return []
+
+    evidence = [
+        f"Statut scientifique : {report.status}",
+        report.explanation
+    ]
+
+    if report.expected_answer is not None:
+        evidence.append(
+            f"Reponse attendue : {report.expected_answer}"
+        )
+
+    if report.computed_answer is not None:
+        evidence.append(
+            f"Resultat calcule : {report.computed_answer}"
+        )
+
+    if report.matching_options:
+        evidence.append(
+            "Options correspondantes : "
+            + ", ".join(report.matching_options)
+        )
+
+    if report.execution is not None:
+
+        evidence.append(
+            "Execution : " + report.execution.status
+        )
+
+        if report.execution.stderr:
+            evidence.append(
+                report.execution.stderr[:180]
+            )
+
+    for issue in report.issues:
+        evidence.append(issue.message)
+
+    suggestions = {
+        "incorrect": (
+            "Verifier le programme et recalculer "
+            "la reponse attendue."
+        ),
+        "ambiguous": (
+            "Creer des propositions distinctes "
+            "avec une seule bonne reponse."
+        ),
+        "not_verifiable": (
+            "Rendre le contenu verifiable lorsque "
+            "sa nature le permet, sans inventer de donnees."
+        ),
+        "requires_human_review": (
+            "Corriger les anomalies identifiees "
+            "et respecter les restrictions de la sandbox."
+        )
+    }
+
+    criterion = (
+        "completeness"
+        if report.status == "not_verifiable"
+        else "accuracy"
+    )
+
+    return [
+        DetectedIssue(
+            criterion=criterion,
+            severity="majeure",
+            description=" | ".join(evidence)[:500],
+            suggestion=suggestions[report.status]
+        )
+    ]
+
+
+def enrich_review(
+    review: HybridReview,
+    report: ScientificVerificationReport
+) -> HybridReview:
+
+    if review.content_id != report.content_id:
+        raise ValueError(
+            "Les rapports concernent des contenus differents."
+        )
+
+    feedback = scientific_feedback(report)
+
+    if not feedback:
+        return review.model_copy(deep=True)
+
+    data = review.model_dump()
+
+    data["final_issues"] += [
+        item.model_dump()
+        for item in feedback
+    ]
+
+    data["decision"] = "needs_revision"
+
+    return HybridReview.model_validate(data)
+
+
+===========================================================================
+agents/generator.py
+===========================================================================
+
+from tools.content_normalizer import normalize_qcm
+import json
+
+from uuid import uuid4
+
+from langchain_core.messages import (
+    SystemMessage,
+    HumanMessage
+)
+
+from config import BASE_DIR, MAX_RETRIES
+from tools.llm import get_llm
+
+from agents.schemas import LearningObjective
+
+from agents.generation_schemas import (
+    QCMContent,
+    GeneratedQCM,
+    Difficulty
+)
+
+from agents.analyst import (
+    normalize,
+    concept_in_evidence
+)
+
+
+QCM_PROMPT_PATH = (
+    BASE_DIR / "prompts" / "generator_qcm.txt"
+)
+
+
+def validate_input(objective, chunk):
+
+    if objective.source_id != chunk["chunk_id"]:
+        raise ValueError(
+            "L'objectif et le passage ne correspondent pas."
+        )
+
+    if normalize(objective.evidence) not in normalize(
+        chunk["text"]
+    ):
+        raise ValueError(
+            "La preuve est absente du passage source."
+        )
+
+    if not concept_in_evidence(
+        objective.concept,
+        chunk["text"]
+    ):
+        raise ValueError(
+            "La notion est absente du passage."
+        )
+
+
+def generate_qcm(
+    objective: LearningObjective,
+    chunk: dict,
+    difficulty: Difficulty = "Facile",
+    llm=None
+) -> GeneratedQCM:
+
+    validate_input(objective, chunk)
+
+    if difficulty not in (
+        "Facile", "Intermédiaire", "Difficile"
+    ):
+        raise ValueError("Difficulte invalide.")
+
+    if llm is None:
+        llm = get_llm()
+
+    prompt = QCM_PROMPT_PATH.read_text(
+        encoding="utf-8"
+    )
+
+    payload = {
+        "concept": objective.concept,
+        "objective": objective.objective,
+        "bloom_level": objective.bloom_level,
+        "difficulty": difficulty,
+        "passage": chunk["text"]
+    }
+
+    feedback = ""
+    last_error = None
+
+    for attempt in range(1, MAX_RETRIES + 1):
+
+        model = llm.model_copy(
+            update={
+                "num_predict": 600,
+                "temperature": min(
+                    0.1 + 0.2 * (attempt - 1),
+                    0.5
+                )
+            }
+        ).bind(
+            format=QCMContent.model_json_schema()
+        )
+
+        try:
+
+            response = model.invoke([
+                SystemMessage(content=prompt),
+                HumanMessage(
+                    content=(
+                        json.dumps(
+                            payload,
+                            ensure_ascii=False
+                        )
+                        + feedback
+                    )
+                )
+            ])
+
+            content = QCMContent.model_validate_json(
+                response.content
+            )
+
+            content = normalize_qcm(content)
+
+            return GeneratedQCM(
+                question_id=(
+                    "QCM-" + uuid4().hex[:12]
+                ),
+                content=content,
+                concept=objective.concept,
+                learning_objective=objective.objective,
+                bloom_level=objective.bloom_level,
+                difficulty=difficulty,
+                source_id=chunk["chunk_id"],
+                source_file=chunk["source"],
+                source_type=chunk["source_type"],
+                source_number=chunk["source_number"],
+                evidence=objective.evidence
+            )
+
+        except ValueError as error:
+
+            last_error = error
+
+            print(
+                f"[ATTENTION] Tentative "
+                f"{attempt}/{MAX_RETRIES} : {error}",
+                flush=True
+            )
+
+            feedback = (
+                "\n\nCorrige la reponse precedente."
+                "\nErreur : "
+                + str(error)[:300]
+                + "\nRespecte exactement le schema JSON."
+            )
+
+    raise RuntimeError(
+        f"Echec de generation du QCM : {last_error}"
+    )
+
+
+from agents.generation_schemas import (
+    ExerciseContent,
+    GeneratedExercise,
+    ExerciseType
+)
+
+
+EXERCISE_PROMPT_PATH = (
+    BASE_DIR / "prompts" / "generator_exercise.txt"
+)
+
+
+def generate_exercise(
+    objective: LearningObjective,
+    chunk: dict,
+    exercise_type: ExerciseType = "theorique",
+    difficulty: Difficulty = "Intermédiaire",
+    llm=None
+) -> GeneratedExercise:
+
+    validate_input(objective, chunk)
+
+    if exercise_type not in (
+        "theorique", "pratique"
+    ):
+        raise ValueError("Type d'exercice invalide.")
+
+    if difficulty not in (
+        "Facile", "Intermédiaire", "Difficile"
+    ):
+        raise ValueError("Difficulte invalide.")
+
+    if llm is None:
+        llm = get_llm()
+
+    prompt = EXERCISE_PROMPT_PATH.read_text(
+        encoding="utf-8"
+    )
+
+    payload = {
+        "exercise_type": exercise_type,
+        "concept": objective.concept,
+        "objective": objective.objective,
+        "bloom_level": objective.bloom_level,
+        "difficulty": difficulty,
+        "passage": chunk["text"]
+    }
+
+    feedback = ""
+    last_error = None
+
+    for attempt in range(1, MAX_RETRIES + 1):
+
+        model = llm.model_copy(
+            update={
+                "num_predict": 800,
+                "temperature": min(
+                    0.1 + 0.2 * (attempt - 1),
+                    0.5
+                )
+            }
+        ).bind(
+            format=ExerciseContent.model_json_schema()
+        )
+
+        try:
+
+            response = model.invoke([
+                SystemMessage(content=prompt),
+                HumanMessage(
+                    content=(
+                        json.dumps(
+                            payload,
+                            ensure_ascii=False
+                        )
+                        + feedback
+                    )
+                )
+            ])
+
+            content = ExerciseContent.model_validate_json(
+                response.content
+            )
+
+            if content.solution_code.strip():
+
+                compile(
+                    content.solution_code,
+                    "<generated_code>",
+                    "exec"
+                )
+
+            return GeneratedExercise(
+                question_id=(
+                    "EX-" + uuid4().hex[:12]
+                ),
+                question_type=exercise_type,
+                content=content,
+                concept=objective.concept,
+                learning_objective=objective.objective,
+                bloom_level=objective.bloom_level,
+                difficulty=difficulty,
+                source_id=chunk["chunk_id"],
+                source_file=chunk["source"],
+                source_type=chunk["source_type"],
+                source_number=chunk["source_number"],
+                evidence=objective.evidence
+            )
+
+        except (ValueError, SyntaxError) as error:
+
+            last_error = error
+
+            print(
+                f"[ATTENTION] Tentative "
+                f"{attempt}/{MAX_RETRIES} : {error}",
+                flush=True
+            )
+
+            feedback = (
+                "\n\nCorrige la reponse precedente."
+                "\nErreur : "
+                + str(error)[:300]
+                + "\nRespecte le schema JSON."
+                + "\nLe code Python doit etre syntaxiquement valide."
+            )
+
+    raise RuntimeError(
+        f"Echec de generation : {last_error}"
+    )
+
+
+from agents.generation_schemas import (
+    SummaryContent,
+    GeneratedSummary
+)
+
+
+SUMMARY_PROMPT_PATH = (
+    BASE_DIR / "prompts" / "generator_summary.txt"
+)
+
+
+def generate_summary(
+    objective: LearningObjective,
+    chunk: dict,
+    llm=None
+) -> GeneratedSummary:
+
+    validate_input(objective, chunk)
+
+    if llm is None:
+        llm = get_llm()
+
+    prompt = SUMMARY_PROMPT_PATH.read_text(
+        encoding="utf-8"
+    )
+
+    payload = {
+        "concept": objective.concept,
+        "objective": objective.objective,
+        "bloom_level": objective.bloom_level,
+        "passage": chunk["text"]
+    }
+
+    feedback = ""
+    last_error = None
+
+    for attempt in range(1, MAX_RETRIES + 1):
+
+        model = llm.model_copy(
+            update={
+                "num_predict": 750,
+                "temperature": min(
+                    0.1 + 0.2 * (attempt - 1),
+                    0.5
+                )
+            }
+        ).bind(
+            format=SummaryContent.model_json_schema()
+        )
+
+        try:
+
+            response = model.invoke([
+                SystemMessage(content=prompt),
+                HumanMessage(
+                    content=(
+                        json.dumps(
+                            payload,
+                            ensure_ascii=False
+                        )
+                        + feedback
+                    )
+                )
+            ])
+
+            content = SummaryContent.model_validate_json(
+                response.content
+            )
+
+            return GeneratedSummary(
+                summary_id=(
+                    "SUM-" + uuid4().hex[:12]
+                ),
+                content=content,
+                concept=objective.concept,
+                learning_objective=objective.objective,
+                bloom_level=objective.bloom_level,
+                source_id=chunk["chunk_id"],
+                source_file=chunk["source"],
+                source_type=chunk["source_type"],
+                source_number=chunk["source_number"],
+                evidence=objective.evidence
+            )
+
+        except ValueError as error:
+
+            last_error = error
+
+            print(
+                f"[ATTENTION] Tentative "
+                f"{attempt}/{MAX_RETRIES} : {error}",
+                flush=True
+            )
+
+            feedback = (
+                "\n\nCorrige la reponse precedente."
+                "\nErreur : "
+                + str(error)[:300]
+                + "\nRespecte exactement le schema JSON."
+            )
+
+    raise RuntimeError(
+        f"Echec de generation de la fiche : {last_error}"
+    )
+
+
+===========================================================================
+agents/corrector.py
+===========================================================================
+
+from tools.content_normalizer import normalize_qcm
+import json
+
+from langchain_core.messages import (
+    SystemMessage,
+    HumanMessage
+)
+
+from config import BASE_DIR, MAX_RETRIES
+from tools.llm import get_llm
+
+from agents.critic_schemas import HybridReview
+
+from agents.generation_schemas import (
+    GeneratedQCM,
+    GeneratedExercise,
+    GeneratedSummary,
+    QCMContent,
+    ExerciseContent,
+    SummaryContent
+)
+
+from tools.content_checks import check_content
+
+
+CORRECTOR_PROMPT_PATH = (
+    BASE_DIR / "prompts" / "corrector.txt"
+)
+
+
+def correct_content(
+    item,
+    chunk,
+    review: HybridReview,
+    llm=None
+):
+
+    if isinstance(item, GeneratedQCM):
+        schema = QCMContent
+        content_id = item.question_id
+
+    elif isinstance(item, GeneratedExercise):
+        schema = ExerciseContent
+        content_id = item.question_id
+
+    elif isinstance(item, GeneratedSummary):
+        schema = SummaryContent
+        content_id = item.summary_id
+
+    else:
+        raise TypeError("Type de contenu non supporte.")
+
+    if review.content_id != content_id:
+        raise ValueError("Rapport critique incompatible.")
+
+    if item.source_id != chunk["chunk_id"]:
+        raise ValueError("Passage source incompatible.")
+
+    if llm is None:
+        llm = get_llm()
+
+    prompt = CORRECTOR_PROMPT_PATH.read_text(
+        encoding="utf-8"
+    )
+
+    payload = {
+        "content_type": getattr(
+            item, "question_type", "fiche_revision"
+        ),
+        "concept": item.concept,
+        "objective": item.learning_objective,
+        "bloom_level": item.bloom_level,
+        "difficulty": getattr(
+            item, "difficulty", "Non specifiee"
+        ),
+        "source_passage": chunk["text"],
+        "issues": [
+            issue.model_dump()
+            for issue in review.final_issues
+        ],
+        "scores": (
+            review.critic_report.evaluation
+            .scores.model_dump()
+        )
+    }
+
+    if review.solver_result is not None:
+        payload["solver_feedback"] = (
+            review.solver_result.reasoning
+        )
+
+    feedback = ""
+    last_error = None
+
+    for attempt in range(1, MAX_RETRIES + 1):
+
+        model = llm.model_copy(
+            update={
+                "num_predict": 1000,
+                "temperature": min(
+                    0.1 + 0.2 * (attempt - 1),
+                    0.5
+                )
+            }
+        ).bind(
+            format=schema.model_json_schema()
+        )
+
+        try:
+
+            response = model.invoke([
+                SystemMessage(content=prompt),
+                HumanMessage(
+                    content=json.dumps(
+                        payload,
+                        ensure_ascii=False
+                    ) + feedback
+                )
+            ])
+
+            corrected = schema.model_validate_json(
+                response.content
+            )
+
+            if isinstance(corrected, QCMContent):
+                corrected = normalize_qcm(corrected)
+
+            if (
+                corrected.model_dump()
+                == item.content.model_dump()
+            ):
+                raise ValueError(
+                    "Le contenu n'a pas ete modifie."
+                )
+
+            data = item.model_dump()
+            data["content"] = corrected.model_dump()
+            data["status"] = "pending_review"
+
+            updated_item = type(item).model_validate(data)
+
+            issues = check_content(updated_item)
+
+            blocking = [
+                issue for issue in issues
+                if issue.severity in (
+                    "majeure", "critique"
+                )
+            ]
+
+            if blocking:
+                raise ValueError(
+                    "; ".join(
+                        issue.description
+                        for issue in blocking
+                    )
+                )
+
+            return updated_item
+
+        except (ValueError, SyntaxError) as error:
+
+            last_error = error
+
+            print(
+                f"[CORRECTEUR] Tentative "
+                f"{attempt}/{MAX_RETRIES} : {error}",
+                flush=True
+            )
+
+            feedback = (
+                "\nErreur precedente : "
+                + str(error)[:400]
+                + "\nCorrige cette erreur."
+                + "\nRespecte le schema JSON."
+            )
+
+    raise RuntimeError(
+        f"Echec de correction : {last_error}"
+    )
+
+
+===========================================================================
+agents/generation_schemas.py
+===========================================================================
+
+from typing import Literal
+
+from pydantic import (
+    BaseModel,
+    Field,
+    ConfigDict,
+    model_validator
+)
+
+from agents.schemas import BloomLevel
+
+
+Difficulty = Literal[
+    "Facile",
+    "Intermédiaire",
+    "Difficile"
+]
+
+AnswerLetter = Literal["A", "B", "C", "D"]
+
+
+class QCMContent(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True
+    )
+
+    question: str = Field(
+        min_length=10,
+        max_length=500
+    )
+
+    option_a: str = Field(min_length=1, max_length=300)
+    option_b: str = Field(min_length=1, max_length=300)
+    option_c: str = Field(min_length=1, max_length=300)
+    option_d: str = Field(min_length=1, max_length=300)
+
+    correct_answer: AnswerLetter
+
+    explanation: str = Field(
+        min_length=10,
+        max_length=600
+    )
+
+    @model_validator(mode="after")
+    def validate_options(self):
+
+        options = [
+            self.option_a,
+            self.option_b,
+            self.option_c,
+            self.option_d
+        ]
+
+        normalized = {
+            " ".join(option.casefold().split())
+            for option in options
+        }
+
+        if len(normalized) != 4:
+            raise ValueError(
+                "Les quatre propositions doivent etre distinctes."
+            )
+
+        return self
+
+
+class GeneratedQCM(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    question_id: str
+    question_type: Literal["qcm"] = "qcm"
+
+    content: QCMContent
+
+    concept: str
+    learning_objective: str
+    bloom_level: BloomLevel
+    difficulty: Difficulty
+
+    source_id: str
+    source_file: str
+    source_type: Literal["page", "slide"]
+    source_number: int
+    evidence: str
+
+    status: Literal["pending_review"] = "pending_review"
+
+
+ExerciseType = Literal[
+    "theorique",
+    "pratique"
+]
+
+
+class ExerciseContent(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True
+    )
+
+    statement: str = Field(
+        min_length=15,
+        max_length=1500
+    )
+
+    expected_answer: str = Field(
+        min_length=1,
+        max_length=2000
+    )
+
+    explanation: str = Field(
+        min_length=10,
+        max_length=1500
+    )
+
+    solution_code: str = Field(
+        default="",
+        max_length=4000
+    )
+
+
+class GeneratedExercise(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    question_id: str
+    question_type: ExerciseType
+
+    content: ExerciseContent
+
+    concept: str
+    learning_objective: str
+    bloom_level: BloomLevel
+    difficulty: Difficulty
+
+    source_id: str
+    source_file: str
+    source_type: Literal["page", "slide"]
+    source_number: int
+    evidence: str
+
+    status: Literal["pending_review"] = "pending_review"
+
+
+class SummaryContent(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid",
+        str_strip_whitespace=True
+    )
+
+    title: str = Field(
+        min_length=3,
+        max_length=120
+    )
+
+    definition: str = Field(
+        min_length=10,
+        max_length=600
+    )
+
+    key_points: list[str] = Field(
+        min_length=3,
+        max_length=6
+    )
+
+    example: str = Field(
+        min_length=5,
+        max_length=1000
+    )
+
+    common_mistakes: list[str] = Field(
+        min_length=2,
+        max_length=4
+    )
+
+    takeaway: str = Field(
+        min_length=10,
+        max_length=400
+    )
+
+
+class GeneratedSummary(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    summary_id: str
+    content: SummaryContent
+
+    concept: str
+    learning_objective: str
+    bloom_level: BloomLevel
+
+    source_id: str
+    source_file: str
+    source_type: Literal["page", "slide"]
+    source_number: int
+    evidence: str
+
+    status: Literal["pending_review"] = "pending_review"
+
+
+===========================================================================
+tests/test_graph_integration.py
+===========================================================================
+
+import json
+
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+
+from agents.generation_schemas import (
+    GeneratedQCM,
+    GeneratedExercise,
+    GeneratedSummary
+)
+
+from agents.critic_schemas import HybridReview
+
+from workflows.graph import run_workflow
+
+import workflows.nodes as nodes
+
+
+RESULTS = Path("results")
+
+BASELINE = (
+    RESULTS / "experiments" / "generator_final"
+)
+
+COURSE = "data/courses/cours_reel.pdf"
+
+
+def load_json(path):
+    return json.loads(
+        path.read_text(encoding="utf-8")
+    )
+
+
+@pytest.fixture
+def analysis():
+
+    return load_json(
+        RESULTS / "analysis_cours_reel.json"
+    )
+
+
+@pytest.fixture
+def qcm():
+
+    data = load_json(
+        BASELINE / "generated_questions.json"
+    )[1]
+
+    data["content"].update({
+        "question": """Quel message affiche ce programme Python ?
+```python
+note = 14
+if note >= 16:
+    print('Tres bien')
+elif note >= 10:
+    print('Admis')
+else:
+    print('Ajourne')
+```""",
+        "option_a": "Tres bien",
+        "option_b": "Admis",
+        "option_c": "Ajourne",
+        "option_d": "Erreur",
+        "correct_answer": "B",
+        "explanation": (
+            "14 est inferieur a 16 et superieur "
+            "ou egal a 10. Le programme affiche Admis."
+        )
+    })
+
+    return GeneratedQCM.model_validate(data)
+
+
+@pytest.fixture
+def review_template():
+
+    return load_json(
+        RESULTS / "hybrid_critic_reports.json"
+    )[0]
+
+
+def make_review(item, template, accepted, iteration):
+
+    data = json.loads(json.dumps(template))
+
+    content_id = getattr(
+        item,
+        "question_id",
+        getattr(item, "summary_id", None)
+    )
+
+    decision = (
+        "accepted_by_critic"
+        if accepted
+        else "needs_revision"
+    )
+
+    data["content_id"] = content_id
+    data["decision"] = decision
+    data["solver_result"] = None
+    data["solver_comparison"] = "not_applicable"
+    data["deterministic_issues"] = []
+
+    report = data["critic_report"]
+
+    report["content_id"] = content_id
+    report["source_id"] = item.source_id
+    report["iteration"] = iteration
+    report["decision"] = decision
+
+    if accepted:
+
+        scores = {
+            key: 10
+            for key in report["evaluation"]["scores"]
+        }
+
+        report["evaluation"]["scores"] = scores
+        report["evaluation"]["issues"] = []
+        report["global_score"] = 100
+        data["final_issues"] = []
+
+    return HybridReview.model_validate(data)
+
+
+@pytest.fixture
+def mocked_agents(
+    monkeypatch, analysis, qcm, review_template
+):
+
+    analyzer = Mock(return_value=analysis)
+
+    generator = Mock(return_value=qcm)
+
+    critic = Mock(
+        side_effect=lambda item, chunk, iteration=1:
+        make_review(
+            item, review_template, True, iteration
+        )
+    )
+
+    corrector = Mock()
+
+    monkeypatch.setattr(
+        nodes, "analyze_course", analyzer
+    )
+
+    monkeypatch.setattr(
+        nodes, "generate_qcm", generator
+    )
+
+    monkeypatch.setattr(
+        nodes, "evaluate_hybrid", critic
+    )
+
+    monkeypatch.setattr(
+        nodes, "correct_content", corrector
+    )
+
+    return {
+        "analyzer": analyzer,
+        "generator": generator,
+        "critic": critic,
+        "corrector": corrector
+    }
+
+
+def execute(max_corrections=2, **kwargs):
+
+    return run_workflow(
+        document_path=COURSE,
+        objective_index=1,
+        max_corrections=max_corrections,
+        **kwargs
+    )
+
+
+def modified_qcm(item, version):
+
+    content = item.content.model_copy(
+        update={
+            "question": (
+                f"Version {version} : "
+                + item.content.question
+            )
+        }
+    )
+
+    return item.model_copy(
+        update={"content": content}
+    )
+
+
+# ==========================================
+# ACCEPTATION IMMEDIATE
+# ==========================================
+
+def test_immediate_acceptance(mocked_agents):
+
+    result = execute()
+
+    assert result["status"] == (
+        "accepted_pending_verification"
+    )
+
+    assert result["evaluations"] == 1
+    assert result["corrections"] == 0
+    assert len(result["history"]) == 1
+
+    assert result["final_verification_required"] is True
+
+    mocked_agents["corrector"].assert_not_called()
+
+
+# ==========================================
+# CORRECTION REUSSIE
+# ==========================================
+
+def test_successful_revision(
+    mocked_agents, qcm, review_template
+):
+
+    corrected = modified_qcm(qcm, 2)
+
+    mocked_agents["critic"].side_effect = [
+        make_review(qcm, review_template, False, 1),
+        make_review(corrected, review_template, True, 2)
+    ]
+
+    mocked_agents["corrector"].return_value = corrected
+
+    result = execute()
+
+    assert result["status"] == (
+        "accepted_pending_verification"
+    )
+
+    assert result["evaluations"] == 2
+    assert result["corrections"] == 1
+    assert len(result["history"]) == 2
+
+    assert result["current_content"] == corrected
+
+    assert result["initial_content"] == qcm
+
+
+# ==========================================
+# LIMITE DE CORRECTIONS
+# ==========================================
+
+def test_maximum_revisions(
+    mocked_agents, qcm, review_template
+):
+
+    mocked_agents["critic"].side_effect = (
+        lambda item, chunk, iteration=1:
+        make_review(
+            item, review_template, False, iteration
+        )
+    )
+
+    mocked_agents["corrector"].side_effect = [
+        modified_qcm(qcm, 2),
+        modified_qcm(qcm, 3)
+    ]
+
+    result = execute(max_corrections=2)
+
+    assert result["status"] == "requires_human_review"
+
+    assert result["stop_reason"] == (
+        "max_corrections_reached"
+    )
+
+    assert result["evaluations"] == 3
+    assert result["corrections"] == 2
+    assert len(result["history"]) == 3
+
+
+# ==========================================
+# CONTENU REPETE
+# ==========================================
+
+def test_repeated_revision(
+    mocked_agents, qcm, review_template
+):
+
+    mocked_agents["critic"].side_effect = [
+        make_review(qcm, review_template, False, 1)
+    ]
+
+    mocked_agents["corrector"].return_value = qcm
+
+    result = execute()
+
+    assert result["status"] == "requires_human_review"
+    assert result["stop_reason"] == "repeated_content"
+    assert result["corrections"] == 0
+
+
+# ==========================================
+# GESTION DES ERREURS
+# ==========================================
+
+@pytest.mark.parametrize(
+    "agent,expected_reason,expected_status",
+    [
+        ("analyzer", "analyze_failed", "failed"),
+        ("generator", "generate_failed", "failed"),
+        (
+            "critic",
+            "evaluation_failed",
+            "requires_human_review"
+        )
+    ]
+)
+def test_agent_failure(
+    mocked_agents,
+    agent,
+    expected_reason,
+    expected_status
+):
+
+    mocked_agents[agent].side_effect = RuntimeError(
+        "Erreur simulee"
+    )
+
+    result = execute()
+
+    assert result["status"] == expected_status
+    assert result["stop_reason"] == expected_reason
+    assert result["error"] is not None
+    assert result["current_step"] == "finalize"
+
+
+def test_correction_failure(
+    mocked_agents, qcm, review_template
+):
+
+    mocked_agents["critic"].side_effect = [
+        make_review(qcm, review_template, False, 1)
+    ]
+
+    mocked_agents["corrector"].side_effect = RuntimeError(
+        "Correction impossible"
+    )
+
+    result = execute()
+
+    assert result["status"] == "requires_human_review"
+    assert result["stop_reason"] == "correction_failed"
+
+
+def test_missing_document(mocked_agents):
+
+    result = run_workflow(
+        document_path="inexistant_test.pdf"
+    )
+
+    assert result["status"] == "failed"
+    assert result["stop_reason"] == "load_failed"
+
+    for agent in mocked_agents.values():
+        agent.assert_not_called()
+
+
+# ==========================================
+# GENERATION MULTICONTENU
+# ==========================================
+
+@pytest.mark.parametrize(
+    "kind",
+    ["qcm", "theorique", "pratique", "fiche_revision"]
+)
+def test_content_types(
+    monkeypatch,
+    analysis,
+    qcm,
+    review_template,
+    kind
+):
+
+    monkeypatch.setattr(
+        nodes,
+        "analyze_course",
+        Mock(return_value=analysis)
+    )
+
+    if kind == "qcm":
+
+        item = qcm
+        function_name = "generate_qcm"
+
+    elif kind in ("theorique", "pratique"):
+
+        exercises = load_json(
+            BASELINE / "generated_exercises.json"
+        )
+
+        item = GeneratedExercise.model_validate(
+            next(
+                e for e in exercises
+                if e["question_type"] == kind
+            )
+        )
+
+        function_name = "generate_exercise"
+
+    else:
+
+        item = GeneratedSummary.model_validate(
+            load_json(
+                BASELINE / "generated_summary.json"
+            )
+        )
+
+        function_name = "generate_summary"
+
+    generator = Mock(return_value=item)
+
+    monkeypatch.setattr(
+        nodes, function_name, generator
+    )
+
+    monkeypatch.setattr(
+        nodes,
+        "evaluate_hybrid",
+        Mock(
+            side_effect=lambda item, chunk, iteration=1:
+            make_review(
+                item, review_template, True, iteration
+            )
+        )
+    )
+
+    objective_index = next(
+        index
+        for index, objective in enumerate(
+            analysis["objectives"]
+        )
+        if objective["source_id"] == item.source_id
+        and objective["concept"] == item.concept
+    )
+
+    result = run_workflow(
+        document_path=COURSE,
+        content_type=kind,
+        objective_index=objective_index
+    )
+
+    assert result["status"] == (
+        "accepted_pending_verification"
+    )
+
+    assert result["current_content"] == item
+
+    assert result["selected_chunk"]["chunk_id"] == (
+        item.source_id
+    )
+
+    generator.assert_called_once()
+
+    assert result["final_verification_required"] is True
+
+
+@pytest.fixture(autouse=True)
+def prevent_unmocked_correction(monkeypatch):
+
+    def forbidden_call(*args, **kwargs):
+
+        pytest.fail(
+            "Appel non simule au correcteur LLM."
+        )
+
+    monkeypatch.setattr(
+        nodes,
+        "correct_content",
+        forbidden_call
+    )
+
+
+# ==========================================
+# VALIDATION SCIENTIFIQUE INDEPENDANTE
+# ==========================================
+
+def test_scientific_error_overrides_critic(
+    mocked_agents, qcm
+):
+
+    wrong = qcm.model_copy(
+        update={
+            "content": qcm.content.model_copy(
+                update={"correct_answer": "C"}
+            )
+        }
+    )
+
+    mocked_agents["generator"].return_value = wrong
+
+    mocked_agents["corrector"].return_value = qcm
+
+    result = execute()
+
+    assert result["status"] == (
+        "accepted_pending_verification"
+    )
+
+    assert result["evaluations"] == 2
+    assert result["corrections"] == 1
+    assert result["scientific_checks"] == 2
+
+    history = result["scientific_history"]
+
+    assert history[0]["report"]["status"] == "incorrect"
+    assert history[1]["report"]["status"] == "verified"
+
+    assert history[0]["report"]["computed_answer"] == "Admis"
+
+    assert history[1]["report"]["matching_options"] == ["B"]
+
+    assert history[0]["content_fingerprint"] != (
+        history[1]["content_fingerprint"]
+    )
+
+    mocked_agents["corrector"].assert_called_once()
+
+    args = mocked_agents["corrector"].call_args.args
+
+    enriched_review = args[2]
+
+    assert enriched_review.decision == "needs_revision"
+
+    assert any(
+        "incorrect" in issue.description
+        for issue in enriched_review.final_issues
+    )
+
+    assert result["final_verification_required"] is True
+
+
+def test_scientific_error_blocks_final_acceptance(
+    mocked_agents, qcm
+):
+
+    wrong = qcm.model_copy(
+        update={
+            "content": qcm.content.model_copy(
+                update={"correct_answer": "C"}
+            )
+        }
+    )
+
+    mocked_agents["generator"].return_value = wrong
+
+    result = execute(max_corrections=0)
+
+    assert result["status"] == "requires_human_review"
+
+    assert result["stop_reason"] == (
+        "max_corrections_reached"
+    )
+
+    assert result["evaluations"] == 1
+    assert result["scientific_checks"] == 1
+    assert result["corrections"] == 0
+
+    assert result["scientific_report"].status == "incorrect"
+
+    assert result["current_review"].decision == (
+        "accepted_by_critic"
+    )
+
+    mocked_agents["corrector"].assert_not_called()
+
+
+def test_scientific_report_renewed_after_correction(
+    mocked_agents, qcm
+):
+
+    wrong = qcm.model_copy(
+        update={
+            "content": qcm.content.model_copy(
+                update={"correct_answer": "A"}
+            )
+        }
+    )
+
+    mocked_agents["generator"].return_value = wrong
+    mocked_agents["corrector"].return_value = qcm
+
+    result = execute()
+
+    history = result["scientific_history"]
+
+    assert len(history) == 2
+
+    assert history[0]["report"]["status"] == "incorrect"
+    assert history[1]["report"]["status"] == "verified"
+
+    assert history[-1]["content_fingerprint"] == (
+        nodes.fingerprint(result["current_content"])
+    )
+
+    assert result["scientific_report"].model_dump(
+        mode="json"
+    ) == history[-1]["report"]
+
+    assert result["scientific_checks"] == (
+        result["evaluations"]
+    )
+
+    assert result["status"] == (
+        "accepted_pending_verification"
+    )
+
+
+===========================================================================
+tests/test_graph_reflection.py
+===========================================================================
+
+import json
+
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+
+from agents.generation_schemas import GeneratedQCM
+
+from workflows.state import create_initial_state
+
+import workflows.nodes as nodes
+
+
+@pytest.fixture
+def state():
+
+    return create_initial_state(
+        document_path="data/courses/cours_reel.pdf",
+        max_corrections=2
+    )
+
+
+@pytest.fixture
+def qcm():
+
+    data = json.loads(
+        Path("results/generated_questions.json")
+        .read_text(encoding="utf-8")
+    )
+
+    return GeneratedQCM.model_validate(data[1])
+
+
+# ==========================================
+# LIMITE DE CORRECTIONS
+# ==========================================
+
+def test_correction_limit(state, monkeypatch):
+
+    state["corrections"] = 2
+
+    corrector = Mock()
+
+    monkeypatch.setattr(
+        nodes,
+        "correct_content",
+        corrector
+    )
+
+    result = nodes.correct_node(state)
+
+    assert result["status"] == "requires_human_review"
+    assert result["stop_reason"] == "max_corrections_reached"
+
+    corrector.assert_not_called()
+
+
+# ==========================================
+# INVALIDATION DE L'ANCIENNE EVALUATION
+# ==========================================
+
+def test_review_reset(state, qcm, monkeypatch):
+
+    state["current_content"] = qcm
+    state["selected_chunk"] = {}
+    state["current_review"] = SimpleNamespace(
+        decision="needs_revision"
+    )
+
+    state["seen_contents"] = [
+        nodes.fingerprint(qcm)
+    ]
+
+    corrected = qcm.model_copy(
+        update={
+            "content": qcm.content.model_copy(
+                update={
+                    "question": (
+                        "Quel message affiche le programme "
+                        "pour une note de 14 ?"
+                    )
+                }
+            )
+        }
+    )
+
+    monkeypatch.setattr(
+        nodes,
+        "correct_content",
+        Mock(return_value=corrected)
+    )
+
+    result = nodes.correct_node(state)
+
+    assert result["status"] == "corrected"
+    assert result["current_review"] is None
+    assert result["corrections"] == 1
+
+
+# ==========================================
+# CONTENU REPETE
+# ==========================================
+
+def test_repeated_content_detection(
+    state, qcm, monkeypatch
+):
+
+    state["current_content"] = qcm
+    state["selected_chunk"] = {}
+    state["current_review"] = SimpleNamespace(
+        decision="needs_revision"
+    )
+
+    state["seen_contents"] = [
+        nodes.fingerprint(qcm)
+    ]
+
+    monkeypatch.setattr(
+        nodes,
+        "correct_content",
+        Mock(return_value=qcm)
+    )
+
+    result = nodes.correct_node(state)
+
+    assert result["status"] == "requires_human_review"
+    assert result["stop_reason"] == "repeated_content"
+
+
+# ==========================================
+# ACCEPTATION FINALE
+# ==========================================
+
+def test_unevaluated_content_not_accepted(state):
+
+    state["status"] = "corrected"
+
+    state["current_review"] = SimpleNamespace(
+        decision="accepted_by_critic"
+    )
+
+    result = nodes.finalize_node(state)
+
+    assert result["status"] == "requires_human_review"
+
+    assert result["final_verification_required"] is True
+
+
+def test_critic_alone_cannot_accept(state):
+
+    state["status"] = "evaluated"
+
+    state["current_review"] = SimpleNamespace(
+        decision="accepted_by_critic"
+    )
+
+    result = nodes.finalize_node(state)
+
+    assert result["status"] == (
+        "requires_human_review"
+    )
+
+    assert result["final_verification_required"] is True
+
+
+from tools.verification_schemas import (
+    ScientificVerificationReport
+)
+
+
+def prepare_scientific_state(state, qcm):
+
+    state["current_content"] = qcm
+
+    state["status"] = "scientifically_checked"
+
+    state["current_review"] = SimpleNamespace(
+        decision="accepted_by_critic"
+    )
+
+    state["scientific_report"] = ScientificVerificationReport(
+        content_id=qcm.question_id,
+        method="none",
+        status="not_applicable",
+        explanation="Question theorique simulee."
+    )
+
+    state["scientific_history"] = [
+        {
+            "content_fingerprint": nodes.fingerprint(qcm),
+            "report": state["scientific_report"].model_dump()
+        }
+    ]
+
+
+def test_combined_acceptance(state, qcm):
+
+    prepare_scientific_state(state, qcm)
+
+    result = nodes.finalize_node(state)
+
+    assert result["status"] == "accepted_pending_verification"
+    assert result["stop_reason"] == "combined_acceptance"
+    assert result["final_verification_required"] is True
+
+
+def test_stale_scientific_report_rejected(state, qcm):
+
+    prepare_scientific_state(state, qcm)
+
+    state["scientific_history"][-1][
+        "content_fingerprint"
+    ] = "obsolete"
+
+    result = nodes.finalize_node(state)
+
+    assert result["status"] == "requires_human_review"
+
+
+def test_scientific_error_blocks_acceptance(state, qcm):
+
+    prepare_scientific_state(state, qcm)
+
+    state["scientific_report"] = ScientificVerificationReport(
+        content_id=qcm.question_id,
+        method="none",
+        status="incorrect",
+        explanation="Incoherence scientifique simulee."
+    )
+
+    result = nodes.finalize_node(state)
+
+    assert result["status"] == "requires_human_review"

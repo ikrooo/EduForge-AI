@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 25 items
+
+tests/test_question_bank.py::test_database_creation PASSED               [  4%]
+tests/test_question_bank.py::test_six_tables PASSED                      [  8%]
+tests/test_question_bank.py::test_empty_database PASSED                  [ 12%]
+tests/test_question_bank.py::test_idempotent_initialization PASSED       [ 16%]
+tests/test_question_bank.py::test_foreign_keys_enabled PASSED            [ 20%]
+tests/test_question_bank.py::test_add_document PASSED                    [ 24%]
+tests/test_question_bank.py::test_invalid_document_format PASSED         [ 28%]
+tests/test_question_bank.py::test_create_content PASSED                  [ 32%]
+tests/test_question_bank.py::test_read_content PASSED                    [ 36%]
+tests/test_question_bank.py::test_initial_status PASSED                  [ 40%]
+tests/test_question_bank.py::test_unknown_content PASSED                 [ 44%]
+tests/test_question_bank.py::test_list_contents PASSED                   [ 48%]
+tests/test_question_bank.py::test_duplicate_identifier PASSED            [ 52%]
+tests/test_question_bank.py::test_duplicate_fingerprint PASSED           [ 56%]
+tests/test_question_bank.py::test_document_relationship PASSED           [ 60%]
+tests/test_question_bank.py::test_missing_document_rejected PASSED       [ 64%]
+tests/test_question_bank.py::test_update_content PASSED                  [ 68%]
+tests/test_question_bank.py::test_update_wrong_identifier PASSED         [ 72%]
+tests/test_question_bank.py::test_update_missing_content PASSED          [ 76%]
+tests/test_question_bank.py::test_delete_content PASSED                  [ 80%]
+tests/test_question_bank.py::test_delete_missing_content PASSED          [ 84%]
+tests/test_question_bank.py::test_sql_injection_protection PASSED        [ 88%]
+tests/test_question_bank.py::test_persistence PASSED                     [ 92%]
+tests/test_question_bank.py::test_unsupported_content PASSED             [ 96%]
+tests/test_question_bank.py::test_transaction_rollback PASSED            [100%]
+
+============================== 25 passed in 3.20s ==============================

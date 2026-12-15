@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 10 items
+
+tests/test_math_statement_guard.py::test_canonical_statement PASSED      [ 10%]
+tests/test_math_statement_guard.py::test_restricted_statements[Calculer 3+3.\n```math\n{"operation":"calculate","expression":"2+2"}\n```] PASSED [ 20%]
+tests/test_math_statement_guard.py::test_restricted_statements[Calculer 2+2.\n```math\n{"operation":"calculate","expression":"2+2"}\n```] PASSED [ 30%]
+tests/test_math_statement_guard.py::test_restricted_statements[statement2] PASSED [ 40%]
+tests/test_math_statement_guard.py::test_restricted_statements[statement3] PASSED [ 50%]
+tests/test_math_statement_guard.py::test_restricted_statements[Exercice sans instruction.] PASSED [ 60%]
+tests/test_math_statement_guard.py::test_restricted_statements[```math\n{"operation":"calculate","expression":"2+2"}\n```] PASSED [ 70%]
+tests/test_math_statement_guard.py::test_restricted_statements[None] PASSED [ 80%]
+tests/test_math_statement_guard.py::test_restricted_statements[statement7] PASSED [ 90%]
+tests/test_math_statement_guard.py::test_original_statement_preserved PASSED [100%]
+
+============================== 10 passed in 1.15s ==============================

@@ -1,0 +1,19 @@
+=== DATASET PEDAGOGIQUE DSPY ===
+cybersecurite             : 10 exemples
+genie_electrique          : 10 exemples
+management                : 10 exemples
+mathematiques             : 10 exemples
+python                    : 10 exemples
+
+=== CONTROLES ===
+[OK] Structure JSON
+[OK] 50 identifiants uniques
+[OK] 50 questions distinctes
+[OK] Champs obligatoires
+[OK] Repartition equilibree
+[OK] Cinq domaines representes
+
+Nombre total : 50
+Appels LLM : 0
+Installations : 0
+[OK] Dataset structure valide

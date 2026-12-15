@@ -1,0 +1,11 @@
+[OK] optimization         : 13 fichiers
+[OK] data                 : 4 fichiers
+[OK] reports              : 11 fichiers
+[OK] tests                : 6 fichiers
+[OK] report_logs          : 23 fichiers
+
+=== BILAN DE SAUVEGARDE ===
+Fichiers copies et verifies : 57
+Preuves manquantes : Aucune
+[OK] Integrite SHA-256 confirmee
+Destination : results/experiments/dspy_optimization_final

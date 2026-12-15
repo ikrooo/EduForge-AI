@@ -1,0 +1,23 @@
+{
+  "statistics": {
+    "documents": 1,
+    "contents": 6,
+    "variants": 27,
+    "verification_reports": 0,
+    "difficulty_reports": 5,
+    "review_history": 0
+  },
+  "first_import": {
+    "contents": 6,
+    "variants": 27,
+    "difficulty_reports": 5
+  },
+  "second_import": {
+    "contents": 0,
+    "variants": 0,
+    "difficulty_reports": 0
+  },
+  "integrity": "ok",
+  "foreign_key_violations": 0,
+  "total_pedagogical_items": 33
+}

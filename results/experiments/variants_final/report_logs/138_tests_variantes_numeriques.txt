@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 26 items
+
+tests/test_numeric_variants.py::test_generation[joule_effect] PASSED     [  3%]
+tests/test_numeric_variants.py::test_generation[linear_equation] PASSED  [  7%]
+tests/test_numeric_variants.py::test_generation[ohm_law] PASSED          [ 11%]
+tests/test_numeric_variants.py::test_generation[python_sum] PASSED       [ 15%]
+tests/test_numeric_variants.py::test_generation[revenue] PASSED          [ 19%]
+tests/test_numeric_variants.py::test_correct_answers[joule_effect] PASSED [ 23%]
+tests/test_numeric_variants.py::test_correct_answers[linear_equation] PASSED [ 26%]
+tests/test_numeric_variants.py::test_correct_answers[ohm_law] PASSED     [ 30%]
+tests/test_numeric_variants.py::test_correct_answers[python_sum] PASSED  [ 34%]
+tests/test_numeric_variants.py::test_correct_answers[revenue] PASSED     [ 38%]
+tests/test_numeric_variants.py::test_reproducibility PASSED              [ 42%]
+tests/test_numeric_variants.py::test_unique_variants PASSED              [ 46%]
+tests/test_numeric_variants.py::test_metadata PASSED                     [ 50%]
+tests/test_numeric_variants.py::test_serialization PASSED                [ 53%]
+tests/test_numeric_variants.py::test_invalid_count[0] PASSED             [ 57%]
+tests/test_numeric_variants.py::test_invalid_count[-1] PASSED            [ 61%]
+tests/test_numeric_variants.py::test_invalid_count[11] PASSED            [ 65%]
+tests/test_numeric_variants.py::test_invalid_count[True] PASSED          [ 69%]
+tests/test_numeric_variants.py::test_invalid_count[1.5] PASSED           [ 73%]
+tests/test_numeric_variants.py::test_invalid_template PASSED             [ 76%]
+tests/test_numeric_variants.py::test_invalid_seed PASSED                 [ 80%]
+tests/test_numeric_variants.py::test_restricted_expressions[1/0] PASSED  [ 84%]
+tests/test_numeric_variants.py::test_restricted_expressions[x/x] PASSED  [ 88%]
+tests/test_numeric_variants.py::test_restricted_expressions[eval('2+3')] PASSED [ 92%]
+tests/test_numeric_variants.py::test_restricted_expressions[(2**10)**10] PASSED [ 96%]
+tests/test_numeric_variants.py::test_exact_calculation PASSED            [100%]
+
+============================= 26 passed in 27.36s ==============================

@@ -1,0 +1,23 @@
+{
+  "dashboard": {
+    "contents": {
+      "approved": 0,
+      "needs_revision": 0,
+      "pending_review": 6,
+      "rejected": 0
+    },
+    "variants": {
+      "approved": 0,
+      "needs_revision": 0,
+      "pending_review": 27,
+      "rejected": 0
+    },
+    "total_items": 33,
+    "approved_items": 0
+  },
+  "search_boucle_count": 2,
+  "qcm_count": 3,
+  "numeric_variants_count": 15,
+  "approved_items": 0,
+  "production_database_modified": false
+}

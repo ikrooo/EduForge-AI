@@ -1,0 +1,32 @@
+=== IMPORTATION BANQUE EDUFORGE AI ===
+
+=== PREMIERE IMPORTATION ===
+contents                  : 6 nouveaux
+variants                  : 27 nouveaux
+difficulty_reports        : 5 nouveaux
+
+=== DISTRIBUTION DES CONTENUS ===
+{'content_type': 'fiche_revision', 'total': 1}
+{'content_type': 'pratique', 'total': 1}
+{'content_type': 'qcm', 'total': 3}
+{'content_type': 'theorique', 'total': 1}
+{'variant_type': 'numeric', 'total': 15}
+{'variant_type': 'option_shuffle', 'total': 9}
+{'variant_type': 'semantic', 'total': 3}
+
+=== TEST DE REIMPORTATION ===
+[OK] Aucun doublon ajoute
+
+=== BILAN FINAL ===
+documents                 : 1
+contents                  : 6
+variants                  : 27
+verification_reports      : 0
+difficulty_reports        : 5
+review_history            : 0
+Total pedagogique : 33
+[OK] Integrite confirmee
+[OK] Aucune violation referentielle
+[OK] Importation reproductible
+Appels LLM : 0
+Rapport : results/database_import_report.json

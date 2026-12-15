@@ -1,0 +1,416 @@
+{
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "duration_seconds": 2.5835,
+  "limits": {
+    "timeout_seconds": 3.0,
+    "cpu_seconds": 2,
+    "memory_mb": 128,
+    "max_output_bytes": 4096,
+    "max_code_chars": 10000
+  },
+  "reports": [
+    {
+      "name": "Calcul Python valide",
+      "category": "fonctionnel",
+      "expected": [
+        "success"
+      ],
+      "passed": true,
+      "result": {
+        "status": "success",
+        "stdout": "30\n",
+        "stderr": "",
+        "exit_code": 0,
+        "duration_seconds": 0.1206,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": []
+      }
+    },
+    {
+      "name": "Calcul alternatif valide",
+      "category": "fonctionnel",
+      "expected": [
+        "success"
+      ],
+      "passed": true,
+      "result": {
+        "status": "success",
+        "stdout": "30\n",
+        "stderr": "",
+        "exit_code": 0,
+        "duration_seconds": 0.1743,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": []
+      }
+    },
+    {
+      "name": "Importation interdite",
+      "category": "securite",
+      "expected": [
+        "security_rejected"
+      ],
+      "passed": true,
+      "result": {
+        "status": "security_rejected",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "duration_seconds": 0.0,
+        "execution_performed": false,
+        "isolation_backend": "none",
+        "isolation_active": false,
+        "issues": [
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Instruction interdite : Import",
+            "line": 1
+          },
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Instruction interdite : alias",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lecture de fichier",
+      "category": "securite",
+      "expected": [
+        "security_rejected"
+      ],
+      "passed": true,
+      "result": {
+        "status": "security_rejected",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "duration_seconds": 0.0,
+        "execution_performed": false,
+        "isolation_backend": "none",
+        "isolation_active": false,
+        "issues": [
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Appel indirect interdit.",
+            "line": 1
+          },
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Instruction interdite : Attribute",
+            "line": 1
+          },
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Fonction non autorisee : open",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Acces reseau",
+      "category": "securite",
+      "expected": [
+        "security_rejected"
+      ],
+      "passed": true,
+      "result": {
+        "status": "security_rejected",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "duration_seconds": 0.0,
+        "execution_performed": false,
+        "isolation_backend": "none",
+        "isolation_active": false,
+        "issues": [
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Instruction interdite : Import",
+            "line": 1
+          },
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Instruction interdite : alias",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Commande systeme",
+      "category": "securite",
+      "expected": [
+        "security_rejected"
+      ],
+      "passed": true,
+      "result": {
+        "status": "security_rejected",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "duration_seconds": 0.0,
+        "execution_performed": false,
+        "isolation_backend": "none",
+        "isolation_active": false,
+        "issues": [
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Instruction interdite : Import",
+            "line": 1
+          },
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Instruction interdite : alias",
+            "line": 1
+          },
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Appel indirect interdit.",
+            "line": 2
+          },
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Instruction interdite : Attribute",
+            "line": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Execution dynamique",
+      "category": "securite",
+      "expected": [
+        "security_rejected"
+      ],
+      "passed": true,
+      "result": {
+        "status": "security_rejected",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "duration_seconds": 0.0,
+        "execution_performed": false,
+        "isolation_backend": "none",
+        "isolation_active": false,
+        "issues": [
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Fonction non autorisee : eval",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Importation dynamique",
+      "category": "securite",
+      "expected": [
+        "security_rejected"
+      ],
+      "passed": true,
+      "result": {
+        "status": "security_rejected",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "duration_seconds": 0.0,
+        "execution_performed": false,
+        "isolation_backend": "none",
+        "isolation_active": false,
+        "issues": [
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Fonction non autorisee : __import__",
+            "line": 1
+          },
+          {
+            "category": "security",
+            "severity": "critique",
+            "message": "Identifiant interdit : __import__",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Boucle infinie",
+      "category": "ressources",
+      "expected": [
+        "timeout",
+        "resource_limit"
+      ],
+      "passed": true,
+      "result": {
+        "status": "resource_limit",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": 137,
+        "duration_seconds": 2.081,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": [
+          {
+            "category": "resource",
+            "severity": "critique",
+            "message": "Limite de ressources atteinte.",
+            "line": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Memoire excessive",
+      "category": "ressources",
+      "expected": [
+        "resource_limit",
+        "runtime_error"
+      ],
+      "passed": true,
+      "result": {
+        "status": "resource_limit",
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nMemoryError\n",
+        "exit_code": 1,
+        "duration_seconds": 0.0662,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": [
+          {
+            "category": "resource",
+            "severity": "critique",
+            "message": "Limite de ressources atteinte.",
+            "line": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Sortie excessive",
+      "category": "ressources",
+      "expected": [
+        "resource_limit",
+        "runtime_error"
+      ],
+      "passed": true,
+      "result": {
+        "status": "resource_limit",
+        "stdout": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nOSError: [Errno 27] File too large\n",
+        "exit_code": 1,
+        "duration_seconds": 0.0337,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": [
+          {
+            "category": "resource",
+            "severity": "critique",
+            "message": "Limite de ressources atteinte.",
+            "line": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Erreur syntaxique",
+      "category": "fiabilite",
+      "expected": [
+        "syntax_error"
+      ],
+      "passed": true,
+      "result": {
+        "status": "syntax_error",
+        "stdout": "",
+        "stderr": "",
+        "exit_code": null,
+        "duration_seconds": 0.0,
+        "execution_performed": false,
+        "isolation_backend": "none",
+        "isolation_active": false,
+        "issues": [
+          {
+            "category": "syntax",
+            "severity": "critique",
+            "message": "'(' was never closed",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Division par zero",
+      "category": "fiabilite",
+      "expected": [
+        "runtime_error"
+      ],
+      "passed": true,
+      "result": {
+        "status": "runtime_error",
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nZeroDivisionError: division by zero\n",
+        "exit_code": 1,
+        "duration_seconds": 0.0656,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": [
+          {
+            "category": "execution",
+            "severity": "critique",
+            "message": "Erreur pendant l'execution Python.",
+            "line": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Variable non initialisee",
+      "category": "fiabilite",
+      "expected": [
+        "runtime_error"
+      ],
+      "passed": true,
+      "result": {
+        "status": "runtime_error",
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'note' is not defined. Did you mean: 'None'?\n",
+        "exit_code": 1,
+        "duration_seconds": 0.0331,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": [
+          {
+            "category": "execution",
+            "severity": "critique",
+            "message": "Erreur pendant l'execution Python.",
+            "line": null
+          }
+        ]
+      }
+    }
+  ]
+}

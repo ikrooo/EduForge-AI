@@ -1,0 +1,65 @@
+{
+  "predictor": {
+    "traces": [],
+    "train": [],
+    "demos": [
+      {
+        "augmented": true,
+        "domain": "genie_electrique",
+        "passage": "En courant continu, la puissance electrique est P=U*I.",
+        "question": "Calculer P en watts pour U=12 et I=3. Donner uniquement le nombre.",
+        "answer": "36"
+      },
+      {
+        "augmented": true,
+        "domain": "cybersecurite",
+        "passage": "Un IDS est un systeme de detection d'intrusion.",
+        "question": "Quel acronyme designe un systeme de detection d'intrusion ?",
+        "answer": "IDS"
+      },
+      {
+        "augmented": true,
+        "domain": "management",
+        "passage": "Le cycle PDCA commence par la phase Plan, correspondant a la planification.",
+        "question": "Quelle est la premiere phase du cycle PDCA ?",
+        "answer": "Plan"
+      },
+      {
+        "augmented": true,
+        "domain": "genie_electrique",
+        "passage": "L'energie electrique en Wh est E=P*t, avec P en W et t en heures.",
+        "question": "Calculer E en Wh pour P=100 et t=2. Donner uniquement le nombre.",
+        "answer": "200"
+      }
+    ],
+    "signature": {
+      "instructions": "Repondre correctement a une question pedagogique\nen utilisant le passage du cours fourni.\n\nRespecter le domaine et les consignes de la question.\nNe pas inventer de donnees ou de formules.\n\nFournir uniquement la reponse finale concise.\nPour un calcul, utiliser une expression mathematique\nexplicite et respecter les unites demandees.",
+      "fields": [
+        {
+          "prefix": "Domain:",
+          "description": "Domaine pedagogique."
+        },
+        {
+          "prefix": "Passage:",
+          "description": "Passage de reference du cours."
+        },
+        {
+          "prefix": "Question:",
+          "description": "Question pedagogique a traiter."
+        },
+        {
+          "prefix": "Answer:",
+          "description": "Reponse finale exacte et concise."
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.12",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

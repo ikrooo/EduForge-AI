@@ -1,0 +1,142 @@
+[
+  {
+    "content_id": "QCM-7314016d06cf",
+    "content_type": "qcm",
+    "concept": "variables",
+    "bloom_level": "Comprendre",
+    "requested_difficulty": "Facile",
+    "estimated_difficulty": "Facile",
+    "score": 19.0,
+    "factors": {
+      "bloom": 25,
+      "reasoning": 15,
+      "technical": 10,
+      "prerequisites": 25,
+      "autonomy": 20
+    },
+    "contributions": {
+      "bloom": 7.5,
+      "reasoning": 3.75,
+      "technical": 2.0,
+      "prerequisites": 3.75,
+      "autonomy": 2.0
+    },
+    "aligned": true,
+    "gap": 0,
+    "recommendation": "La difficulte estimee correspond au niveau demande.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  },
+  {
+    "content_id": "QCM-1dfad8555cb8",
+    "content_type": "qcm",
+    "concept": "structures conditionnelles",
+    "bloom_level": "Appliquer",
+    "requested_difficulty": "Intermédiaire",
+    "estimated_difficulty": "Facile",
+    "score": 33.5,
+    "factors": {
+      "bloom": 50,
+      "reasoning": 40,
+      "technical": 25,
+      "prerequisites": 10,
+      "autonomy": 20
+    },
+    "contributions": {
+      "bloom": 15.0,
+      "reasoning": 10.0,
+      "technical": 5.0,
+      "prerequisites": 1.5,
+      "autonomy": 2.0
+    },
+    "aligned": false,
+    "gap": -1,
+    "recommendation": "Augmenter la complexite du raisonnement ou l'autonomie demandee.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  },
+  {
+    "content_id": "QCM-7f72b0f7e736",
+    "content_type": "qcm",
+    "concept": "boucle for",
+    "bloom_level": "Appliquer",
+    "requested_difficulty": "Difficile",
+    "estimated_difficulty": "Intermédiaire",
+    "score": 36.5,
+    "factors": {
+      "bloom": 50,
+      "reasoning": 40,
+      "technical": 40,
+      "prerequisites": 10,
+      "autonomy": 20
+    },
+    "contributions": {
+      "bloom": 15.0,
+      "reasoning": 10.0,
+      "technical": 8.0,
+      "prerequisites": 1.5,
+      "autonomy": 2.0
+    },
+    "aligned": false,
+    "gap": -1,
+    "recommendation": "Augmenter la complexite du raisonnement ou l'autonomie demandee.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  },
+  {
+    "content_id": "EX-11a711b3e5b9",
+    "content_type": "theorique",
+    "concept": "dictionnaire",
+    "bloom_level": "Comprendre",
+    "requested_difficulty": "Facile",
+    "estimated_difficulty": "Facile",
+    "score": 22.0,
+    "factors": {
+      "bloom": 25,
+      "reasoning": 15,
+      "technical": 10,
+      "prerequisites": 25,
+      "autonomy": 50
+    },
+    "contributions": {
+      "bloom": 7.5,
+      "reasoning": 3.75,
+      "technical": 2.0,
+      "prerequisites": 3.75,
+      "autonomy": 5.0
+    },
+    "aligned": true,
+    "gap": 0,
+    "recommendation": "La difficulte estimee correspond au niveau demande.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  },
+  {
+    "content_id": "EX-c4072814c0c3",
+    "content_type": "pratique",
+    "concept": "boucle for",
+    "bloom_level": "Appliquer",
+    "requested_difficulty": "Intermédiaire",
+    "estimated_difficulty": "Intermédiaire",
+    "score": 41.0,
+    "factors": {
+      "bloom": 50,
+      "reasoning": 50,
+      "technical": 25,
+      "prerequisites": 10,
+      "autonomy": 70
+    },
+    "contributions": {
+      "bloom": 15.0,
+      "reasoning": 12.5,
+      "technical": 5.0,
+      "prerequisites": 1.5,
+      "autonomy": 7.0
+    },
+    "aligned": true,
+    "gap": 0,
+    "recommendation": "La difficulte estimee correspond au niveau demande.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  }
+]

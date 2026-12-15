@@ -1,0 +1,121 @@
+======================================================================
+    EDUFORGE AI - VERIFICATION MATHEMATIQUE FINALE
+======================================================================
+
+[PASS] 01 - QCM arithmetique correct
+Type : QCM
+Operation : calculate
+Expression : 2+3*4
+Reponse attendue : 14
+Resultat SymPy : 14
+Statut : verified
+Options correspondantes : ['B']
+
+[PASS] 02 - QCM avec mauvaise reponse
+Type : QCM
+Operation : calculate
+Expression : 2+3*4
+Reponse attendue : 10
+Resultat SymPy : 14
+Statut : incorrect
+Options correspondantes : ['B']
+
+[PASS] 03 - QCM avec fractions equivalentes
+Type : QCM
+Operation : calculate
+Expression : 1/3+1/6
+Reponse attendue : 1/2
+Resultat SymPy : 1/2
+Statut : ambiguous
+Options correspondantes : ['B', 'C']
+
+[PASS] 04 - QCM algebrique
+Type : QCM
+Operation : simplify
+Expression : (x+1)^2
+Reponse attendue : x^2+2*x+1
+Resultat SymPy : (x + 1)**2
+Statut : verified
+Options correspondantes : ['B']
+
+[PASS] 05 - QCM equation quadratique
+Type : QCM
+Operation : solve
+Expression : x^2-9=0
+Reponse attendue : {3, -3}
+Resultat SymPy : {-3, 3}
+Statut : verified
+Options correspondantes : ['B']
+
+[PASS] 06 - Exercice equation incomplete
+Type : Exercice
+Operation : solve
+Expression : x^2-9=0
+Reponse attendue : {3}
+Resultat SymPy : {-3, 3}
+Statut : incorrect
+
+[PASS] 07 - Exercice derivation correcte
+Type : Exercice
+Operation : differentiate
+Expression : x^3
+Reponse attendue : 3*x^2
+Resultat SymPy : 3*x**2
+Statut : verified
+
+[PASS] 08 - Exercice derivation incorrecte
+Type : Exercice
+Operation : differentiate
+Expression : x^3
+Reponse attendue : 2*x
+Resultat SymPy : 3*x**2
+Statut : incorrect
+
+[PASS] 09 - Exercice primitive correcte
+Type : Exercice
+Operation : integrate
+Expression : 2*x
+Reponse attendue : x^2+C
+Resultat SymPy : C + x**2
+Statut : verified
+
+[PASS] 10 - Exercice integrale definie
+Type : Exercice
+Operation : definite_integral
+Expression : 2*x
+Reponse attendue : 4
+Resultat SymPy : 4
+Statut : verified
+
+[PASS] 11 - Equation avec domaine restreint
+Type : Exercice
+Operation : solve
+Expression : x/x=1
+Reponse attendue : Reals
+Resultat SymPy : None
+Statut : not_verifiable
+
+[PASS] 12 - Reponse en langage naturel
+Type : Exercice
+Operation : calculate
+Expression : 2+2
+Reponse attendue : La reponse est quatre.
+Resultat SymPy : 4
+Statut : requires_human_review
+
+--- BILAN FINAL ---
+Scenarios : 12
+Reussis : 12
+Echecs : 0
+verified : 6
+incorrect : 3
+ambiguous : 1
+not_verifiable : 1
+requires_human_review : 1
+Taux de conformite : 100.0 %
+Duree : 0.24 s
+Rapport : results/math_verification_final.json
+Origine des contenus : REFERENCES CONTROLEES
+Appel LLM : NON
+Validation pedagogique : OBLIGATOIRE
+======================================================================

@@ -1,0 +1,32 @@
+{
+  "summary_id": "SUM-b4177e766f9c",
+  "content": {
+    "title": "Structures conditionnelles if, elif et else en Python",
+    "definition": "Les structures conditionnelles if, elif et else permettent de faire des décisions basées sur des conditions logiques.",
+    "key_points": [
+      "if teste une condition et exécute un bloc de code si la condition est vraie.",
+      "elif teste une condition supplémentaire si les précédentes sont fausses.",
+      "else couvre les cas où aucune des conditions précédentes ne sont vraies.",
+      "Les structures conditionnelles sont délimitées par des indentations.",
+      "Les opérateurs logiques and, or et not sont utilisés pour combiner des conditions.",
+      "Les structures conditionnelles peuvent être utilisées pour prendre des décisions basées sur des comparaisons."
+    ],
+    "example": "note = 14\nif note >= 16: \n    print(\"Tres bien\")\nelif note >= 10: \n    print(\"Admis\")\nelse: \n    print(\"Ajourné\")",
+    "common_mistakes": [
+      "Omettre l'indentation pour les blocs if, elif et else.",
+      "Utiliser des comparaisons incorrectes ou manquer de tester une condition supplémentaire.",
+      "Utiliser des opérateurs logiques incorrects ou manquer de les utiliser.",
+      "Omettre de couvrir tous les cas possibles avec une else."
+    ],
+    "takeaway": "Les structures conditionnelles permettent de prendre des décisions basées sur des conditions logiques en Python."
+  },
+  "concept": "structures conditionnelles",
+  "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+  "bloom_level": "Appliquer",
+  "source_id": "329f3447cdb0_page_2_0",
+  "source_file": "cours_reel.pdf",
+  "source_type": "page",
+  "source_number": 2,
+  "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+  "status": "pending_review"
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "content_id": "QCM-7314016d06cf",
+    "solver_model": "llama3.2:3b",
+    "solver_result": {
+      "status": "solvable",
+      "answer": "B",
+      "reasoning": "Le rôle principal d'une variable en Python est d'associer un nom à une valeur. Cela permet de la référencer et de l'utiliser dans des expressions et des instructions. Les autres options ne décrivent pas avec précision le rôle principal d'une variable en Python."
+    },
+    "generator_answer": "B",
+    "comparison": "answer_agreement"
+  },
+  {
+    "content_id": "QCM-1dfad8555cb8",
+    "solver_model": "llama3.2:3b",
+    "solver_result": {
+      "status": "insufficient_information",
+      "answer": "NONE",
+      "reasoning": "Il manque des informations pour déterminer le résultat de l'exécution du programme. Les options proposées ne sont pas suffisantes pour établir une conclusion précise."
+    },
+    "generator_answer": "B",
+    "comparison": "missing_information"
+  },
+  {
+    "content_id": "QCM-7f72b0f7e736",
+    "solver_model": "llama3.2:3b",
+    "solver_result": {
+      "status": "solvable",
+      "answer": "A",
+      "reasoning": "Le code utilise une boucle for pour itérer sur les nombres de 1 à 5. L'expression print(i) est évaluée pour chaque itération, ce qui affiche les nombres de 1 à 5. La bonne réponse est donc la liste qui contient exactement ces nombres, qui est option_a : 1 2 3 4 5."
+    },
+    "generator_answer": "A",
+    "comparison": "answer_agreement"
+  }
+]

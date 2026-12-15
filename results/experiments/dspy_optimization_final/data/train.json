@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ELEC-02",
+    "domain": "genie_electrique",
+    "passage": "En courant continu, la puissance electrique est P=U*I.",
+    "question": "Calculer P en watts pour U=12 et I=3. Donner uniquement le nombre.",
+    "answer": "36"
+  },
+  {
+    "id": "CYBER-08",
+    "domain": "cybersecurite",
+    "passage": "Un IDS est un systeme de detection d'intrusion.",
+    "question": "Quel acronyme designe un systeme de detection d'intrusion ?",
+    "answer": "IDS"
+  },
+  {
+    "id": "MGMT-01",
+    "domain": "management",
+    "passage": "Le cycle PDCA commence par la phase Plan, correspondant a la planification.",
+    "question": "Quelle est la premiere phase du cycle PDCA ?",
+    "answer": "Plan"
+  },
+  {
+    "id": "ELEC-03",
+    "domain": "genie_electrique",
+    "passage": "L'energie electrique en Wh est E=P*t, avec P en W et t en heures.",
+    "question": "Calculer E en Wh pour P=100 et t=2. Donner uniquement le nombre.",
+    "answer": "200"
+  },
+  {
+    "id": "PY-01",
+    "domain": "python",
+    "passage": "La fonction print affiche une valeur dans la sortie standard.",
+    "question": "Quelle valeur affiche print(2+3) ?",
+    "answer": "5"
+  },
+  {
+    "id": "MATH-03",
+    "domain": "mathematiques",
+    "passage": "La derivee de x^n est n*x^(n-1) pour un entier n positif.",
+    "question": "Calculer la derivee de x^3.",
+    "answer": "3*x^2"
+  },
+  {
+    "id": "MGMT-05",
+    "domain": "management",
+    "passage": "Un KPI est un indicateur cle de performance.",
+    "question": "Quel acronyme designe un indicateur cle de performance ?",
+    "answer": "KPI"
+  },
+  {
+    "id": "MGMT-03",
+    "domain": "management",
+    "passage": "La phase Check du cycle PDCA consiste a verifier les resultats obtenus.",
+    "question": "Quelle phase du PDCA correspond a la verification ?",
+    "answer": "Check"
+  },
+  {
+    "id": "CYBER-07",
+    "domain": "cybersecurite",
+    "passage": "Le chiffrement transforme un message lisible en une representation protegee a l'aide d'un algorithme et d'une cle.",
+    "question": "Quel mecanisme protege la lisibilite d'un message a l'aide d'une cle ?",
+    "answer": "chiffrement"
+  },
+  {
+    "id": "PY-08",
+    "domain": "python",
+    "passage": "L'operateur // effectue une division avec arrondi vers le bas.",
+    "question": "Quel est le resultat de 17//3 ?",
+    "answer": "5"
+  },
+  {
+    "id": "CYBER-06",
+    "domain": "cybersecurite",
+    "passage": "L'authentification permet de verifier l'identite d'un utilisateur.",
+    "question": "Quel mecanisme verifie l'identite d'un utilisateur ?",
+    "answer": "authentification"
+  },
+  {
+    "id": "PY-10",
+    "domain": "python",
+    "passage": "La fonction abs retourne la valeur absolue d'un nombre.",
+    "question": "Quel est le resultat de abs(-12) ?",
+    "answer": "12"
+  },
+  {
+    "id": "MATH-01",
+    "domain": "mathematiques",
+    "passage": "La priorite des operations impose de realiser les multiplications avant les additions.",
+    "question": "Calculer 3+4*2.",
+    "answer": "11"
+  },
+  {
+    "id": "CYBER-09",
+    "domain": "cybersecurite",
+    "passage": "L'autorisation determine les ressources auxquelles un utilisateur peut acceder.",
+    "question": "Quel mecanisme determine les permissions d'acces ?",
+    "answer": "autorisation"
+  },
+  {
+    "id": "MGMT-06",
+    "domain": "management",
+    "passage": "Le diagramme de Gantt represente les taches d'un projet dans le temps.",
+    "question": "Quel diagramme represente les taches d'un projet dans le temps ?",
+    "answer": "Gantt"
+  },
+  {
+    "id": "MATH-10",
+    "domain": "mathematiques",
+    "passage": "Deux fractions peuvent etre multipliees en multipliant leurs numerateurs et leurs denominateurs.",
+    "question": "Calculer 2/3*3/4.",
+    "answer": "1/2"
+  },
+  {
+    "id": "PY-07",
+    "domain": "python",
+    "passage": "La fonction range exclut sa borne finale.",
+    "question": "Combien de valeurs contient range(1,5) ?",
+    "answer": "4"
+  },
+  {
+    "id": "ELEC-06",
+    "domain": "genie_electrique",
+    "passage": "Un transformateur permet de modifier un niveau de tension alternative.",
+    "question": "Quel appareil permet de modifier un niveau de tension alternative ?",
+    "answer": "transformateur"
+  },
+  {
+    "id": "CYBER-04",
+    "domain": "cybersecurite",
+    "passage": "Un pare-feu filtre le trafic reseau selon des regles de securite.",
+    "question": "Quel dispositif filtre le trafic reseau ?",
+    "answer": "pare-feu"
+  },
+  {
+    "id": "PY-04",
+    "domain": "python",
+    "passage": "Les indices d'une liste Python commencent a zero.",
+    "question": "Quelle valeur retourne [8,9,10][0] ?",
+    "answer": "8"
+  },
+  {
+    "id": "ELEC-04",
+    "domain": "genie_electrique",
+    "passage": "La resistance equivalente de resistances en serie est la somme de leurs valeurs.",
+    "question": "Calculer la resistance equivalente en ohms de 5 et 10 ohms en serie.",
+    "answer": "15"
+  },
+  {
+    "id": "MATH-08",
+    "domain": "mathematiques",
+    "passage": "Une puissance de deux correspond a la multiplication repetee de la base 2.",
+    "question": "Calculer 2^5.",
+    "answer": "32"
+  },
+  {
+    "id": "ELEC-09",
+    "domain": "genie_electrique",
+    "passage": "Le rendement est le rapport entre la puissance utile et la puissance absorbee.",
+    "question": "Calculer le rendement en pourcentage si les puissances utile et absorbee sont 80 et 100 W. Donner uniquement le nombre.",
+    "answer": "80"
+  },
+  {
+    "id": "MATH-09",
+    "domain": "mathematiques",
+    "passage": "Une integrale definie d'une fonction continue peut etre calculee avec une primitive F : F(b)-F(a). Une primitive de 2*x est x^2.",
+    "question": "Calculer l'integrale de 2*x entre 0 et 3.",
+    "answer": "9"
+  },
+  {
+    "id": "MATH-04",
+    "domain": "mathematiques",
+    "passage": "Pour additionner des fractions de meme denominateur, on additionne leurs numerateurs.",
+    "question": "Calculer 1/5+2/5.",
+    "answer": "3/5"
+  },
+  {
+    "id": "ELEC-05",
+    "domain": "genie_electrique",
+    "passage": "La frequence f est l'inverse de la periode T exprimee en secondes.",
+    "question": "Calculer f en Hz pour T=0.02 seconde. Donner uniquement le nombre.",
+    "answer": "50"
+  },
+  {
+    "id": "MGMT-10",
+    "domain": "management",
+    "passage": "Le chiffre d'affaires est calcule en multipliant le prix de vente unitaire par la quantite vendue, pour un produit unique.",
+    "question": "Calculer le chiffre d'affaires pour 10 produits vendus a 50 MAD chacun.",
+    "answer": "500"
+  },
+  {
+    "id": "CYBER-03",
+    "domain": "cybersecurite",
+    "passage": "La disponibilite garantit l'accessibilite des ressources aux utilisateurs autorises lorsque necessaire.",
+    "question": "Quel principe concerne l'accessibilite des ressources ?",
+    "answer": "disponibilite"
+  },
+  {
+    "id": "MGMT-08",
+    "domain": "management",
+    "passage": "Dans une analyse SWOT, les opportunites et menaces constituent les facteurs externes.",
+    "question": "Les opportunites et menaces sont-elles des facteurs internes ou externes ?",
+    "answer": "externes"
+  },
+  {
+    "id": "PY-03",
+    "domain": "python",
+    "passage": "L'operateur modulo % retourne le reste d'une division entiere.",
+    "question": "Quel est le resultat de 17%5 ?",
+    "answer": "2"
+  }
+]

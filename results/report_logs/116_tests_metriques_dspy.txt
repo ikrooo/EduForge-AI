@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 42 items
+
+tests/test_dspy_metrics.py::test_text_normalization[Confidentialit\xe9-confidentialite] PASSED [  2%]
+tests/test_dspy_metrics.py::test_text_normalization[  Pare-feu  -pare-feu] PASSED [  4%]
+tests/test_dspy_metrics.py::test_text_normalization[PLAN.-plan] PASSED   [  7%]
+tests/test_dspy_metrics.py::test_text_normalization[  Chemin   critique -chemin critique] PASSED [  9%]
+tests/test_dspy_metrics.py::test_text_normalization[Int\xe9grit\xe9-integrite] PASSED [ 11%]
+tests/test_dspy_metrics.py::test_math_normalization[x^2-x**2] PASSED     [ 14%]
+tests/test_dspy_metrics.py::test_math_normalization[2\xd73-2*3] PASSED   [ 16%]
+tests/test_dspy_metrics.py::test_math_normalization[4\xf72-4/2] PASSED   [ 19%]
+tests/test_dspy_metrics.py::test_math_normalization[0,5-0.5] PASSED      [ 21%]
+tests/test_dspy_metrics.py::test_equivalent_math[14-14] PASSED           [ 23%]
+tests/test_dspy_metrics.py::test_equivalent_math[1/2-0.5] PASSED         [ 26%]
+tests/test_dspy_metrics.py::test_equivalent_math[3*x^2-3*x**2] PASSED    [ 28%]
+tests/test_dspy_metrics.py::test_equivalent_math[x^2+4*x+4-(x+2)^2] PASSED [ 30%]
+tests/test_dspy_metrics.py::test_equivalent_math[0.3-0.1+0.2] PASSED     [ 33%]
+tests/test_dspy_metrics.py::test_different_math[14-15] PASSED            [ 35%]
+tests/test_dspy_metrics.py::test_different_math[1/2-1/3] PASSED          [ 38%]
+tests/test_dspy_metrics.py::test_different_math[3*x^2-2*x] PASSED        [ 40%]
+tests/test_dspy_metrics.py::test_different_math[20-200] PASSED           [ 42%]
+tests/test_dspy_metrics.py::test_restricted_math[x/x] PASSED             [ 45%]
+tests/test_dspy_metrics.py::test_restricted_math[1/0] PASSED             [ 47%]
+tests/test_dspy_metrics.py::test_restricted_math[sqrt(x)] PASSED         [ 50%]
+tests/test_dspy_metrics.py::test_restricted_math[eval('14')] PASSED      [ 52%]
+tests/test_dspy_metrics.py::test_restricted_math[(x^10)^10] PASSED       [ 54%]
+tests/test_dspy_metrics.py::test_restricted_math[] PASSED                [ 57%]
+tests/test_dspy_metrics.py::test_restricted_math[None] PASSED            [ 59%]
+tests/test_dspy_metrics.py::test_domain_scores[mathematiques-14-14-1.0] PASSED [ 61%]
+tests/test_dspy_metrics.py::test_domain_scores[mathematiques-14-15-0.0] PASSED [ 64%]
+tests/test_dspy_metrics.py::test_domain_scores[python-5-5-1.0] PASSED    [ 66%]
+tests/test_dspy_metrics.py::test_domain_scores[python-5-6-0.0] PASSED    [ 69%]
+tests/test_dspy_metrics.py::test_domain_scores[cybersecurite-integrite-Int\xe9grit\xe9-1.0] PASSED [ 71%]
+tests/test_dspy_metrics.py::test_domain_scores[cybersecurite-IDS-IPS-0.0] PASSED [ 73%]
+tests/test_dspy_metrics.py::test_domain_scores[genie_electrique-20-20.0-1.0] PASSED [ 76%]
+tests/test_dspy_metrics.py::test_domain_scores[genie_electrique-onduleur-Onduleur-1.0] PASSED [ 78%]
+tests/test_dspy_metrics.py::test_domain_scores[management-Plan-plan-1.0] PASSED [ 80%]
+tests/test_dspy_metrics.py::test_domain_scores[management-Plan-Do-0.0] PASSED [ 83%]
+tests/test_dspy_metrics.py::test_domain_scores[management-KPI-KPI incorrect-0.0] PASSED [ 85%]
+tests/test_dspy_metrics.py::test_domain_scores[management-500-500 MAD-0.0] PASSED [ 88%]
+tests/test_dspy_metrics.py::test_dspy_metric_correct PASSED              [ 90%]
+tests/test_dspy_metrics.py::test_dspy_metric_incorrect PASSED            [ 92%]
+tests/test_dspy_metrics.py::test_missing_prediction PASSED               [ 95%]
+tests/test_dspy_metrics.py::test_empty_reference PASSED                  [ 97%]
+tests/test_dspy_metrics.py::test_oversized_prediction PASSED             [100%]
+
+============================= 42 passed in 12.24s ==============================

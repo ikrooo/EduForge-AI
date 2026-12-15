@@ -1,0 +1,56 @@
+[
+  {
+    "filename": "cours_test_python.pdf",
+    "format": "PDF",
+    "section_count": 3,
+    "word_count": 75,
+    "sections": [
+      {
+        "source": "cours_test_python.pdf",
+        "type": "page",
+        "number": 1,
+        "text": "Introduction a Python\n\nPython est un langage de programmation interprete.\nUne variable permet de stocker une valeur.\nLes types principaux sont int, float, str et bool."
+      },
+      {
+        "source": "cours_test_python.pdf",
+        "type": "page",
+        "number": 2,
+        "text": "Structures conditionnelles\n\nLa structure if permet de tester une condition.\nelse execute un bloc alternatif.\nelif permet de tester une autre condition."
+      },
+      {
+        "source": "cours_test_python.pdf",
+        "type": "page",
+        "number": 3,
+        "text": "Les boucles\n\nLa boucle for parcourt une sequence.\nLa boucle while se repete tant que sa condition est vraie.\nrange(5) produit les entiers de 0 a 4."
+      }
+    ],
+    "full_text": "[page 1]\nIntroduction a Python\n\nPython est un langage de programmation interprete.\nUne variable permet de stocker une valeur.\nLes types principaux sont int, float, str et bool.\n\n[page 2]\nStructures conditionnelles\n\nLa structure if permet de tester une condition.\nelse execute un bloc alternatif.\nelif permet de tester une autre condition.\n\n[page 3]\nLes boucles\n\nLa boucle for parcourt une sequence.\nLa boucle while se repete tant que sa condition est vraie.\nrange(5) produit les entiers de 0 a 4."
+  },
+  {
+    "filename": "cours_test_ia.pptx",
+    "format": "PPTX",
+    "section_count": 3,
+    "word_count": 46,
+    "sections": [
+      {
+        "source": "cours_test_ia.pptx",
+        "type": "slide",
+        "number": 1,
+        "text": "Introduction a l'intelligence artificielle\nL'intelligence artificielle permet aux machines de realiser des taches intelligentes."
+      },
+      {
+        "source": "cours_test_ia.pptx",
+        "type": "slide",
+        "number": 2,
+        "text": "Apprentissage automatique\nL'apprentissage supervise utilise des donnees etiquetees.\nL'apprentissage non supervise utilise des donnees non etiquetees."
+      },
+      {
+        "source": "cours_test_ia.pptx",
+        "type": "slide",
+        "number": 3,
+        "text": "Evaluation des modeles\nL'accuracy mesure la proportion de predictions correctes.\nLe F1-score combine precision et rappel."
+      }
+    ],
+    "full_text": "[slide 1]\nIntroduction a l'intelligence artificielle\nL'intelligence artificielle permet aux machines de realiser des taches intelligentes.\n\n[slide 2]\nApprentissage automatique\nL'apprentissage supervise utilise des donnees etiquetees.\nL'apprentissage non supervise utilise des donnees non etiquetees.\n\n[slide 3]\nEvaluation des modeles\nL'accuracy mesure la proportion de predictions correctes.\nLe F1-score combine precision et rappel."
+  }
+]

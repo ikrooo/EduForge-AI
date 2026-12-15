@@ -1,0 +1,20 @@
+=== BANQUE DE QUESTIONS EDUFORGE AI ===
+SQLite : 3.45.1
+Base de donnees : /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet/data/database/eduforge.db
+
+=== TABLES DISPONIBLES ===
+documents                 : 0 enregistrements
+contents                  : 0 enregistrements
+variants                  : 0 enregistrements
+verification_reports      : 0 enregistrements
+difficulty_reports        : 0 enregistrements
+review_history            : 0 enregistrements
+
+=== BILAN ===
+[OK] Base SQLite initialisee
+[OK] Six tables disponibles
+[OK] Integrite de la base confirmee
+[OK] Cles etrangeres actives
+[OK] Aucune violation referentielle
+Installations : 0
+Appels LLM : 0

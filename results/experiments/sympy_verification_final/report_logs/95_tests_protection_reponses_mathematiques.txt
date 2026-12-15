@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 39 items
+
+tests/test_math_response_guard.py::test_valid_responses[calculate-14] PASSED [  2%]
+tests/test_math_response_guard.py::test_valid_responses[calculate-1/2] PASSED [  5%]
+tests/test_math_response_guard.py::test_valid_responses[calculate-0.5] PASSED [  7%]
+tests/test_math_response_guard.py::test_valid_responses[calculate-2*pi] PASSED [ 10%]
+tests/test_math_response_guard.py::test_valid_responses[simplify-x^2+2*x+1] PASSED [ 12%]
+tests/test_math_response_guard.py::test_valid_responses[solve-{-3,3}] PASSED [ 15%]
+tests/test_math_response_guard.py::test_valid_responses[solve-{1/2}] PASSED [ 17%]
+tests/test_math_response_guard.py::test_valid_responses[solve-EmptySet] PASSED [ 20%]
+tests/test_math_response_guard.py::test_valid_responses[solve-Reals] PASSED [ 23%]
+tests/test_math_response_guard.py::test_valid_responses[differentiate-3*x^2] PASSED [ 25%]
+tests/test_math_response_guard.py::test_valid_responses[differentiate-cos(x)] PASSED [ 28%]
+tests/test_math_response_guard.py::test_valid_responses[integrate-x^2+C] PASSED [ 30%]
+tests/test_math_response_guard.py::test_valid_responses[definite_integral-4] PASSED [ 33%]
+tests/test_math_response_guard.py::test_restricted_responses[calculate-x+2] PASSED [ 35%]
+tests/test_math_response_guard.py::test_restricted_responses[calculate-1/0] PASSED [ 38%]
+tests/test_math_response_guard.py::test_restricted_responses[calculate-inconnu] PASSED [ 41%]
+tests/test_math_response_guard.py::test_restricted_responses[calculate-] PASSED [ 43%]
+tests/test_math_response_guard.py::test_restricted_responses[calculate-answer4] PASSED [ 46%]
+tests/test_math_response_guard.py::test_restricted_responses[solve-{3,}] PASSED [ 48%]
+tests/test_math_response_guard.py::test_restricted_responses[solve-{x}] PASSED [ 51%]
+tests/test_math_response_guard.py::test_restricted_responses[solve-{}] PASSED [ 53%]
+tests/test_math_response_guard.py::test_restricted_responses[solve-3] PASSED [ 56%]
+tests/test_math_response_guard.py::test_restricted_responses[solve-{1,2,3,4,5}] PASSED [ 58%]
+tests/test_math_response_guard.py::test_restricted_responses[differentiate-x/x] PASSED [ 61%]
+tests/test_math_response_guard.py::test_restricted_responses[differentiate-2*y] PASSED [ 64%]
+tests/test_math_response_guard.py::test_restricted_responses[differentiate-sqrt(x)] PASSED [ 66%]
+tests/test_math_response_guard.py::test_restricted_responses[differentiate-x^(-2)] PASSED [ 69%]
+tests/test_math_response_guard.py::test_restricted_responses[integrate-x^2+y] PASSED [ 71%]
+tests/test_math_response_guard.py::test_restricted_responses[calculate-eval('2+2')] PASSED [ 74%]
+tests/test_math_response_guard.py::test_restricted_responses[calculate-x=2] PASSED [ 76%]
+tests/test_math_response_guard.py::test_exact_decimal_precision[0.1+0.2-expected0] PASSED [ 79%]
+tests/test_math_response_guard.py::test_exact_decimal_precision[0.10000000000000001-expected1] PASSED [ 82%]
+tests/test_math_response_guard.py::test_exact_decimal_precision[1e-20-expected2] PASSED [ 84%]
+tests/test_math_response_guard.py::test_exact_decimal_precision[0.5-expected3] PASSED [ 87%]
+tests/test_math_response_guard.py::test_restricted_numeric_formats[1e-1000000] PASSED [ 89%]
+tests/test_math_response_guard.py::test_restricted_numeric_formats[1e1000000] PASSED [ 92%]
+tests/test_math_response_guard.py::test_restricted_numeric_formats[0x10] PASSED [ 94%]
+tests/test_math_response_guard.py::test_restricted_numeric_formats[0b1010] PASSED [ 97%]
+tests/test_math_response_guard.py::test_invalid_response_type PASSED     [100%]
+
+============================== 39 passed in 2.67s ==============================

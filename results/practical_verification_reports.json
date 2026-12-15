@@ -1,0 +1,106 @@
+[
+  {
+    "case": "Exercice original genere par Qwen",
+    "report": {
+      "content_id": "EX-c4072814c0c3",
+      "method": "python",
+      "status": "verified",
+      "expected_answer": "30",
+      "computed_answer": "30",
+      "matching_options": [],
+      "static_analysis": {
+        "syntax_valid": true,
+        "security_passed": true,
+        "issues": []
+      },
+      "execution": {
+        "status": "success",
+        "stdout": "30\n",
+        "stderr": "",
+        "exit_code": 0,
+        "duration_seconds": 0.0699,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": []
+      },
+      "explanation": "La sortie du programme correspond a la reponse attendue. Une validation pedagogique reste necessaire.",
+      "issues": [],
+      "human_validation_required": true
+    }
+  },
+  {
+    "case": "Reponse attendue volontairement incorrecte",
+    "report": {
+      "content_id": "EX-c4072814c0c3",
+      "method": "python",
+      "status": "incorrect",
+      "expected_answer": "35",
+      "computed_answer": "30",
+      "matching_options": [],
+      "static_analysis": {
+        "syntax_valid": true,
+        "security_passed": true,
+        "issues": []
+      },
+      "execution": {
+        "status": "success",
+        "stdout": "30\n",
+        "stderr": "",
+        "exit_code": 0,
+        "duration_seconds": 0.0681,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": []
+      },
+      "explanation": "Incoherence entre le resultat execute et la reponse attendue.",
+      "issues": [
+        {
+          "category": "validation",
+          "severity": "majeure",
+          "message": "La sortie calculee differe de la reponse attendue.",
+          "line": null
+        }
+      ],
+      "human_validation_required": true
+    }
+  },
+  {
+    "case": "Programme volontairement incorrect",
+    "report": {
+      "content_id": "EX-c4072814c0c3",
+      "method": "python",
+      "status": "incorrect",
+      "expected_answer": "30",
+      "computed_answer": "20",
+      "matching_options": [],
+      "static_analysis": {
+        "syntax_valid": true,
+        "security_passed": true,
+        "issues": []
+      },
+      "execution": {
+        "status": "success",
+        "stdout": "20\n",
+        "stderr": "",
+        "exit_code": 0,
+        "duration_seconds": 0.068,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": []
+      },
+      "explanation": "Incoherence entre le resultat execute et la reponse attendue.",
+      "issues": [
+        {
+          "category": "validation",
+          "severity": "majeure",
+          "message": "La sortie calculee differe de la reponse attendue.",
+          "line": null
+        }
+      ],
+      "human_validation_required": true
+    }
+  }
+]

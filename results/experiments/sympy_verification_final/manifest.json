@@ -1,0 +1,515 @@
+{
+  "stage": "8 - Verification mathematique SymPy",
+  "files_copied": 84,
+  "confirmed_global_tests": 675,
+  "missing_log_numbers": [
+    76,
+    101
+  ],
+  "files": [
+    {
+      "source": "tools/math_parser.py",
+      "destination": "tools/math_parser.py",
+      "size_bytes": 6379,
+      "sha256": "7f33c6675a3d9dfc31e118e4ba7c0744accffa788613f117d5e7e887a575caad"
+    },
+    {
+      "source": "tools/math_engine.py",
+      "destination": "tools/math_engine.py",
+      "size_bytes": 4887,
+      "sha256": "ecb8b484c7c03e0e9de10e17cad56e9a59e973cfb29775975abb0d8a8560cbe4"
+    },
+    {
+      "source": "tools/math_operations.py",
+      "destination": "tools/math_operations.py",
+      "size_bytes": 7580,
+      "sha256": "dfbbb7d6792c99ac8aa918ecc2d2811400872fb4ac950719e6d7cd0b997ef6f0"
+    },
+    {
+      "source": "tools/math_schemas.py",
+      "destination": "tools/math_schemas.py",
+      "size_bytes": 1834,
+      "sha256": "e02029b927d3541f41a2f942df151d40b6d3e8eca3d0eb7de6ed2313ef9ae9c8"
+    },
+    {
+      "source": "tools/math_executor.py",
+      "destination": "tools/math_executor.py",
+      "size_bytes": 1371,
+      "sha256": "40668cacbed572f9037c6f65dd25fa64aa821164ce94033e18e2fce3a4c1a315"
+    },
+    {
+      "source": "tools/math_answer_comparator.py",
+      "destination": "tools/math_answer_comparator.py",
+      "size_bytes": 3162,
+      "sha256": "415ab9e898765d2933474e2fffbca68006cbdfacd6765d2989d9afa26cecb3a1"
+    },
+    {
+      "source": "tools/math_qcm_verifier.py",
+      "destination": "tools/math_qcm_verifier.py",
+      "size_bytes": 3484,
+      "sha256": "5808888e6c5aa88f6735c7d475355c2b4cdd9944ab93e13010da2a81e510177b"
+    },
+    {
+      "source": "tools/math_exercise_verifier.py",
+      "destination": "tools/math_exercise_verifier.py",
+      "size_bytes": 2289,
+      "sha256": "5f4e80bb0da19f59b7adda0b390769ea716bb0a505cf09e2b6081b19b3d5c1a0"
+    },
+    {
+      "source": "tools/math_worker.py",
+      "destination": "tools/math_worker.py",
+      "size_bytes": 605,
+      "sha256": "281e98cd322c782e141abd9ab27bc32a416f249212b3c14a7e1a7a8949db5814"
+    },
+    {
+      "source": "tools/math_isolation.py",
+      "destination": "tools/math_isolation.py",
+      "size_bytes": 5118,
+      "sha256": "025f943c8388755c4a8823029a05e63a2063c98f4a7506cb45b845e199418112"
+    },
+    {
+      "source": "tools/math_domain_guard.py",
+      "destination": "tools/math_domain_guard.py",
+      "size_bytes": 5371,
+      "sha256": "2172fb954469a89f6761bc8dcc66f8996cd9799bc20bed25da0b024d8225eb89"
+    },
+    {
+      "source": "tools/math_task_extractor.py",
+      "destination": "tools/math_task_extractor.py",
+      "size_bytes": 2577,
+      "sha256": "947384e4304f2c0502d95a76890102acd2c4f28403b19a592e9b09ba3b7d971d"
+    },
+    {
+      "source": "tools/math_response_guard.py",
+      "destination": "tools/math_response_guard.py",
+      "size_bytes": 2920,
+      "sha256": "dbb93679295579baa0136d25b84439391a22bdd4c2f437c5640e7331248bccbf"
+    },
+    {
+      "source": "tools/math_verification_worker.py",
+      "destination": "tools/math_verification_worker.py",
+      "size_bytes": 2867,
+      "sha256": "a9efd790352d4e4fb06f7da2cd3829f69c5e91cbada0fd3f98884939691a0540"
+    },
+    {
+      "source": "tools/math_verification_isolation.py",
+      "destination": "tools/math_verification_isolation.py",
+      "size_bytes": 5464,
+      "sha256": "d9b52171594b3ad7798dd037efe8da6e52596740505e82e9f7a35038721d1fa1"
+    },
+    {
+      "source": "tools/math_statement_guard.py",
+      "destination": "tools/math_statement_guard.py",
+      "size_bytes": 1346,
+      "sha256": "1a47cb2389f3f54fcbed8a24f4bdb03a1377555e98944a4281f06e5bb3330a80"
+    },
+    {
+      "source": "tools/scientific_verifier.py",
+      "destination": "tools/scientific_verifier.py",
+      "size_bytes": 2861,
+      "sha256": "c4933c3228a1e3e028639570e92eb5415c7989b28107b356ad7fc3dc6b9402af"
+    },
+    {
+      "source": "tools/scientific_feedback.py",
+      "destination": "tools/scientific_feedback.py",
+      "size_bytes": 2773,
+      "sha256": "29f7ffe4c5c7fa80be0514f8968e29bd539c45659dbe8a8c62c9d581a5e1f7a3"
+    },
+    {
+      "source": "tools/verification_schemas.py",
+      "destination": "tools/verification_schemas.py",
+      "size_bytes": 6269,
+      "sha256": "15d88fb3458fe8ee5dd38bafda4a01afc2ce08d5367e4cf1cc61fde09f35fd92"
+    },
+    {
+      "source": "workflows/state.py",
+      "destination": "workflows/state.py",
+      "size_bytes": 3530,
+      "sha256": "644b4d7b3e0be9118a087a9e0c1b0e8ad20364be94eb5dec12e70dbf25c172d3"
+    },
+    {
+      "source": "workflows/nodes.py",
+      "destination": "workflows/nodes.py",
+      "size_bytes": 14994,
+      "sha256": "090628f8b0d8f6de2cb879d182aef7ffc5f390c5e2c8ee455ba1bbe8296f4d3a"
+    },
+    {
+      "source": "workflows/routing.py",
+      "destination": "workflows/routing.py",
+      "size_bytes": 2683,
+      "sha256": "106695d8517b70a1f1753f35bd95ae2a8ca5e3f93eaff46e501af6fdd660748d"
+    },
+    {
+      "source": "workflows/graph.py",
+      "destination": "workflows/graph.py",
+      "size_bytes": 3701,
+      "sha256": "78707a8f64eaf9186448f91fd19fb37735f53654bc1db6be4ec57e798e1bd99d"
+    },
+    {
+      "source": "agents/generator.py",
+      "destination": "agents/generator.py",
+      "size_bytes": 9788,
+      "sha256": "d820b823aef41ba0e3ef1d64e47f30fccbb1a0ade7b411eda16ed523ad1e2a84"
+    },
+    {
+      "source": "agents/corrector.py",
+      "destination": "agents/corrector.py",
+      "size_bytes": 4414,
+      "sha256": "1646dd4ac88fb6b225ba9d2ecd6633706a3ec7f9008a16f7176bcdf24e5b89d5"
+    },
+    {
+      "source": "agents/generation_schemas.py",
+      "destination": "agents/generation_schemas.py",
+      "size_bytes": 3757,
+      "sha256": "20dcf190ec1d50506b4bc41f07d09fbbdbe1482a7b4ffb42180df448e88074ed"
+    },
+    {
+      "source": "prompts/generator_qcm.txt",
+      "destination": "prompts/generator_qcm.txt",
+      "size_bytes": 4242,
+      "sha256": "13a88d6a393ca04b56614c8238afb42c17c29646232d9634010564d0dd1c2efd"
+    },
+    {
+      "source": "prompts/generator_exercise.txt",
+      "destination": "prompts/generator_exercise.txt",
+      "size_bytes": 2922,
+      "sha256": "2132f1525daf274222eefbfb10661e05c75e5ee75b69d65457cbd96303e1d95a"
+    },
+    {
+      "source": "prompts/corrector.txt",
+      "destination": "prompts/corrector.txt",
+      "size_bytes": 3322,
+      "sha256": "da89fe1cfcab84e13c498c83ecd735603f57815b135c83622b9315af030d7c2e"
+    },
+    {
+      "source": "results/math_operations_reports.json",
+      "destination": "reports/math_operations_reports.json",
+      "size_bytes": 2095,
+      "sha256": "e2f7056352f1abc641c1f9aa1fb7f08ad8e0209a887a197f76dacd9b1d0cd04a"
+    },
+    {
+      "source": "results/math_execution_reports.json",
+      "destination": "reports/math_execution_reports.json",
+      "size_bytes": 2236,
+      "sha256": "ff7c0f26931e93629749f2d99a740580f51176d7dc7f6d1282cea65a2096cbef"
+    },
+    {
+      "source": "results/math_verification_final.json",
+      "destination": "reports/math_verification_final.json",
+      "size_bytes": 20547,
+      "sha256": "f5c8493ae4125a2f6a986d7aea91e91d46c6e1fe94218d7821aca9d2a78c6170"
+    },
+    {
+      "source": "tests/check_math_verification.py",
+      "destination": "tests/check_math_verification.py",
+      "size_bytes": 7775,
+      "sha256": "b1af4ac3e2d80eac389d907df93b80e7de6e1c0394bc9699f408ae685360b41b"
+    },
+    {
+      "source": "tests/test_math_domain_guard.py",
+      "destination": "tests/test_math_domain_guard.py",
+      "size_bytes": 1344,
+      "sha256": "7d1bab3c3958decb356ea7bec5f2fbd087d321406461e07a63b3da462fb2a4c3"
+    },
+    {
+      "source": "tests/test_math_engine.py",
+      "destination": "tests/test_math_engine.py",
+      "size_bytes": 2244,
+      "sha256": "041ab5344ac7cc2552f31f5572c8a12427cb4e9c8704576eab62ee165955fcd7"
+    },
+    {
+      "source": "tests/test_math_executor.py",
+      "destination": "tests/test_math_executor.py",
+      "size_bytes": 3379,
+      "sha256": "7d739993cc7d96f9862eac42b97c66a7d1bd465376932f2c5177b55b37838832"
+    },
+    {
+      "source": "tests/test_math_exercise_verifier.py",
+      "destination": "tests/test_math_exercise_verifier.py",
+      "size_bytes": 5041,
+      "sha256": "107bae9ffc692ccfb533b5e6df6c7f3b47a9de5a69ef9c6943f609ffe86b659a"
+    },
+    {
+      "source": "tests/test_math_isolation.py",
+      "destination": "tests/test_math_isolation.py",
+      "size_bytes": 2392,
+      "sha256": "3e0cb46d1530b11f0b6c4f8f3cc54447f2795a2cd9c200445f1e23cf481e9594"
+    },
+    {
+      "source": "tests/test_math_operations.py",
+      "destination": "tests/test_math_operations.py",
+      "size_bytes": 3722,
+      "sha256": "06a47c018597fde0b3260c45ee2824ab1783f69a305e61029116f5430be10b61"
+    },
+    {
+      "source": "tests/test_math_parser.py",
+      "destination": "tests/test_math_parser.py",
+      "size_bytes": 1755,
+      "sha256": "f8bb1846d04248b88c3f022b16f6371d07d4875c2b1589fe0cfc70a2add03264"
+    },
+    {
+      "source": "tests/test_math_prompt_configuration.py",
+      "destination": "tests/test_math_prompt_configuration.py",
+      "size_bytes": 1790,
+      "sha256": "cc06323a6424a3450d1e73ba04afd287a37b7578a09d51dd3a0873ea60574e68"
+    },
+    {
+      "source": "tests/test_math_qcm_verifier.py",
+      "destination": "tests/test_math_qcm_verifier.py",
+      "size_bytes": 5471,
+      "sha256": "e3060c688e7f46512bede8fae72d077082519363e212c42c201a447c7a3769e8"
+    },
+    {
+      "source": "tests/test_math_response_guard.py",
+      "destination": "tests/test_math_response_guard.py",
+      "size_bytes": 2932,
+      "sha256": "64f628b20285d8612c04c4d35f3ad755f02f34ac553964e9e16827ca5463fa25"
+    },
+    {
+      "source": "tests/test_math_schemas.py",
+      "destination": "tests/test_math_schemas.py",
+      "size_bytes": 2724,
+      "sha256": "67bd7303043f536e44fb50010444968221c3d0ec8b92532d642b07012474f2c8"
+    },
+    {
+      "source": "tests/test_math_statement_guard.py",
+      "destination": "tests/test_math_statement_guard.py",
+      "size_bytes": 1000,
+      "sha256": "c3c4a76399eb1c0b7070916f068da277a3481b857addbf38102f771f258429c6"
+    },
+    {
+      "source": "tests/test_math_task_extractor.py",
+      "destination": "tests/test_math_task_extractor.py",
+      "size_bytes": 4217,
+      "sha256": "2d42b4cc096a71f9612bd0792afdd75ada6e8573e9a7cb534e31a4927fb416fc"
+    },
+    {
+      "source": "tests/test_math_verification_isolation.py",
+      "destination": "tests/test_math_verification_isolation.py",
+      "size_bytes": 4240,
+      "sha256": "0342db4b0454647ccf8ad30bf3de3ea811f0cc8acc924b75c5e08e52c5e999c9"
+    },
+    {
+      "source": "tests/test_scientific_math_integration.py",
+      "destination": "tests/test_scientific_math_integration.py",
+      "size_bytes": 5300,
+      "sha256": "a4a0696977f55077b37b9841544a3f8343a83ba2961f271dab11fa01b2c81659"
+    },
+    {
+      "source": "tests/test_graph_math_integration.py",
+      "destination": "tests/test_graph_math_integration.py",
+      "size_bytes": 5315,
+      "sha256": "ac7aaea43cc2eec40be17a5e4c36b5c70918e6d36ea4cdc292bc38a31adb3de1"
+    },
+    {
+      "source": "results/report_logs/100_tests_compatibilite_isolation_sympy.txt",
+      "destination": "report_logs/100_tests_compatibilite_isolation_sympy.txt",
+      "size_bytes": 100,
+      "sha256": "67197ad12cc86b283015088a5641683aed39a8410b7f276404cc3e6fd03b9333"
+    },
+    {
+      "source": "results/report_logs/102_tests_integration_scientifique_sympy.txt",
+      "destination": "report_logs/102_tests_integration_scientifique_sympy.txt",
+      "size_bytes": 4805,
+      "sha256": "9dbbd1135b1e4b640477ef832371b247c742f2c5c7c88ed64f20358f1eee857e"
+    },
+    {
+      "source": "results/report_logs/102_tests_integration_scientifique_sympy_corriges.txt",
+      "destination": "report_logs/102_tests_integration_scientifique_sympy_corriges.txt",
+      "size_bytes": 1803,
+      "sha256": "9d6114e4c9f1f1feebc115c647c08569de7af3e5910a432db04b88f4c4133c47"
+    },
+    {
+      "source": "results/report_logs/103_tests_globaux_integration_scientifique.txt",
+      "destination": "report_logs/103_tests_globaux_integration_scientifique.txt",
+      "size_bytes": 3833,
+      "sha256": "bae961503ccfba6b041a19f3ec7a02e340f95788afa0a530f3a31c8b0c75e069"
+    },
+    {
+      "source": "results/report_logs/103_tests_globaux_integration_scientifique_corriges.txt",
+      "destination": "report_logs/103_tests_globaux_integration_scientifique_corriges.txt",
+      "size_bytes": 821,
+      "sha256": "be44bb3b168f2c348c97fa7103558df14bfc40ba3af16453e43827cf592dc571"
+    },
+    {
+      "source": "results/report_logs/104_tests_configuration_prompts_sympy.txt",
+      "destination": "report_logs/104_tests_configuration_prompts_sympy.txt",
+      "size_bytes": 1792,
+      "sha256": "f0423262088b332b7e6401f671ee9c53e3ea5afc1c9e22cde9fba62240e1c6c9"
+    },
+    {
+      "source": "results/report_logs/105_tests_globaux_prompts_sympy.txt",
+      "destination": "report_logs/105_tests_globaux_prompts_sympy.txt",
+      "size_bytes": 821,
+      "sha256": "e4e662da6d7eed93634c8a9b20d10a57ceeabeefe07b7b6934f5aaeb9ab0d421"
+    },
+    {
+      "source": "results/report_logs/106_tests_integration_langgraph_sympy.txt",
+      "destination": "report_logs/106_tests_integration_langgraph_sympy.txt",
+      "size_bytes": 1121,
+      "sha256": "85294effbe8e9011c15558d095a1aa4bc1ec5a27e7d033ac25671c3015bd302b"
+    },
+    {
+      "source": "results/report_logs/107_tests_globaux_langgraph_sympy.txt",
+      "destination": "report_logs/107_tests_globaux_langgraph_sympy.txt",
+      "size_bytes": 821,
+      "sha256": "cbdb6462b669790e84b7d3826a9291b6907c5f6c54687a52e8918fce56c8a8d9"
+    },
+    {
+      "source": "results/report_logs/77_tests_schemas_mathematiques.txt",
+      "destination": "report_logs/77_tests_schemas_mathematiques.txt",
+      "size_bytes": 2133,
+      "sha256": "cbae0533f778a51383fc5662e764a7843adfebf0fdb915fe54ecf2528ace3563"
+    },
+    {
+      "source": "results/report_logs/78_tests_globaux_schemas_mathematiques.txt",
+      "destination": "report_logs/78_tests_globaux_schemas_mathematiques.txt",
+      "size_bytes": 501,
+      "sha256": "8cb5650394289b1f26ae195764e0a866ea2c2ce9ea941aaf8d37016dcbb53555"
+    },
+    {
+      "source": "results/report_logs/79_tests_execution_mathematique.txt",
+      "destination": "report_logs/79_tests_execution_mathematique.txt",
+      "size_bytes": 2377,
+      "sha256": "b23b367303ce96cfc6fc755881b3558fde4634febafeffeda2a417de0cd7fbde"
+    },
+    {
+      "source": "results/report_logs/80_tests_globaux_execution_mathematique.txt",
+      "destination": "report_logs/80_tests_globaux_execution_mathematique.txt",
+      "size_bytes": 581,
+      "sha256": "a5b10dc48d9a997433573ea27e2be81af4ef5a4831da65ce66dca8f3f5bebf93"
+    },
+    {
+      "source": "results/report_logs/81_execution_mathematique_independante.txt",
+      "destination": "report_logs/81_execution_mathematique_independante.txt",
+      "size_bytes": 1077,
+      "sha256": "6664eae8c96ed62f36936382c5cf9abdc623c45e122712f8fd11aeb7cb051486"
+    },
+    {
+      "source": "results/report_logs/82_tests_verification_qcm_sympy.txt",
+      "destination": "report_logs/82_tests_verification_qcm_sympy.txt",
+      "size_bytes": 2198,
+      "sha256": "52ac46472ab74336febc1b836555ede8f4d10132201bca693a3f6cd1d04f7bef"
+    },
+    {
+      "source": "results/report_logs/83_tests_globaux_qcm_sympy.txt",
+      "destination": "report_logs/83_tests_globaux_qcm_sympy.txt",
+      "size_bytes": 581,
+      "sha256": "b868fb64f67364d8f0320189485382dab6fe359d433eae0e29f675d1220896a0"
+    },
+    {
+      "source": "results/report_logs/84_tests_verification_exercices_sympy.txt",
+      "destination": "report_logs/84_tests_verification_exercices_sympy.txt",
+      "size_bytes": 22405,
+      "sha256": "83486e5ab128c21a8e7f37270da5f840f758df402634a2e5adec88976ab77766"
+    },
+    {
+      "source": "results/report_logs/84_tests_verification_exercices_sympy_corriges.txt",
+      "destination": "report_logs/84_tests_verification_exercices_sympy_corriges.txt",
+      "size_bytes": 3182,
+      "sha256": "e304b0927619e47fa5415becd7e3421903fc9f953127be4927b0e928e42e52f6"
+    },
+    {
+      "source": "results/report_logs/85_tests_globaux_exercices_sympy.txt",
+      "destination": "report_logs/85_tests_globaux_exercices_sympy.txt",
+      "size_bytes": 19815,
+      "sha256": "6b0351d93078dc3ef1eaa43e3b7898c2515bae9f3deaddad9efe51af3fd5d490"
+    },
+    {
+      "source": "results/report_logs/85_tests_globaux_exercices_sympy_corriges.txt",
+      "destination": "report_logs/85_tests_globaux_exercices_sympy_corriges.txt",
+      "size_bytes": 581,
+      "sha256": "ac05d8826f2ed49bce95b2477b8eed0389f6f93f3783ee441b04d74e91bbe993"
+    },
+    {
+      "source": "results/report_logs/86_validation_mathematique_finale.txt",
+      "destination": "report_logs/86_validation_mathematique_finale.txt",
+      "size_bytes": 2725,
+      "sha256": "16eb53020cc658417dec55d54dd75370f7afd1b6d2b9a712f24fa38c3d6275fb"
+    },
+    {
+      "source": "results/report_logs/87_tests_globaux_validation_sympy.txt",
+      "destination": "report_logs/87_tests_globaux_validation_sympy.txt",
+      "size_bytes": 581,
+      "sha256": "da3830d660ff0f4fb211039040ecad032c41692fbec2377e926e24384d2857c7"
+    },
+    {
+      "source": "results/report_logs/88_environnement_isolation_sympy.txt",
+      "destination": "report_logs/88_environnement_isolation_sympy.txt",
+      "size_bytes": 884,
+      "sha256": "95c6b1df9afc28b7565d785c950aa183ffd7830b0a4c27d04bc7bbf0f2fbc6c3"
+    },
+    {
+      "source": "results/report_logs/89_tests_isolation_sympy.txt",
+      "destination": "report_logs/89_tests_isolation_sympy.txt",
+      "size_bytes": 1971,
+      "sha256": "89c3a5d95c8bfc052d6ba09a16ce4128ef4e6fceae0669b8795b8055864450a2"
+    },
+    {
+      "source": "results/report_logs/90_tests_globaux_isolation_sympy.txt",
+      "destination": "report_logs/90_tests_globaux_isolation_sympy.txt",
+      "size_bytes": 581,
+      "sha256": "18fd7f3a0ac146022f52422a1bb3fe4a26b04f543917e13479c6e8c3b903fbcd"
+    },
+    {
+      "source": "results/report_logs/91_tests_controle_domaines_mathematiques.txt",
+      "destination": "report_logs/91_tests_controle_domaines_mathematiques.txt",
+      "size_bytes": 3671,
+      "sha256": "a773c2dba196d6683e13fe33085fa1cd424be0003c4c898eab07ead99680b925"
+    },
+    {
+      "source": "results/report_logs/92_tests_globaux_domaines_mathematiques.txt",
+      "destination": "report_logs/92_tests_globaux_domaines_mathematiques.txt",
+      "size_bytes": 661,
+      "sha256": "de59cebdb54ed16f496de394e61824e771029dadb745b5b081ce16147df420a4"
+    },
+    {
+      "source": "results/report_logs/93_tests_extraction_instructions_mathematiques.txt",
+      "destination": "report_logs/93_tests_extraction_instructions_mathematiques.txt",
+      "size_bytes": 1430,
+      "sha256": "167548c031ac04d077bb9256c6d7918467fa7e65841cd1dd3f9d9ed7edd389fb"
+    },
+    {
+      "source": "results/report_logs/93_tests_extraction_instructions_mathematiques_corriges.txt",
+      "destination": "report_logs/93_tests_extraction_instructions_mathematiques_corriges.txt",
+      "size_bytes": 3061,
+      "sha256": "73af0d211b802280af64a8eb395921c3cf9217c8eeb127a9e6366c3e8004afbc"
+    },
+    {
+      "source": "results/report_logs/94_tests_globaux_extraction_mathematique.txt",
+      "destination": "report_logs/94_tests_globaux_extraction_mathematique.txt",
+      "size_bytes": 661,
+      "sha256": "82808849fff1cab12bc5d7ca8624af208ac6239325d95de2d414bfc704bfe72f"
+    },
+    {
+      "source": "results/report_logs/95_tests_protection_reponses_mathematiques.txt",
+      "destination": "report_logs/95_tests_protection_reponses_mathematiques.txt",
+      "size_bytes": 3969,
+      "sha256": "b7f6c212f6afc5a687cd3d5c518517ea3273f57bef617cc5da0c603dc4a52ae4"
+    },
+    {
+      "source": "results/report_logs/96_tests_globaux_protection_mathematique.txt",
+      "destination": "report_logs/96_tests_globaux_protection_mathematique.txt",
+      "size_bytes": 741,
+      "sha256": "385f8e6592773d1faba9b2db72b6c10f0b116f4a3a9e7da23ff793f6cd78c69b"
+    },
+    {
+      "source": "results/report_logs/97_tests_verification_mathematique_isolee.txt",
+      "destination": "report_logs/97_tests_verification_mathematique_isolee.txt",
+      "size_bytes": 1871,
+      "sha256": "ff9ebc65e589599c67835def19dedb660491e608cc7fbf7f68f8fce405e409aa"
+    },
+    {
+      "source": "results/report_logs/98_tests_globaux_verification_isolee.txt",
+      "destination": "report_logs/98_tests_globaux_verification_isolee.txt",
+      "size_bytes": 741,
+      "sha256": "6ffbb170895635faea4ab1423be8862d911c7836b55468b965f40c06e208deb3"
+    },
+    {
+      "source": "results/report_logs/99_tests_coherence_enonces_mathematiques.txt",
+      "destination": "report_logs/99_tests_coherence_enonces_mathematiques.txt",
+      "size_bytes": 1513,
+      "sha256": "09297042f615cb24ea5e5442ca9ec7a7d2698512960e740dcbf1b9500ef150d9"
+    }
+  ]
+}

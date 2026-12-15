@@ -1,0 +1,154 @@
+[
+  {
+    "case": "QCM initial Qwen",
+    "origin": "generated",
+    "report": {
+      "content_id": "QCM-1dfad8555cb8",
+      "method": "none",
+      "status": "not_verifiable",
+      "expected_answer": "Admis",
+      "computed_answer": null,
+      "matching_options": [],
+      "static_analysis": null,
+      "execution": null,
+      "explanation": "Aucun bloc Python explicite detecte.",
+      "issues": [],
+      "human_validation_required": true
+    }
+  },
+  {
+    "case": "QCM Reflection Loop",
+    "origin": "generated",
+    "report": {
+      "content_id": "QCM-1dfad8555cb8",
+      "method": "python",
+      "status": "requires_human_review",
+      "expected_answer": "Admis",
+      "computed_answer": null,
+      "matching_options": [],
+      "static_analysis": {
+        "syntax_valid": true,
+        "security_passed": true,
+        "issues": []
+      },
+      "execution": {
+        "status": "runtime_error",
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nNameError: name 'note' is not defined. Did you mean: 'None'?\n",
+        "exit_code": 1,
+        "duration_seconds": 0.0666,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": [
+          {
+            "category": "execution",
+            "severity": "critique",
+            "message": "Erreur pendant l'execution Python.",
+            "line": null
+          }
+        ]
+      },
+      "explanation": "Execution non valide : runtime_error",
+      "issues": [
+        {
+          "category": "execution",
+          "severity": "critique",
+          "message": "Erreur pendant l'execution Python.",
+          "line": null
+        }
+      ],
+      "human_validation_required": true
+    }
+  },
+  {
+    "case": "QCM final LangGraph",
+    "origin": "generated",
+    "report": {
+      "content_id": "QCM-eb887ef85f24",
+      "method": "none",
+      "status": "not_verifiable",
+      "expected_answer": "print('Admis')",
+      "computed_answer": null,
+      "matching_options": [],
+      "static_analysis": null,
+      "execution": null,
+      "explanation": "Aucun bloc Python explicite detecte.",
+      "issues": [],
+      "human_validation_required": true
+    }
+  },
+  {
+    "case": "QCM de reference corrige manuellement",
+    "origin": "human_reference",
+    "report": {
+      "content_id": "QCM-1dfad8555cb8",
+      "method": "python",
+      "status": "verified",
+      "expected_answer": "Admis",
+      "computed_answer": "Admis",
+      "matching_options": [
+        "B"
+      ],
+      "static_analysis": {
+        "syntax_valid": true,
+        "security_passed": true,
+        "issues": []
+      },
+      "execution": {
+        "status": "success",
+        "stdout": "Admis\n",
+        "stderr": "",
+        "exit_code": 0,
+        "duration_seconds": 0.0342,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": []
+      },
+      "explanation": "La proposition indiquee correspond uniquement a la sortie du programme selon le comparateur. Validation pedagogique encore necessaire.",
+      "issues": [],
+      "human_validation_required": true
+    }
+  },
+  {
+    "case": "Reponse C volontairement incorrecte",
+    "origin": "controlled_test",
+    "report": {
+      "content_id": "QCM-1dfad8555cb8",
+      "method": "python",
+      "status": "incorrect",
+      "expected_answer": "Ajourné",
+      "computed_answer": "Admis",
+      "matching_options": [
+        "B"
+      ],
+      "static_analysis": {
+        "syntax_valid": true,
+        "security_passed": true,
+        "issues": []
+      },
+      "execution": {
+        "status": "success",
+        "stdout": "Admis\n",
+        "stderr": "",
+        "exit_code": 0,
+        "duration_seconds": 0.0674,
+        "execution_performed": true,
+        "isolation_backend": "bubblewrap",
+        "isolation_active": true,
+        "issues": []
+      },
+      "explanation": "La reponse indiquee ne correspond pas au resultat execute.",
+      "issues": [
+        {
+          "category": "validation",
+          "severity": "majeure",
+          "message": "Reponse indiquee : C ; proposition calculee : B",
+          "line": null
+        }
+      ],
+      "human_validation_required": true
+    }
+  }
+]

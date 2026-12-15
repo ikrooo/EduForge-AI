@@ -1,0 +1,127 @@
+[
+  {
+    "scenario": "Definition d'une variable Python",
+    "requested_difficulty": "Facile",
+    "estimated_difficulty": "Facile",
+    "score": 14.5,
+    "factors": {
+      "bloom": 25,
+      "reasoning": 10,
+      "technical": 10,
+      "prerequisites": 10,
+      "autonomy": 10
+    },
+    "contributions": {
+      "bloom": 7.5,
+      "reasoning": 2.5,
+      "technical": 2.0,
+      "prerequisites": 1.5,
+      "autonomy": 1.0
+    },
+    "aligned": true,
+    "gap": 0,
+    "recommendation": "La difficulte estimee correspond au niveau demande.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  },
+  {
+    "scenario": "Prediction de la sortie d'une boucle",
+    "requested_difficulty": "Intermédiaire",
+    "estimated_difficulty": "Intermédiaire",
+    "score": 49.0,
+    "factors": {
+      "bloom": 50,
+      "reasoning": 60,
+      "technical": 50,
+      "prerequisites": 40,
+      "autonomy": 30
+    },
+    "contributions": {
+      "bloom": 15.0,
+      "reasoning": 15.0,
+      "technical": 10.0,
+      "prerequisites": 6.0,
+      "autonomy": 3.0
+    },
+    "aligned": true,
+    "gap": 0,
+    "recommendation": "La difficulte estimee correspond au niveau demande.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  },
+  {
+    "scenario": "Conception d'un algorithme complexe",
+    "requested_difficulty": "Difficile",
+    "estimated_difficulty": "Difficile",
+    "score": 90.5,
+    "factors": {
+      "bloom": 100,
+      "reasoning": 90,
+      "technical": 85,
+      "prerequisites": 80,
+      "autonomy": 90
+    },
+    "contributions": {
+      "bloom": 30.0,
+      "reasoning": 22.5,
+      "technical": 17.0,
+      "prerequisites": 12.0,
+      "autonomy": 9.0
+    },
+    "aligned": true,
+    "gap": 0,
+    "recommendation": "La difficulte estimee correspond au niveau demande.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  },
+  {
+    "scenario": "Calcul electrique elementaire",
+    "requested_difficulty": "Difficile",
+    "estimated_difficulty": "Facile",
+    "score": 28.0,
+    "factors": {
+      "bloom": 50,
+      "reasoning": 20,
+      "technical": 20,
+      "prerequisites": 20,
+      "autonomy": 10
+    },
+    "contributions": {
+      "bloom": 15.0,
+      "reasoning": 5.0,
+      "technical": 4.0,
+      "prerequisites": 3.0,
+      "autonomy": 1.0
+    },
+    "aligned": false,
+    "gap": -2,
+    "recommendation": "Augmenter la complexite du raisonnement ou l'autonomie demandee.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  },
+  {
+    "scenario": "Analyse multicritere complexe",
+    "requested_difficulty": "Facile",
+    "estimated_difficulty": "Difficile",
+    "score": 77.5,
+    "factors": {
+      "bloom": 70,
+      "reasoning": 85,
+      "technical": 80,
+      "prerequisites": 75,
+      "autonomy": 80
+    },
+    "contributions": {
+      "bloom": 21.0,
+      "reasoning": 21.25,
+      "technical": 16.0,
+      "prerequisites": 11.25,
+      "autonomy": 8.0
+    },
+    "aligned": false,
+    "gap": 2,
+    "recommendation": "Simplifier le raisonnement, les operations ou les prerequis necessaires.",
+    "method": "weighted_heuristic_v1",
+    "human_validation_required": true
+  }
+]

@@ -1,0 +1,13 @@
+[OK] tools                : 2 fichiers
+[OK] tests                : 2 fichiers
+[OK] reports              : 2 fichiers
+[OK] report_logs          : 5 fichiers
+
+=== BILAN FINAL ETAPE 10 ===
+Fichiers copies et verifies : 11
+Preuves manquantes : Aucune
+Nombre total de fichiers : 13
+Tests globaux confirmes : 833
+[OK] Integrite SHA-256 confirmee
+[OK] Bilan scientifique genere
+Destination : results/experiments/difficulty_calibration_final

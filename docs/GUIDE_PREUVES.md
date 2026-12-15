@@ -1,0 +1,90 @@
+# EduForge AI — Guide des preuves scientifiques
+
+## Objectif
+
+Les preuves documentent les douze premières étapes
+du développement et permettent de rédiger le rapport
+sans reproduire inutilement les expérimentations.
+
+## Organisation
+
+### captures/
+
+Captures originales des étapes de développement,
+des résultats, des tests et des diagrammes.
+
+### results/report_logs/
+
+Résultats terminaux détaillés au format TXT.
+
+Conserver les preuves des réussites ainsi que les
+échecs significatifs et leurs corrections.
+
+### results/experiments/
+
+Sauvegardes techniques et scientifiques par étape.
+
+Consulter les fichiers BILAN_ETAPE_*.md et les
+manifestes JSON pour retrouver les résultats,
+les limitations et les fichiers associés.
+
+Les bases SQLite binaires et fichiers temporaires
+ne sont pas inclus dans le dépôt Git.
+
+### results/diagrams/
+
+Diagrammes des workflows et de l'architecture.
+
+### results/dspy/
+
+Résultats de l'optimisation DSPy, comparaisons
+avant/après et modèle de prompting optimisé.
+
+### results/*.json
+
+Résultats structurés des générations, vérifications,
+calibrations, variantes et de la banque SQLite.
+
+## Utilisation dans le rapport
+
+Ne pas insérer toutes les captures dans le rapport.
+
+Sélectionner les preuves visuelles les plus pertinentes
+pour le corps du rapport.
+
+Placer les captures complémentaires dans les annexes.
+
+Utiliser des tableaux synthétiques pour comparer
+les résultats expérimentaux.
+
+Pour les longues sorties terminal, privilégier
+les listings LaTeX avec lstinputlisting.
+
+Exemple :
+
+\lstinputlisting[
+    caption={Validation globale du socle technique},
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true
+]{results/report_logs/152_tests_globaux_sqlite.txt}
+
+## Résultats de référence
+
+- 985 tests globaux réussis.
+- Dernière validation : 102,52 secondes.
+- 6 contenus originaux.
+- 27 variantes candidates.
+- 33 contenus pédagogiques enregistrés.
+- 5 rapports de difficulté.
+- Aucun contenu approuvé par un enseignant.
+
+## Précautions scientifiques
+
+Ne pas inventer de résultats.
+Ne pas modifier les preuves historiques.
+Distinguer simulations et expérimentations réelles.
+Distinguer validation technique et validation pédagogique.
+Ne pas confondre les 985 tests avec une exactitude de 95 %.
+
+Certains numéros de preuves peuvent être manquants.
+Ne pas fabriquer de preuves pour compléter la numérotation.

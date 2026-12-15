@@ -1,0 +1,24 @@
+{
+  "document": "cours_reel.pdf",
+  "document_type": "support pedagogique synthetique",
+  "pages": 7,
+  "words": 1474,
+  "chunks": 8,
+  "verified_keywords": [
+    "variable",
+    "range",
+    "while",
+    "dictionnaire",
+    "return",
+    "moyenne"
+  ],
+  "verified_bloom_levels": [
+    "Mémoriser",
+    "Comprendre",
+    "Appliquer",
+    "Analyser",
+    "Évaluer",
+    "Créer"
+  ],
+  "status": "passed"
+}

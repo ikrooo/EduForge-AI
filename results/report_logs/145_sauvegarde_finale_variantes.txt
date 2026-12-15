@@ -1,0 +1,18 @@
+[OK] tools                : 3 fichiers
+[OK] tests                : 3 fichiers
+[OK] reports              : 4 fichiers
+[OK] report_logs          : 9 fichiers
+
+=== BILAN FINAL ETAPE 11 ===
+Variantes QCM : 9
+Variantes numeriques : 15
+Variantes semantiques : 3
+Total des variantes : 27
+Identifiants uniques : 27
+Fichiers copies et verifies : 19
+Preuves manquantes : Aucune
+Nombre total de fichiers : 21
+Tests globaux confirmes : 909
+[OK] Integrite SHA-256 confirmee
+[OK] Bilan scientifique genere
+Destination : results/experiments/variants_final

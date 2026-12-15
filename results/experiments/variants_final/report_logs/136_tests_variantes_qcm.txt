@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 27 items
+
+tests/test_qcm_variants.py::test_compatible_qcm PASSED                   [  3%]
+tests/test_qcm_variants.py::test_variant_count[1] PASSED                 [  7%]
+tests/test_qcm_variants.py::test_variant_count[3] PASSED                 [ 11%]
+tests/test_qcm_variants.py::test_variant_count[10] PASSED                [ 14%]
+tests/test_qcm_variants.py::test_variant_count[23] PASSED                [ 18%]
+tests/test_qcm_variants.py::test_original_preserved PASSED               [ 22%]
+tests/test_qcm_variants.py::test_correct_answer_preserved PASSED         [ 25%]
+tests/test_qcm_variants.py::test_all_options_preserved PASSED            [ 29%]
+tests/test_qcm_variants.py::test_unique_variants PASSED                  [ 33%]
+tests/test_qcm_variants.py::test_original_order_excluded PASSED          [ 37%]
+tests/test_qcm_variants.py::test_reproducibility PASSED                  [ 40%]
+tests/test_qcm_variants.py::test_unique_identifiers PASSED               [ 44%]
+tests/test_qcm_variants.py::test_metadata_preserved PASSED               [ 48%]
+tests/test_qcm_variants.py::test_pending_review_status PASSED            [ 51%]
+tests/test_qcm_variants.py::test_difficulty_preserved PASSED             [ 55%]
+tests/test_qcm_variants.py::test_invalid_count[0] PASSED                 [ 59%]
+tests/test_qcm_variants.py::test_invalid_count[-1] PASSED                [ 62%]
+tests/test_qcm_variants.py::test_invalid_count[24] PASSED                [ 66%]
+tests/test_qcm_variants.py::test_invalid_count[1.5] PASSED               [ 70%]
+tests/test_qcm_variants.py::test_invalid_count[True] PASSED              [ 74%]
+tests/test_qcm_variants.py::test_invalid_seed PASSED                     [ 77%]
+tests/test_qcm_variants.py::test_position_dependent_explanation[La reponse A est correcte.] PASSED [ 81%]
+tests/test_qcm_variants.py::test_position_dependent_explanation[Les options B et C sont incorrectes.] PASSED [ 85%]
+tests/test_qcm_variants.py::test_position_dependent_explanation[Toutes les reponses sont correctes.] PASSED [ 88%]
+tests/test_qcm_variants.py::test_position_dependent_explanation[La proposition precedente est correcte.] PASSED [ 92%]
+tests/test_qcm_variants.py::test_serialization PASSED                    [ 96%]
+tests/test_qcm_variants.py::test_unsupported_content PASSED              [100%]
+
+============================== 27 passed in 1.28s ==============================

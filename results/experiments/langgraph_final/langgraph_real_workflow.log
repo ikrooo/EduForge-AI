@@ -1,0 +1,136 @@
+=================================================================
+      EDUFORGE AI - WORKFLOW LANGGRAPH REEL
+=================================================================
+Document : cours_reel.pdf
+Type : QCM
+Difficulte : Intermediaire
+Objectif : index 1
+Corrections maximales : 2
+Simulation des agents : NON
+
+--- EXECUTION MULTI-AGENTS ---
+
+[LOAD] cours_reel.pdf charge : 7 sections
+[CHUNK] 8 passages disponibles
+[ANALYSTE] Passage 1/8 - page 1...
+[OK] Notion : variables | Bloom : Comprendre
+[ANALYSTE] Passage 2/8 - page 2...
+[OK] Notion : structures conditionnelles | Bloom : Appliquer
+[ANALYSTE] Passage 3/8 - page 3...
+[OK] Notion : boucle for | Bloom : Appliquer
+[ANALYSTE] Passage 4/8 - page 4...
+[OK] Notion : dictionnaire | Bloom : Comprendre
+[ANALYSTE] Passage 5/8 - page 5...
+[OK] Notion : fonction | Bloom : Appliquer
+[ANALYSTE] Passage 6/8 - page 6...
+[ATTENTION] Tentative 1/3 : Notion absente du passage : fonction conditionnelle
+[OK] Notion : boucle for | Bloom : Appliquer
+[ANALYSTE] Passage 7/8 - page 7...
+[OK] Notion : fonction sans return explicite | Bloom : Évaluer
+[ANALYSTE] Passage 8/8 - page 7...
+[OK] Notion : moyenne des notes | Bloom : Appliquer
+[ANALYST] 8 objectifs identifies
+[SELECTION] Objectif : structures conditionnelles | Bloom : Appliquer
+[GENERATOR] Contenu genere : qcm
+[CRITIC] Iteration 1 | Score : 74.5/100 | Decision : needs_revision
+[CORRECTOR] Correction 1 effectuee
+[CRITIC] Iteration 2 | Score : 74.5/100 | Decision : needs_revision
+[CORRECTOR] Correction 2 effectuee
+[CRITIC] Iteration 3 | Score : 74.5/100 | Decision : needs_revision
+[WORKFLOW] Fin du traitement : requires_human_review
+
+=================================================================
+           ANALYSE PEDAGOGIQUE
+=================================================================
+Sections : 7
+Passages : 8
+Objectifs : 8
+Notion : structures conditionnelles
+Objectif : Appliquer les structures conditionnelles if, elif et else.
+Bloom : Appliquer
+Source : 329f3447cdb0_page_2_0
+Evidence : Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.
+
+=================================================================
+           CONTENU INITIAL
+=================================================================
+{
+  "question": "Voici un programme Python qui calcule une note de classe. Quelle est la sortie pour une note de 14 ?",
+  "option_a": "Tres bien",
+  "option_b": "Admis",
+  "option_c": "Ajourné",
+  "option_d": "Erreur",
+  "correct_answer": "B",
+  "explanation": "La note de 14 correspond à la condition 'elif note >= 10: print(\"Admis\")'. Cette condition est vraie car 14 est supérieur ou égal à 10. Par conséquent, le programme affiche 'Admis'. Les autres conditions précédentes (note >= 16 et note < 10) sont fausses, donc elles ne sont pas exécutées."
+}
+
+=================================================================
+           HISTORIQUE DES EVALUATIONS
+=================================================================
+
+Iteration : 1
+Score : 74.5 /100
+Decision : needs_revision
+Signalements : 1
+- mineure : Le programme mentionné dans le contenu est absent.
+
+Iteration : 2
+Score : 74.5 /100
+Decision : needs_revision
+Signalements : 1
+- critique : Le programme mentionné dans le contenu est absent.
+
+Iteration : 3
+Score : 74.5 /100
+Decision : needs_revision
+Signalements : 2
+- majeure : Desaccord entre le generateur et le solveur independant.
+- critique : Le programme mentionne est absent.
+
+=================================================================
+              CONTENU FINAL
+=================================================================
+
+Question :
+Écrire un programme Python qui calcule une note d'étudiant basée sur une note de 0 à 20. Si la note est supérieure ou égale à 16, imprime 'Tres bien'. Si la note est supérieure ou égale à 10, imprime 'Admis'. Sinon, imprime 'Ajourné'. Pour une note de 14, le programme doit afficher 'Admis'. Quelle est la bonne réponse ?
+A. print('Tres bien')
+B. print('Admis')
+C. print('Ajourné')
+D. print('Tres bien') if note >= 16 else print('Admis' if note >= 10 else print('Ajourné'))
+
+Bonne reponse : B
+Corrige : Le programme Python doit être écrit de manière à ce que la condition 'note >= 10' soit vérifiée avant celle de 'note >= 16'. Si la note est supérieure ou égale à 10, le programme imprime 'Admis'. Si la note est supérieure ou égale à 16, le programme imprime 'Tres bien'. Si la note est entre 10 et 16, le programme imprime 'Admis'. Pour une note de 14, la condition 'note >= 10' est vraie, donc le programme imprime 'Admis'. La réponse correcte est donc 'print('Admis')'.
+
+=================================================================
+           HISTORIQUE DES EVENEMENTS
+=================================================================
+1. load : cours_reel.pdf charge : 7 sections
+2. chunk : 8 passages disponibles
+3. analyst : 8 objectifs identifies
+4. selection : Objectif : structures conditionnelles | Bloom : Appliquer
+5. generator : Contenu genere : qcm
+6. critic : Iteration 1 | Score : 74.5/100 | Decision : needs_revision
+7. corrector : Correction 1 effectuee
+8. critic : Iteration 2 | Score : 74.5/100 | Decision : needs_revision
+9. corrector : Correction 2 effectuee
+10. critic : Iteration 3 | Score : 74.5/100 | Decision : needs_revision
+11. workflow : Fin du traitement : requires_human_review
+
+=================================================================
+               BILAN FINAL
+=================================================================
+Statut : requires_human_review
+Raison d'arret : max_corrections_reached
+Evaluations : 3
+Corrections : 2
+Erreur : None
+Temps total : 489.11 s
+[OK] Metadonnees conservees
+[OK] Limite de corrections respectee
+[OK] Limite d'evaluations respectee
+[OK] Finalisation automatique
+[OK] Historique sauvegarde
+[ATTENTION] Revision humaine necessaire
+Validation scientifique finale : NON
+Resultats : results/langgraph_real_workflow.json
+=================================================================

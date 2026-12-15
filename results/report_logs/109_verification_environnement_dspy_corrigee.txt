@@ -1,0 +1,81 @@
+=== ENVIRONNEMENT DSPY ===
+Python : 3.12.3
+DSPy : 3.5.0
+LiteLLM : distribution non installee
+
+=== DEPENDANCES DECLAREES PAR DSPY ===
+- regex>=2023.10.3
+- orjson>=3.9.0
+- tqdm>=4.66.1
+- requests>=2.31.0
+- certifi>=2026.10.19
+- pydantic>=2.11.0
+- pyyaml>=6.0.1
+- jsonschema>=4.0.0
+- diskcache>=5.6.0
+- json-repair>=0.54.2
+- anyio
+- cachetools>=5.5.0
+- cloudpickle>=3.1.2
+- gepa<0.2.0,>=0.1.4; python_version < "3.15"
+- openai>=1.66.2; extra == "openai"
+- anthropic<1.0.0,>=0.18.0; extra == "anthropic"
+- weaviate-client<4.22.0,>=4.5.4; extra == "weaviate"
+- mcp; python_version >= "3.10" and extra == "mcp"
+- deno<3.0.0,>=2.4.5; extra == "deno"
+- langchain_core>=0.3.0; extra == "langchain"
+- optuna>=3.4.0; extra == "optuna"
+- numpy>=1.26.0; extra == "numpy"
+- litellm!=1.106.0,!=1.106.1,!=1.106.2,!=1.106.3,!=1.106.4,!=1.106.5,!=1.106.6,!=1.106.7,!=1.108.0,!=1.108.1,!=1.108.2,!=1.108.3,>=1.65.8; extra == "litellm"
+- tenacity>=8.2.3; extra == "litellm"
+- pytest>=6.2.5; extra == "dev"
+- pytest-mock>=3.12.0; extra == "dev"
+- pytest-asyncio>=0.26.0; extra == "dev"
+- pytest-xdist>=3.5.0; extra == "dev"
+- ruff>=0.3.0; extra == "dev"
+- ty==0.0.89; extra == "dev"
+- pre-commit>=3.7.0; extra == "dev"
+- virtualenv>=21.14.12; extra == "dev"
+- pillow>=10.1.0; extra == "dev"
+- datamodel_code_generator>=0.26.3; extra == "dev"
+- build>=1.0.3; extra == "dev"
+- numpy>=1.26.0; extra == "dev"
+- openai>=1.66.2; extra == "dev"
+- gepa<0.2.0,>=0.1.4; extra == "dev"
+- mcp>=1.2.0; python_version >= "3.10" and extra == "test-extras"
+- datasets>=2.14.6; extra == "test-extras"
+- pandas>=2.1.1; extra == "test-extras"
+- optuna>=3.4.0; extra == "test-extras"
+- langchain_core>=0.3.0; extra == "test-extras"
+- numpy>=1.26.0; extra == "test-extras"
+
+=== COMPOSANTS DSPY ===
+[OK] LM
+[OK] Signature
+[OK] InputField
+[OK] OutputField
+[OK] Module
+[OK] Predict
+[OK] ChainOfThought
+[OK] Example
+[OK] Evaluate
+[OK] BootstrapFewShot
+
+=== SIGNATURES DES API ===
+LM : (model: str, model_type: Literal['auto', 'chat', 'text', 'responses'] = 'auto', temperature: float | None = None, max_tokens: int | None = None, cache: bool = True, callbacks: list[dspy.utils.callback.BaseCallback] | None = None, num_retries: int = 3, provider: dspy.clients.provider.Provider | None = None, finetuning_model: str | None = None, launch_kwargs: dict[str, typing.Any] | None = None, train_kwargs: dict[str, typing.Any] | None = None, use_developer_role: bool = False, engine: Union[dspy.clients.engines.base.Engine, Literal['auto', 'lm15', 'litellm'], NoneType] = 'auto', async_engine: dspy.clients.engines.base.AsyncEngine | None = None, prompt_cache: dspy._vendor.lm15.types.CacheConfig | None = None, **kwargs)
+Evaluate : (*, devset: list['dspy.Example'], metric: Optional[Callable] = None, num_threads: int | None = None, display_progress: bool = False, display_table: bool | int = False, max_errors: int | None = None, provide_traceback: bool | None = None, failure_score: float = 0.0, save_as_csv: str | None = None, save_as_json: str | None = None, **kwargs)
+BootstrapFewShot : (metric=None, metric_threshold=None, teacher_settings: dict | None = None, max_bootstrapped_demos=4, max_labeled_demos=16, max_rounds=1, max_errors=None)
+
+=== DONNEES EXISTANTES ===
+[OK] results/analysis_cours_reel.json
+[OK] results/generated_questions.json
+[OK] results/generated_exercises.json
+[OK] results/hybrid_critic_reports.json
+[OK] results/math_verification_final.json
+
+=== BILAN ===
+Controles reussis : 15/15
+Appels LLM : 0
+Installations : 0
+Modifications des sources : 0
+[OK] Composants DSPy et donnees disponibles

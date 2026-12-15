@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_database_importer.py::test_load_original_contents PASSED      [  5%]
+tests/test_database_importer.py::test_import_contents PASSED             [ 10%]
+tests/test_database_importer.py::test_import_variants PASSED             [ 15%]
+tests/test_database_importer.py::test_import_difficulty_reports PASSED   [ 20%]
+tests/test_database_importer.py::test_import_documents PASSED            [ 25%]
+tests/test_database_importer.py::test_import_idempotence PASSED          [ 30%]
+tests/test_database_importer.py::test_original_content_status PASSED     [ 35%]
+tests/test_database_importer.py::test_variant_status PASSED              [ 40%]
+tests/test_database_importer.py::test_variant_distribution[option_shuffle-9] PASSED [ 45%]
+tests/test_database_importer.py::test_variant_distribution[numeric-15] PASSED [ 50%]
+tests/test_database_importer.py::test_variant_distribution[semantic-3] PASSED [ 55%]
+tests/test_database_importer.py::test_rejected_variant_excluded PASSED   [ 60%]
+tests/test_database_importer.py::test_numeric_provenance PASSED          [ 65%]
+tests/test_database_importer.py::test_referential_integrity PASSED       [ 70%]
+tests/test_database_importer.py::test_database_integrity PASSED          [ 75%]
+tests/test_database_importer.py::test_orphan_variant_rejected PASSED     [ 80%]
+tests/test_database_importer.py::test_review_required PASSED             [ 85%]
+tests/test_database_importer.py::test_existing_validation_preserved PASSED [ 90%]
+tests/test_database_importer.py::test_import_conflict_rejected PASSED    [ 95%]
+tests/test_database_importer.py::test_persistence PASSED                 [100%]
+
+============================== 20 passed in 3.36s ==============================

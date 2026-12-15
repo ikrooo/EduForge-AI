@@ -1,0 +1,20 @@
+[OK] database             : 6 fichiers
+[OK] tests                : 3 fichiers
+[OK] reports              : 2 fichiers
+[OK] report_logs          : 7 fichiers
+[OK] Sauvegarde native SQLite
+[OK] Integrite de la sauvegarde
+[OK] Restauration verifiee
+
+=== BILAN FINAL ETAPE 12 ===
+Documents : 1
+Contenus originaux : 6
+Variantes : 27
+Total pedagogique : 33
+Contenus approuves : 0
+Fichiers copies et verifies : 18
+Preuves manquantes : Aucune
+Nombre total de fichiers : 21
+Tests globaux confirmes : 985
+[OK] Bilan scientifique genere
+Destination : results/experiments/question_bank_final

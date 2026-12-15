@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_semantic_variants.py::test_valid_reformulation PASSED         [  5%]
+tests/test_semantic_variants.py::test_identical_rejected PASSED          [ 10%]
+tests/test_semantic_variants.py::test_changed_numbers_rejected PASSED    [ 15%]
+tests/test_semantic_variants.py::test_removed_numbers_rejected PASSED    [ 20%]
+tests/test_semantic_variants.py::test_changed_code_rejected PASSED       [ 25%]
+tests/test_semantic_variants.py::test_inline_code_rejected PASSED        [ 30%]
+tests/test_semantic_variants.py::test_invalid_candidate[] PASSED         [ 35%]
+tests/test_semantic_variants.py::test_invalid_candidate[ ] PASSED        [ 40%]
+tests/test_semantic_variants.py::test_invalid_candidate[Court] PASSED    [ 45%]
+tests/test_semantic_variants.py::test_invalid_candidate[None] PASSED     [ 50%]
+tests/test_semantic_variants.py::test_invalid_candidate[123] PASSED      [ 55%]
+tests/test_semantic_variants.py::test_variant_creation PASSED            [ 60%]
+tests/test_semantic_variants.py::test_original_preserved PASSED          [ 65%]
+tests/test_semantic_variants.py::test_correction_preserved PASSED        [ 70%]
+tests/test_semantic_variants.py::test_metadata_preserved PASSED          [ 75%]
+tests/test_semantic_variants.py::test_difficulty_class_preserved PASSED  [ 80%]
+tests/test_semantic_variants.py::test_pending_review PASSED              [ 85%]
+tests/test_semantic_variants.py::test_reproducible_identifier PASSED     [ 90%]
+tests/test_semantic_variants.py::test_serialization PASSED               [ 95%]
+tests/test_semantic_variants.py::test_service_mocked PASSED              [100%]
+
+============================== 20 passed in 1.61s ==============================

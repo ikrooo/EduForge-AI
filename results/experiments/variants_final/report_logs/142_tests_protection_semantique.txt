@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 23 items
+
+tests/test_semantic_variants.py::test_valid_reformulation PASSED         [  4%]
+tests/test_semantic_variants.py::test_identical_rejected PASSED          [  8%]
+tests/test_semantic_variants.py::test_changed_numbers_rejected PASSED    [ 13%]
+tests/test_semantic_variants.py::test_removed_numbers_rejected PASSED    [ 17%]
+tests/test_semantic_variants.py::test_changed_code_rejected PASSED       [ 21%]
+tests/test_semantic_variants.py::test_inline_code_rejected PASSED        [ 26%]
+tests/test_semantic_variants.py::test_invalid_candidate[] PASSED         [ 30%]
+tests/test_semantic_variants.py::test_invalid_candidate[ ] PASSED        [ 34%]
+tests/test_semantic_variants.py::test_invalid_candidate[Court] PASSED    [ 39%]
+tests/test_semantic_variants.py::test_invalid_candidate[None] PASSED     [ 43%]
+tests/test_semantic_variants.py::test_invalid_candidate[123] PASSED      [ 47%]
+tests/test_semantic_variants.py::test_variant_creation PASSED            [ 52%]
+tests/test_semantic_variants.py::test_original_preserved PASSED          [ 56%]
+tests/test_semantic_variants.py::test_correction_preserved PASSED        [ 60%]
+tests/test_semantic_variants.py::test_metadata_preserved PASSED          [ 65%]
+tests/test_semantic_variants.py::test_difficulty_class_preserved PASSED  [ 69%]
+tests/test_semantic_variants.py::test_pending_review PASSED              [ 73%]
+tests/test_semantic_variants.py::test_reproducible_identifier PASSED     [ 78%]
+tests/test_semantic_variants.py::test_serialization PASSED               [ 82%]
+tests/test_semantic_variants.py::test_service_mocked PASSED              [ 86%]
+tests/test_semantic_variants.py::test_embedded_placeholder_rejected[{program_code}] PASSED [ 91%]
+tests/test_semantic_variants.py::test_embedded_placeholder_rejected[{answer}] PASSED [ 95%]
+tests/test_semantic_variants.py::test_embedded_placeholder_rejected[{reformulated_statement}] PASSED [100%]
+
+============================== 23 passed in 1.77s ==============================

@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 21 items
+
+tests/test_math_executor.py::test_successful_operations[data0-14] PASSED [  4%]
+tests/test_math_executor.py::test_successful_operations[data1-1/2] PASSED [  9%]
+tests/test_math_executor.py::test_successful_operations[data2-5*x] PASSED [ 14%]
+tests/test_math_executor.py::test_successful_operations[data3-{3}] PASSED [ 19%]
+tests/test_math_executor.py::test_successful_operations[data4-{-3, 3}] PASSED [ 23%]
+tests/test_math_executor.py::test_successful_operations[data5-{-2, 2}] PASSED [ 28%]
+tests/test_math_executor.py::test_successful_operations[data6-3*x**2] PASSED [ 33%]
+tests/test_math_executor.py::test_successful_operations[data7-cos(x)] PASSED [ 38%]
+tests/test_math_executor.py::test_successful_operations[data8-2*y] PASSED [ 42%]
+tests/test_math_executor.py::test_successful_operations[data9-C + x**2] PASSED [ 47%]
+tests/test_math_executor.py::test_successful_operations[data10-4] PASSED [ 52%]
+tests/test_math_executor.py::test_successful_operations[data11-9] PASSED [ 57%]
+tests/test_math_executor.py::test_invalid_or_restricted_operations[calculate-1/0-invalid] PASSED [ 61%]
+tests/test_math_executor.py::test_invalid_or_restricted_operations[calculate-unknown-invalid] PASSED [ 66%]
+tests/test_math_executor.py::test_invalid_or_restricted_operations[calculate-2**10000000-invalid] PASSED [ 71%]
+tests/test_math_executor.py::test_invalid_or_restricted_operations[solve-x^5=32-not_verifiable] PASSED [ 76%]
+tests/test_math_executor.py::test_invalid_or_restricted_operations[solve-x/x=1-not_verifiable] PASSED [ 80%]
+tests/test_math_executor.py::test_invalid_or_restricted_operations[differentiate-sqrt(x)-not_verifiable] PASSED [ 85%]
+tests/test_math_executor.py::test_invalid_or_restricted_operations[integrate-sin(x)-not_verifiable] PASSED [ 90%]
+tests/test_math_executor.py::test_original_task_preserved PASSED         [ 95%]
+tests/test_math_executor.py::test_unsupported_input PASSED               [100%]
+
+============================== 21 passed in 1.52s ==============================

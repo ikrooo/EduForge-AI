@@ -1,0 +1,37 @@
+=== SEPARATION DU DATASET DSPY ===
+Graine aleatoire : 42
+
+=== TRAIN ===
+Nombre d'exemples : 30
+cybersecurite             : 6
+genie_electrique          : 6
+management                : 6
+mathematiques             : 6
+python                    : 6
+
+=== VALIDATION ===
+Nombre d'exemples : 10
+cybersecurite             : 2
+genie_electrique          : 2
+management                : 2
+mathematiques             : 2
+python                    : 2
+
+=== TEST ===
+Nombre d'exemples : 10
+cybersecurite             : 2
+genie_electrique          : 2
+management                : 2
+mathematiques             : 2
+python                    : 2
+
+=== BILAN ===
+[OK] 30 exemples d'entrainement
+[OK] 10 exemples de validation
+[OK] 10 exemples de test
+[OK] Aucun chevauchement des identifiants
+[OK] Aucun exemple perdu
+[OK] Repartition multidomaine equilibree
+[OK] Separation reproductible
+[OK] Sauvegarde JSON verifiee
+Appels LLM : 0

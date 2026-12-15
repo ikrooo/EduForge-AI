@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 31 items
+
+tests/test_math_task_extractor.py::test_valid_tasks[calculate-2+3*4] PASSED [  3%]
+tests/test_math_task_extractor.py::test_valid_tasks[simplify-(x+1)^2] PASSED [  6%]
+tests/test_math_task_extractor.py::test_valid_tasks[solve-x^2-9=0] PASSED [  9%]
+tests/test_math_task_extractor.py::test_valid_tasks[differentiate-x^3] PASSED [ 12%]
+tests/test_math_task_extractor.py::test_valid_tasks[integrate-2*x] PASSED [ 16%]
+tests/test_math_task_extractor.py::test_definite_integral PASSED         [ 19%]
+tests/test_math_task_extractor.py::test_missing_math_block[Expliquer le fonctionnement des variables.] PASSED [ 22%]
+tests/test_math_task_extractor.py::test_missing_math_block[Calculer 2+2.] PASSED [ 25%]
+tests/test_math_task_extractor.py::test_missing_math_block[```python\nprint(2+2)\n```] PASSED [ 29%]
+tests/test_math_task_extractor.py::test_missing_math_block[] PASSED      [ 32%]
+tests/test_math_task_extractor.py::test_multiple_blocks PASSED           [ 35%]
+tests/test_math_task_extractor.py::test_invalid_blocks[```math\nJSON invalide\n```] PASSED [ 38%]
+tests/test_math_task_extractor.py::test_invalid_blocks[```math\n{} \n```] PASSED [ 41%]
+tests/test_math_task_extractor.py::test_invalid_blocks[```math\n] PASSED [ 45%]
+tests/test_math_task_extractor.py::test_invalid_blocks[statement3] PASSED [ 48%]
+tests/test_math_task_extractor.py::test_invalid_blocks[statement4] PASSED [ 51%]
+tests/test_math_task_extractor.py::test_invalid_blocks[statement5] PASSED [ 54%]
+tests/test_math_task_extractor.py::test_invalid_blocks[statement6] PASSED [ 58%]
+tests/test_math_task_extractor.py::test_restricted_domains[x/x] PASSED   [ 61%]
+tests/test_math_task_extractor.py::test_restricted_domains[1/0] PASSED   [ 64%]
+tests/test_math_task_extractor.py::test_restricted_domains[sqrt(x)] PASSED [ 67%]
+tests/test_math_task_extractor.py::test_restricted_domains[log(x)] PASSED [ 70%]
+tests/test_math_task_extractor.py::test_restricted_domains[x^(-2)] PASSED [ 74%]
+tests/test_math_task_extractor.py::test_restricted_domains[(x^10)^10] PASSED [ 77%]
+tests/test_math_task_extractor.py::test_restricted_domains[eval('2+2')] PASSED [ 80%]
+tests/test_math_task_extractor.py::test_restricted_integral_bounds PASSED [ 83%]
+tests/test_math_task_extractor.py::test_case_insensitive_block PASSED    [ 87%]
+tests/test_math_task_extractor.py::test_invalid_input PASSED             [ 90%]
+tests/test_math_task_extractor.py::test_statement_too_long PASSED        [ 93%]
+tests/test_math_task_extractor.py::test_original_statement_preserved PASSED [ 96%]
+tests/test_math_task_extractor.py::test_incomplete_second_block PASSED   [100%]
+
+============================== 31 passed in 0.97s ==============================

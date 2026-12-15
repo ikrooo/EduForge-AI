@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 31 items
+
+tests/test_bank_management.py::test_all_contents PASSED                  [  3%]
+tests/test_bank_management.py::test_content_type_filter[qcm-3] PASSED    [  6%]
+tests/test_bank_management.py::test_content_type_filter[theorique-1] PASSED [  9%]
+tests/test_bank_management.py::test_content_type_filter[pratique-1] PASSED [ 12%]
+tests/test_bank_management.py::test_content_type_filter[fiche_revision-1] PASSED [ 16%]
+tests/test_bank_management.py::test_search PASSED                        [ 19%]
+tests/test_bank_management.py::test_search_case_insensitive PASSED       [ 22%]
+tests/test_bank_management.py::test_unknown_search PASSED                [ 25%]
+tests/test_bank_management.py::test_difficulty_filter PASSED             [ 29%]
+tests/test_bank_management.py::test_bloom_filter PASSED                  [ 32%]
+tests/test_bank_management.py::test_combined_filters PASSED              [ 35%]
+tests/test_bank_management.py::test_invalid_filter PASSED                [ 38%]
+tests/test_bank_management.py::test_all_variants PASSED                  [ 41%]
+tests/test_bank_management.py::test_variant_filters[option_shuffle-9] PASSED [ 45%]
+tests/test_bank_management.py::test_variant_filters[numeric-15] PASSED   [ 48%]
+tests/test_bank_management.py::test_variant_filters[semantic-3] PASSED   [ 51%]
+tests/test_bank_management.py::test_approval PASSED                      [ 54%]
+tests/test_bank_management.py::test_rejection PASSED                     [ 58%]
+tests/test_bank_management.py::test_revision PASSED                      [ 61%]
+tests/test_bank_management.py::test_review_history PASSED                [ 64%]
+tests/test_bank_management.py::test_invalid_transition PASSED            [ 67%]
+tests/test_bank_management.py::test_missing_reviewer PASSED              [ 70%]
+tests/test_bank_management.py::test_missing_comment PASSED               [ 74%]
+tests/test_bank_management.py::test_unknown_identifier PASSED            [ 77%]
+tests/test_bank_management.py::test_variant_requires_approved_parent PASSED [ 80%]
+tests/test_bank_management.py::test_variant_approval PASSED              [ 83%]
+tests/test_bank_management.py::test_parent_status_protected PASSED       [ 87%]
+tests/test_bank_management.py::test_numeric_variant_approval PASSED      [ 90%]
+tests/test_bank_management.py::test_initial_dashboard PASSED             [ 93%]
+tests/test_bank_management.py::test_dashboard_after_review PASSED        [ 96%]
+tests/test_bank_management.py::test_sql_injection_search PASSED          [100%]
+
+============================== 31 passed in 4.86s ==============================

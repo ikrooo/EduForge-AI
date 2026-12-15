@@ -1,0 +1,1040 @@
+
+========== tools/scientific_verifier.py ==========
+import re
+
+from agents.generation_schemas import (
+    GeneratedQCM,
+    GeneratedExercise,
+    GeneratedSummary
+)
+
+from tools.qcm_verifier import verify_qcm
+from tools.practical_verifier import verify_practical_exercise
+
+from tools.verification_schemas import (
+    SandboxLimits,
+    ScientificVerificationReport
+)
+
+
+PROGRAMMING_PATTERN = re.compile(
+    r"```|\b(?:programme|script|code|"
+    r"algorithme|exécution|execution|"
+    r"affiche|sortie|print)\b",
+    re.IGNORECASE
+)
+
+
+def verify_content(
+    item,
+    limits: SandboxLimits | None = None
+) -> ScientificVerificationReport:
+
+    limits = limits or SandboxLimits()
+
+    # QCM
+
+    if isinstance(item, GeneratedQCM):
+
+        report = verify_qcm(item, limits)
+
+        programming_question = bool(
+            PROGRAMMING_PATTERN.search(
+                item.content.question
+            )
+        )
+
+        if (
+            report.status == "not_verifiable"
+            and report.method == "none"
+            and not programming_question
+        ):
+
+            return ScientificVerificationReport(
+                content_id=item.question_id,
+                method="none",
+                status="not_applicable",
+                explanation=(
+                    "Aucun programme explicite a executer. "
+                    "Evaluation pedagogique necessaire."
+                )
+            )
+
+        return report
+
+    # Exercices
+
+    if isinstance(item, GeneratedExercise):
+
+        if item.question_type == "pratique":
+
+            return verify_practical_exercise(
+                item, limits
+            )
+
+        return ScientificVerificationReport(
+            content_id=item.question_id,
+            method="none",
+            status="not_applicable",
+            explanation=(
+                "Exercice theorique necessitant "
+                "une evaluation pedagogique."
+            )
+        )
+
+    # Fiches de revision
+
+    if isinstance(item, GeneratedSummary):
+
+        return ScientificVerificationReport(
+            content_id=item.summary_id,
+            method="none",
+            status="not_applicable",
+            explanation=(
+                "Fiche de revision necessitant "
+                "une evaluation pedagogique."
+            )
+        )
+
+    raise TypeError(
+        "Type de contenu non pris en charge."
+    )
+
+========== tools/math_worker.py ==========
+import json
+import sys
+from dataclasses import asdict
+
+
+def main():
+
+    from tools.math_schemas import MathTask
+    from tools.math_executor import execute_math_task
+
+    raw = sys.stdin.read(8193)
+
+    if len(raw) > 8192:
+        raise ValueError("Instruction trop longue.")
+
+    task = MathTask.model_validate_json(raw)
+
+    result = execute_math_task(task)
+
+    payload = json.dumps(
+        asdict(result),
+        ensure_ascii=False
+    )
+
+    if len(payload.encode("utf-8")) > 16384:
+        raise ValueError("Resultat trop volumineux.")
+
+    print(payload)
+
+
+if __name__ == "__main__":
+    main()
+
+========== tools/math_isolation.py ==========
+import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+from pathlib import Path
+from dataclasses import dataclass
+
+from tools.math_schemas import MathTask
+from tools.math_engine import MathResult
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+MAX_OUTPUT_BYTES = 16384
+
+
+@dataclass(frozen=True)
+class IsolatedMathResult:
+
+    status: str
+    result: MathResult | None = None
+    duration_seconds: float = 0.0
+    resource_limits_applied: bool = False
+    explanation: str = ""
+
+
+def execute_math_isolated(
+    task: MathTask,
+    timeout_seconds: float = 5.0
+) -> IsolatedMathResult:
+
+    if not isinstance(task, MathTask):
+        raise TypeError("MathTask attendue.")
+
+    if not 0 < timeout_seconds <= 10:
+        raise ValueError("Timeout invalide.")
+
+    started = time.perf_counter()
+
+    def elapsed():
+        return round(time.perf_counter() - started, 4)
+
+    backend = Path("/usr/bin/prlimit")
+
+    if not backend.is_file() or not os.access(
+        backend, os.X_OK
+    ):
+
+        return IsolatedMathResult(
+            status="isolation_unavailable",
+            explanation="Backend prlimit indisponible."
+        )
+
+    memory_bytes = 512 * 1024 * 1024
+
+    command = [
+        str(backend),
+        "--cpu=3:3",
+        f"--as={memory_bytes}:{memory_bytes}",
+        "--fsize=16384:16384",
+        "--nofile=64:64",
+        "--core=0:0",
+        "--",
+        sys.executable,
+        "-B",
+        "-m",
+        "tools.math_worker"
+    ]
+
+    environment = {
+        "PATH": "/usr/bin:/bin",
+        "PYTHONNOUSERSITE": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "LC_ALL": "C.UTF-8"
+    }
+
+    process = None
+
+    try:
+
+        with tempfile.TemporaryFile() as stdout_file, \
+             tempfile.TemporaryFile() as stderr_file:
+
+            process = subprocess.Popen(
+                command,
+                cwd=PROJECT_ROOT,
+                env=environment,
+                stdin=subprocess.PIPE,
+                stdout=stdout_file,
+                stderr=stderr_file,
+                start_new_session=True,
+                close_fds=True
+            )
+
+            try:
+
+                process.communicate(
+                    input=task.model_dump_json().encode("utf-8"),
+                    timeout=timeout_seconds
+                )
+
+            except subprocess.TimeoutExpired:
+
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+
+                process.wait()
+
+                return IsolatedMathResult(
+                    status="timeout",
+                    duration_seconds=elapsed(),
+                    explanation="Temps maximal depasse."
+                )
+
+            stdout_file.seek(0)
+            stderr_file.seek(0)
+
+            raw_output = stdout_file.read(
+                MAX_OUTPUT_BYTES + 1
+            )
+
+            stderr = stderr_file.read(
+                MAX_OUTPUT_BYTES
+            ).decode("utf-8", errors="replace")
+
+            if stderr.startswith("prlimit:"):
+
+                return IsolatedMathResult(
+                    status="isolation_unavailable",
+                    duration_seconds=elapsed(),
+                    explanation="Application des limites impossible."
+                )
+
+            if process.returncode != 0:
+
+                resource_error = (
+                    process.returncode < 0
+                    or "MemoryError" in stderr
+                    or "File too large" in stderr
+                )
+
+                return IsolatedMathResult(
+                    status=(
+                        "resource_limit"
+                        if resource_error
+                        else "worker_error"
+                    ),
+                    duration_seconds=elapsed(),
+                    explanation=stderr[:500]
+                )
+
+            if len(raw_output) > MAX_OUTPUT_BYTES:
+
+                return IsolatedMathResult(
+                    status="resource_limit",
+                    duration_seconds=elapsed(),
+                    explanation="Sortie trop volumineuse."
+                )
+
+            data = json.loads(
+                raw_output.decode("utf-8")
+            )
+
+            result = MathResult(**data)
+
+            return IsolatedMathResult(
+                status="success",
+                result=result,
+                duration_seconds=elapsed(),
+                resource_limits_applied=True,
+                explanation=(
+                    "Calcul effectue dans un processus "
+                    "soumis aux limites de ressources."
+                )
+            )
+
+    except Exception as error:
+
+        if process is not None and process.poll() is None:
+
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+
+            process.wait()
+
+        return IsolatedMathResult(
+            status="internal_error",
+            duration_seconds=elapsed(),
+            explanation=str(error)
+        )
+
+========== tools/math_answer_comparator.py ==========
+from tools.math_schemas import MathTask
+
+from tools.math_engine import (
+    MathComparison,
+    compare_expressions
+)
+
+
+def compare_solution_sets(
+    expected: str,
+    proposed: str
+) -> MathComparison:
+
+    expected = expected.strip()
+    proposed = proposed.strip()
+
+    if expected in ("Reals", "EmptySet"):
+
+        if expected == proposed:
+
+            return MathComparison(
+                status="equivalent",
+                equivalent=True,
+                explanation="Ensembles identiques."
+            )
+
+        return MathComparison(
+            status="not_verifiable",
+            explanation="Ensemble special a verifier."
+        )
+
+    def extract_values(text):
+
+        if text.startswith("{") and text.endswith("}"):
+
+            values = text[1:-1].split(",")
+
+            return [
+                value.strip()
+                for value in values
+                if value.strip()
+            ]
+
+        return None
+
+    left = extract_values(expected)
+    right = extract_values(proposed)
+
+    if left is None or right is None:
+
+        return MathComparison(
+            status="not_verifiable",
+            explanation="Format d'ensemble non reconnu."
+        )
+
+    if not left or not right:
+
+        return MathComparison(
+            status="not_verifiable",
+            explanation="Ensemble vide ou format incomplet."
+        )
+
+    if len(left) > 4 or len(right) > 4:
+
+        return MathComparison(
+            status="not_verifiable",
+            explanation="Trop de solutions a comparer."
+        )
+
+    comparisons = [
+        [
+            compare_expressions(a, b)
+            for b in right
+        ]
+        for a in left
+    ]
+
+    if any(
+        result.status not in ("equivalent", "different")
+        for row in comparisons
+        for result in row
+    ):
+
+        return MathComparison(
+            status="not_verifiable",
+            explanation="Comparaison des solutions incertaine."
+        )
+
+    left_covered = all(
+        any(result.equivalent is True for result in row)
+        for row in comparisons
+    )
+
+    right_covered = all(
+        any(
+            comparisons[i][j].equivalent is True
+            for i in range(len(left))
+        )
+        for j in range(len(right))
+    )
+
+    equivalent = left_covered and right_covered
+
+    return MathComparison(
+        status="equivalent" if equivalent else "different",
+        equivalent=equivalent,
+        explanation=(
+            "Ensembles de solutions equivalents."
+            if equivalent
+            else "Ensembles de solutions differents."
+        )
+    )
+
+
+def compare_math_answer(
+    task: MathTask,
+    expected: str,
+    proposed: str
+) -> MathComparison:
+
+    if task.operation == "solve":
+
+        return compare_solution_sets(
+            expected,
+            proposed
+        )
+
+    if task.operation == "integrate":
+
+        # Comparaison conservative des primitives.
+        # La verification des constantes arbitraires
+        # sera completee ulterieurement.
+
+        return compare_expressions(
+            expected,
+            proposed
+        )
+
+    return compare_expressions(
+        expected,
+        proposed
+    )
+
+========== tools/math_parser.py ==========
+import ast
+import re
+from dataclasses import dataclass
+
+import sympy as sp
+
+
+MAX_EXPRESSION_LENGTH = 300
+MAX_AST_NODES = 80
+MAX_DEPTH = 12
+MAX_EXPONENT = 10
+MAX_NUMBER = 1000000
+
+SYMBOLS = {
+    name: sp.Symbol(name, real=True)
+    for name in ("x", "y", "z", "t", "C")
+}
+
+CONSTANTS = {
+    "pi": sp.pi,
+    "E": sp.E
+}
+
+FUNCTIONS = {
+    "sqrt": sp.sqrt,
+    "sin": sp.sin,
+    "cos": sp.cos,
+    "tan": sp.tan,
+    "log": sp.log,
+    "exp": sp.exp,
+    "abs": sp.Abs
+}
+
+
+class MathParseError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class MathParseResult:
+
+    valid: bool
+    expression: sp.Expr | None = None
+    normalized: str = ""
+    error: str | None = None
+
+
+def normalize_expression(text: str) -> str:
+
+    return (
+        text.strip()
+        .replace("^", "**")
+        .replace("×", "*")
+        .replace("÷", "/")
+        .replace("−", "-")
+    )
+
+
+def build_expression(node, depth=0):
+
+    if depth > MAX_DEPTH:
+        raise MathParseError(
+            "Expression trop profonde."
+        )
+
+    def child(value):
+        return build_expression(value, depth + 1)
+
+    # Nombres
+
+    if isinstance(node, ast.Constant):
+
+        value = node.value
+
+        if type(value) not in (int, float):
+            raise MathParseError(
+                "Constante interdite."
+            )
+
+        if abs(value) > MAX_NUMBER:
+            raise MathParseError(
+                "Nombre trop grand."
+            )
+
+        return sp.Rational(str(value))
+
+    # Variables et constantes
+
+    if isinstance(node, ast.Name):
+
+        if node.id in SYMBOLS:
+            return SYMBOLS[node.id]
+
+        if node.id in CONSTANTS:
+            return CONSTANTS[node.id]
+
+        raise MathParseError(
+            f"Symbole non autorise : {node.id}"
+        )
+
+    # Operateurs unaires
+
+    if isinstance(node, ast.UnaryOp):
+
+        value = child(node.operand)
+
+        if isinstance(node.op, ast.UAdd):
+            return value
+
+        if isinstance(node.op, ast.USub):
+            return -value
+
+        raise MathParseError(
+            "Operateur unaire interdit."
+        )
+
+    # Operations mathematiques
+
+    if isinstance(node, ast.BinOp):
+
+        left = child(node.left)
+        right = child(node.right)
+
+        if isinstance(node.op, ast.Add):
+            return left + right
+
+        if isinstance(node.op, ast.Sub):
+            return left - right
+
+        if isinstance(node.op, ast.Mult):
+            return left * right
+
+        if isinstance(node.op, ast.Div):
+
+            if right == 0:
+                raise MathParseError(
+                    "Division par zero."
+                )
+
+            return left / right
+
+        if isinstance(node.op, ast.Pow):
+
+            if (
+                right.is_Rational is not True
+                or abs(right) > MAX_EXPONENT
+            ):
+                raise MathParseError(
+                    "Exposant non autorise."
+                )
+
+            if right.q > 10:
+                raise MathParseError(
+                    "Exposant fractionnaire trop complexe."
+                )
+
+            return sp.Pow(left, right, evaluate=False)
+
+        raise MathParseError(
+            "Operation interdite."
+        )
+
+    # Fonctions mathematiques
+
+    if isinstance(node, ast.Call):
+
+        if not isinstance(node.func, ast.Name):
+            raise MathParseError(
+                "Appel indirect interdit."
+            )
+
+        name = node.func.id
+
+        if name not in FUNCTIONS:
+            raise MathParseError(
+                f"Fonction interdite : {name}"
+            )
+
+        if len(node.args) != 1 or node.keywords:
+            raise MathParseError(
+                "Arguments non autorises."
+            )
+
+        argument = child(node.args[0])
+
+        return FUNCTIONS[name](
+            argument, evaluate=False
+        )
+
+    raise MathParseError(
+        f"Construction interdite : {type(node).__name__}"
+    )
+
+
+def parse_math(text: str) -> MathParseResult:
+
+    normalized = ""
+
+    try:
+
+        if not isinstance(text, str):
+            raise MathParseError(
+                "Expression textuelle attendue."
+            )
+
+        if len(text) > MAX_EXPRESSION_LENGTH:
+            raise MathParseError(
+                "Expression trop longue."
+            )
+
+        normalized = normalize_expression(text)
+
+        if not normalized:
+            raise MathParseError(
+                "Expression vide."
+            )
+
+        if not re.fullmatch(
+            r"[A-Za-z0-9_+\-*/(). \t]+",
+            normalized
+        ):
+            raise MathParseError(
+                "Caractere non autorise."
+            )
+
+        tree = ast.parse(
+            normalized,
+            mode="eval"
+        )
+
+        if len(list(ast.walk(tree))) > MAX_AST_NODES:
+            raise MathParseError(
+                "Expression trop complexe."
+            )
+
+        expression = build_expression(tree.body)
+
+        if expression.has(
+            sp.zoo, sp.oo, -sp.oo, sp.nan
+        ):
+            raise MathParseError(
+                "Resultat mathematique non fini."
+            )
+
+        return MathParseResult(
+            valid=True,
+            expression=expression,
+            normalized=normalized
+        )
+
+    except (
+        SyntaxError,
+        MathParseError,
+        ValueError,
+        TypeError,
+        OverflowError,
+        RecursionError
+    ) as error:
+
+        return MathParseResult(
+            valid=False,
+            normalized=normalized,
+            error=str(error)
+        )
+
+========== tools/verification_schemas.py ==========
+from typing import Literal
+
+from pydantic import (
+    BaseModel,
+    Field,
+    ConfigDict,
+    model_validator
+)
+
+
+ExecutionStatus = Literal[
+    "success",
+    "syntax_error",
+    "security_rejected",
+    "runtime_error",
+    "timeout",
+    "resource_limit",
+    "isolation_unavailable",
+    "internal_error"
+]
+
+
+VerificationStatus = Literal[
+    "verified",
+    "incorrect",
+    "ambiguous",
+    "not_applicable",
+    "not_verifiable",
+    "requires_human_review"
+]
+
+
+class StrictModel(BaseModel):
+
+    model_config = ConfigDict(
+        extra="forbid"
+    )
+
+
+# ==========================================
+# PROBLEME DETECTE
+# ==========================================
+
+class SecurityIssue(StrictModel):
+
+    category: Literal[
+        "syntax",
+        "security",
+        "execution",
+        "resource",
+        "validation"
+    ]
+
+    severity: Literal[
+        "mineure",
+        "majeure",
+        "critique"
+    ]
+
+    message: str = Field(min_length=1)
+
+    line: int | None = Field(
+        default=None,
+        ge=1
+    )
+
+
+# ==========================================
+# LIMITES D'EXECUTION
+# ==========================================
+
+class SandboxLimits(StrictModel):
+
+    timeout_seconds: float = Field(
+        default=3.0,
+        gt=0,
+        le=10
+    )
+
+    cpu_seconds: int = Field(
+        default=2,
+        ge=1,
+        le=5
+    )
+
+    memory_mb: int = Field(
+        default=128,
+        ge=64,
+        le=256
+    )
+
+    max_output_bytes: int = Field(
+        default=4096,
+        ge=128,
+        le=16384
+    )
+
+    max_code_chars: int = Field(
+        default=10000,
+        ge=100,
+        le=20000
+    )
+
+
+# ==========================================
+# RESULTAT DE L'ANALYSE STATIQUE
+# ==========================================
+
+class StaticAnalysisResult(StrictModel):
+
+    syntax_valid: bool
+
+    security_passed: bool
+
+    issues: list[SecurityIssue] = Field(
+        default_factory=list
+    )
+
+    @model_validator(mode="after")
+    def validate_consistency(self):
+
+        if not self.syntax_valid and self.security_passed:
+            raise ValueError(
+                "Une syntaxe invalide ne peut pas "
+                "passer le controle statique."
+            )
+
+        if self.security_passed and any(
+            issue.severity in ("majeure", "critique")
+            for issue in self.issues
+        ):
+            raise ValueError(
+                "Un probleme grave interdit "
+                "l'acceptation statique."
+            )
+
+        return self
+
+
+# ==========================================
+# RESULTAT DE L'EXECUTION
+# ==========================================
+
+class ExecutionResult(StrictModel):
+
+    status: ExecutionStatus
+
+    stdout: str = ""
+
+    stderr: str = ""
+
+    exit_code: int | None = None
+
+    duration_seconds: float = Field(
+        default=0,
+        ge=0
+    )
+
+    execution_performed: bool = False
+
+    isolation_backend: Literal[
+        "bubblewrap",
+        "none"
+    ] = "none"
+
+    isolation_active: bool = False
+
+    issues: list[SecurityIssue] = Field(
+        default_factory=list
+    )
+
+    @model_validator(mode="after")
+    def validate_execution(self):
+
+        if self.isolation_active:
+            if self.isolation_backend == "none":
+                raise ValueError(
+                    "Backend d'isolation absent."
+                )
+
+        if self.status == "success":
+
+            if not self.execution_performed:
+                raise ValueError(
+                    "Execution non effectuee."
+                )
+
+            if not self.isolation_active:
+                raise ValueError(
+                    "Execution sans isolation."
+                )
+
+            if self.exit_code != 0:
+                raise ValueError(
+                    "Code de sortie invalide."
+                )
+
+        return self
+
+
+# ==========================================
+# RAPPORT DE VERIFICATION SCIENTIFIQUE
+# ==========================================
+
+class ScientificVerificationReport(StrictModel):
+
+    content_id: str = Field(min_length=1)
+
+    method: Literal[
+        "python",
+        "sympy",
+        "static_analysis",
+        "none"
+    ]
+
+    status: VerificationStatus
+
+    expected_answer: str | None = None
+
+    computed_answer: str | None = None
+
+    matching_options: list[
+        Literal["A", "B", "C", "D"]
+    ] = Field(default_factory=list)
+
+    static_analysis: StaticAnalysisResult | None = None
+
+    execution: ExecutionResult | None = None
+
+    explanation: str = Field(min_length=1)
+
+    issues: list[SecurityIssue] = Field(
+        default_factory=list
+    )
+
+    human_validation_required: Literal[True] = True
+
+    @model_validator(mode="after")
+    def validate_verification(self):
+
+        if self.status == "verified":
+
+            if self.method not in ("python", "sympy"):
+                raise ValueError(
+                    "Une preuve scientifique est requise."
+                )
+
+            if self.expected_answer is None:
+                raise ValueError(
+                    "Reponse attendue absente."
+                )
+
+            if self.computed_answer is None:
+                raise ValueError(
+                    "Resultat calcule absent."
+                )
+
+            if len(self.matching_options) > 1:
+                raise ValueError(
+                    "Plusieurs propositions correspondent."
+                )
+
+            if self.method == "python":
+
+                if self.static_analysis is None:
+                    raise ValueError(
+                        "Analyse statique absente."
+                    )
+
+                if not self.static_analysis.security_passed:
+                    raise ValueError(
+                        "Controle statique non valide."
+                    )
+
+                if (
+                    self.execution is None
+                    or self.execution.status != "success"
+                ):
+                    raise ValueError(
+                        "Execution Python non valide."
+                    )
+
+            if any(
+                issue.severity in ("majeure", "critique")
+                for issue in self.issues
+            ):
+                raise ValueError(
+                    "Problemes graves non resolus."
+                )
+
+        return self

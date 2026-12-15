@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 12 items
+
+tests/test_math_prompt_configuration.py::test_math_instruction_present[prompts/generator_qcm.txt] PASSED [  8%]
+tests/test_math_prompt_configuration.py::test_math_instruction_present[prompts/generator_exercise.txt] PASSED [ 16%]
+tests/test_math_prompt_configuration.py::test_math_instruction_present[prompts/corrector.txt] PASSED [ 25%]
+tests/test_math_prompt_configuration.py::test_multidomain_preserved[prompts/generator_qcm.txt] PASSED [ 33%]
+tests/test_math_prompt_configuration.py::test_multidomain_preserved[prompts/generator_exercise.txt] PASSED [ 41%]
+tests/test_math_prompt_configuration.py::test_multidomain_preserved[prompts/corrector.txt] PASSED [ 50%]
+tests/test_math_prompt_configuration.py::test_original_prompt_preserved[prompts/generator_qcm.txt] PASSED [ 58%]
+tests/test_math_prompt_configuration.py::test_original_prompt_preserved[prompts/generator_exercise.txt] PASSED [ 66%]
+tests/test_math_prompt_configuration.py::test_original_prompt_preserved[prompts/corrector.txt] PASSED [ 75%]
+tests/test_math_prompt_configuration.py::test_math_example_compatible[prompts/generator_qcm.txt] PASSED [ 83%]
+tests/test_math_prompt_configuration.py::test_math_example_compatible[prompts/generator_exercise.txt] PASSED [ 91%]
+tests/test_math_prompt_configuration.py::test_math_example_compatible[prompts/corrector.txt] PASSED [100%]
+
+============================== 12 passed in 1.23s ==============================

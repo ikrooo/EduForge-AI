@@ -1,0 +1,127 @@
+{
+  "stage": 11,
+  "files_copied": 19,
+  "confirmed_global_tests": 909,
+  "missing_log_numbers": [],
+  "qcm_variants": 9,
+  "numeric_variants": 15,
+  "semantic_variants": 3,
+  "total_variants": 27,
+  "human_validation_required": true,
+  "files": [
+    {
+      "source": "tools/qcm_variants.py",
+      "destination": "results/experiments/variants_final/tools/qcm_variants.py",
+      "sha256": "e0455afa01cfc4a8c1e93a6576121f53aefbe3ef49f29dcdb684c1d6f036e095",
+      "size_bytes": 4390
+    },
+    {
+      "source": "tools/numeric_variants.py",
+      "destination": "results/experiments/variants_final/tools/numeric_variants.py",
+      "sha256": "11188dbb619db4854e812cb82d0f896179d76f08ab702167155c167de15e5284",
+      "size_bytes": 6528
+    },
+    {
+      "source": "tools/semantic_variants.py",
+      "destination": "results/experiments/variants_final/tools/semantic_variants.py",
+      "sha256": "4f9b4f402d74a9a5673532f519831ee2bd4a5a1cc2b74ff06a8cfd3c77b015ee",
+      "size_bytes": 5549
+    },
+    {
+      "source": "tests/test_qcm_variants.py",
+      "destination": "results/experiments/variants_final/tests/test_qcm_variants.py",
+      "sha256": "22f3d3b69c24e5c9cf1f049297c0907ea4e6dd332b763522164f80633a3add8d",
+      "size_bytes": 4517
+    },
+    {
+      "source": "tests/test_numeric_variants.py",
+      "destination": "results/experiments/variants_final/tests/test_numeric_variants.py",
+      "sha256": "79a3c8df5f539fc8395d5c04d0393582806e35bcc70bfecded406611f0180dd2",
+      "size_bytes": 2927
+    },
+    {
+      "source": "tests/test_semantic_variants.py",
+      "destination": "results/experiments/variants_final/tests/test_semantic_variants.py",
+      "sha256": "5d1e3599d784f7ddb818777ac3f4e58a1f8e9480ee27809e7bd5c5cea4df2742",
+      "size_bytes": 5015
+    },
+    {
+      "source": "results/qcm_variants_report.json",
+      "destination": "results/experiments/variants_final/reports/qcm_variants_report.json",
+      "sha256": "ada6874938eaf5c4953d0fd57800eb01a35cf1b520d6018489eda3e442a3e8f6",
+      "size_bytes": 21041
+    },
+    {
+      "source": "results/numeric_variants_report.json",
+      "destination": "results/experiments/variants_final/reports/numeric_variants_report.json",
+      "sha256": "7974fbb3047491e6d0f98998218b4141da86695b671252baab8f48d731a27b43",
+      "size_bytes": 10017
+    },
+    {
+      "source": "results/semantic_variants_report.json",
+      "destination": "results/experiments/variants_final/reports/semantic_variants_report.json",
+      "sha256": "135d6893ce56611e05d868ba92b7856878b37ec4586b28a27ae5b6539c634ab9",
+      "size_bytes": 11906
+    },
+    {
+      "source": "results/semantic_variants_audited.json",
+      "destination": "results/experiments/variants_final/reports/semantic_variants_audited.json",
+      "sha256": "f67c36d0ed302515321a1fcecc0aa1495858e529d5718924830d87539430f364",
+      "size_bytes": 9223
+    },
+    {
+      "source": "results/report_logs/136_tests_variantes_qcm.txt",
+      "destination": "results/experiments/variants_final/report_logs/136_tests_variantes_qcm.txt",
+      "sha256": "e5edb7525ad50192f26796f387484763d41fa5faf2233bdce0b79e6c286be7f3",
+      "size_bytes": 2749
+    },
+    {
+      "source": "results/report_logs/137_variantes_qcm_reels.txt",
+      "destination": "results/experiments/variants_final/report_logs/137_variantes_qcm_reels.txt",
+      "sha256": "2bcf6ac8dec6c710425eac5bec60f385797203cb0697a003cb5c72c260552dee",
+      "size_bytes": 1878
+    },
+    {
+      "source": "results/report_logs/138_tests_variantes_numeriques.txt",
+      "destination": "results/experiments/variants_final/report_logs/138_tests_variantes_numeriques.txt",
+      "sha256": "2f3042dec813caf74e9973d91cc8b9d20e8c42eda18a5672e331cc25359a6a62",
+      "size_bytes": 2552
+    },
+    {
+      "source": "results/report_logs/139_demonstration_variantes_numeriques.txt",
+      "destination": "results/experiments/variants_final/report_logs/139_demonstration_variantes_numeriques.txt",
+      "sha256": "3f9271857f84a1c297119d66f4397e9882eb3299fdc50abead31c86a344e0022",
+      "size_bytes": 3657
+    },
+    {
+      "source": "results/report_logs/140_tests_variantes_semantiques.txt",
+      "destination": "results/experiments/variants_final/report_logs/140_tests_variantes_semantiques.txt",
+      "sha256": "c499a008917b55bc9d5ca43e6d39cb831c6fd1b2da70f9a917b8d7a32018f6d5",
+      "size_bytes": 2053
+    },
+    {
+      "source": "results/report_logs/141_variantes_semantiques_reelles.txt",
+      "destination": "results/experiments/variants_final/report_logs/141_variantes_semantiques_reelles.txt",
+      "sha256": "a9e457183f95bfb5911774828be981ba02e2f646987035614518e8c0429a8e5e",
+      "size_bytes": 1980
+    },
+    {
+      "source": "results/report_logs/142_tests_protection_semantique.txt",
+      "destination": "results/experiments/variants_final/report_logs/142_tests_protection_semantique.txt",
+      "sha256": "6412ecb7d2b40d51fcf3341b9225e8babdb6d5332e15493d12476fa8d92036d8",
+      "size_bytes": 2351
+    },
+    {
+      "source": "results/report_logs/143_audit_variantes_semantiques.txt",
+      "destination": "results/experiments/variants_final/report_logs/143_audit_variantes_semantiques.txt",
+      "sha256": "b7751a7b044e9c51d3b3e748e340c75921e9c6815f8717af9bea7663c5e16b94",
+      "size_bytes": 445
+    },
+    {
+      "source": "results/report_logs/144_tests_globaux_variantes.txt",
+      "destination": "results/experiments/variants_final/report_logs/144_tests_globaux_variantes.txt",
+      "sha256": "4d5eee139886b604e20f38e492f7fce3e70d9d61d83085d7023e36fe8ba6fac8",
+      "size_bytes": 1071
+    }
+  ]
+}

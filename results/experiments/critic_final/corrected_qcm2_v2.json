@@ -1,0 +1,23 @@
+{
+  "question_id": "QCM-1dfad8555cb8",
+  "question_type": "qcm",
+  "content": {
+    "question": "Voici un programme Python qui calcule une note d'étudiant basée sur une note de 1 à 20. Le programme utilise des structures conditionnelles if, elif et else. Pour une note de 14, le programme affiche 'Admis'. Pour une note de 8, il affiche 'Ajourné'. Pour une note de 10, quels messages seraient affichés ? Le programme est le suivant : \n\n```python\nif note >= 16: \n    print(\"Tres bien\") \nelif note >= 10: \n    print(\"Admis\") \nelse: \n    print(\"Ajourné\")\n```",
+    "option_a": "Tres bien",
+    "option_b": "Admis",
+    "option_c": "Ajourné",
+    "option_d": "Tres bien et Ajourné",
+    "correct_answer": "B",
+    "explanation": "Pour une note de 10, la condition note >= 16 est fausse, donc le bloc if ne sera pas exécuté. La condition note >= 10 est vraie, donc le bloc elif sera exécuté et le message 'Admis' sera affiché. Il n'y a pas de condition supplémentaire pour une note de 10, donc le bloc else ne sera pas exécuté. Donc, le seul message affiché sera 'Admis'."
+  },
+  "concept": "structures conditionnelles",
+  "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+  "bloom_level": "Appliquer",
+  "difficulty": "Intermédiaire",
+  "source_id": "329f3447cdb0_page_2_0",
+  "source_file": "cours_reel.pdf",
+  "source_type": "page",
+  "source_number": 2,
+  "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+  "status": "pending_review"
+}

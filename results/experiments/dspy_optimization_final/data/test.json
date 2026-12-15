@@ -1,0 +1,72 @@
+[
+  {
+    "id": "MGMT-04",
+    "domain": "management",
+    "passage": "La phase Act du cycle PDCA concerne les actions d'ajustement et d'amelioration.",
+    "question": "Quelle phase du PDCA concerne les ajustements ?",
+    "answer": "Act"
+  },
+  {
+    "id": "PY-02",
+    "domain": "python",
+    "passage": "La fonction len retourne le nombre d'elements d'une collection.",
+    "question": "Quel est le resultat de len([10,20,30]) ?",
+    "answer": "3"
+  },
+  {
+    "id": "CYBER-02",
+    "domain": "cybersecurite",
+    "passage": "L'integrite protege les donnees contre les modifications non autorisees.",
+    "question": "Quel principe protege les donnees contre les modifications non autorisees ?",
+    "answer": "integrite"
+  },
+  {
+    "id": "MATH-07",
+    "domain": "mathematiques",
+    "passage": "La derivee d'une somme est la somme des derivees.",
+    "question": "Calculer la derivee de x^2+3*x.",
+    "answer": "2*x+3"
+  },
+  {
+    "id": "ELEC-07",
+    "domain": "genie_electrique",
+    "passage": "L'effet Joule produit une puissance thermique P=R*I^2 dans une resistance.",
+    "question": "Calculer P en watts pour R=4 et I=3. Donner uniquement le nombre.",
+    "answer": "36"
+  },
+  {
+    "id": "PY-06",
+    "domain": "python",
+    "passage": "La fonction max retourne la plus grande valeur.",
+    "question": "Quel est le resultat de max(3,7,5) ?",
+    "answer": "7"
+  },
+  {
+    "id": "MATH-06",
+    "domain": "mathematiques",
+    "passage": "La moyenne arithmetique est la somme des valeurs divisee par leur nombre.",
+    "question": "Calculer la moyenne de 2, 4 et 6.",
+    "answer": "4"
+  },
+  {
+    "id": "ELEC-10",
+    "domain": "genie_electrique",
+    "passage": "Deux resistances identiques R montees en parallele ont une resistance equivalente R/2.",
+    "question": "Calculer la resistance equivalente en ohms de deux resistances de 20 ohms en parallele.",
+    "answer": "10"
+  },
+  {
+    "id": "CYBER-01",
+    "domain": "cybersecurite",
+    "passage": "La confidentialite protege les informations contre les acces non autorises.",
+    "question": "Quel principe protege les informations contre les acces non autorises ?",
+    "answer": "confidentialite"
+  },
+  {
+    "id": "MGMT-09",
+    "domain": "management",
+    "passage": "Le chemin critique est un chemin de duree maximale dans le reseau des taches d'un projet.",
+    "question": "Comment appelle-t-on un chemin de duree maximale dans ce reseau ?",
+    "answer": "chemin critique"
+  }
+]

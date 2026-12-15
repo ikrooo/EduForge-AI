@@ -1,0 +1,20 @@
+{
+  "model": "qwen2.5:3b",
+  "strategy": "direct",
+  "optimizer": "BootstrapFewShot",
+  "training_examples": 30,
+  "max_bootstrapped_demos": 4,
+  "max_labeled_demos": 4,
+  "max_rounds": 1,
+  "temperature": 0.0,
+  "test_used": false,
+  "duration_seconds": 33.33,
+  "predictors": [
+    {
+      "name": "predictor",
+      "demonstrations": 4
+    }
+  ],
+  "program_path": "results/dspy/optimized_direct.json",
+  "reload_successful": true
+}

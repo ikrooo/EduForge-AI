@@ -1,0 +1,172 @@
+=== EVALUATION FINALE DSPY ===
+Modele : qwen2.5:3b
+Temperature : 0.0
+Ensemble : test
+Exemples : 10
+Demonstrations optimisees : 4
+[OK] Demonstrations issues du train
+[OK] Ensembles sans chevauchement
+
+[TEST_BASELINE] 1/10 | MGMT-04 | management
+Question : Quelle phase du PDCA concerne les ajustements ?
+Attendu  : Act
+Obtenu   : La phase Act
+Score    : 0.0
+Duree    : 10.38 s
+
+[TEST_BASELINE] 2/10 | PY-02 | python
+Question : Quel est le resultat de len([10,20,30]) ?
+Attendu  : 3
+Obtenu   : 3
+Score    : 1.0
+Duree    : 4.29 s
+
+[TEST_BASELINE] 3/10 | CYBER-02 | cybersecurite
+Question : Quel principe protege les donnees contre les modifications non autorisees ?
+Attendu  : integrite
+Obtenu   : Principe de l'intégrité
+Score    : 0.0
+Duree    : 3.97 s
+
+[TEST_BASELINE] 4/10 | MATH-07 | mathematiques
+Question : Calculer la derivee de x^2+3*x.
+Attendu  : 2*x+3
+Obtenu   : 2*x + 3
+Score    : 1.0
+Duree    : 4.45 s
+
+[TEST_BASELINE] 5/10 | ELEC-07 | genie_electrique
+Question : Calculer P en watts pour R=4 et I=3. Donner uniquement le nombre.
+Attendu  : 36
+Obtenu   : 54
+Score    : 0.0
+Duree    : 4.49 s
+
+[TEST_BASELINE] 6/10 | PY-06 | python
+Question : Quel est le resultat de max(3,7,5) ?
+Attendu  : 7
+Obtenu   : 7
+Score    : 1.0
+Duree    : 3.88 s
+
+[TEST_BASELINE] 7/10 | MATH-06 | mathematiques
+Question : Calculer la moyenne de 2, 4 et 6.
+Attendu  : 4
+Obtenu   : 4
+Score    : 1.0
+Duree    : 4.06 s
+
+[TEST_BASELINE] 8/10 | ELEC-10 | genie_electrique
+Question : Calculer la resistance equivalente en ohms de deux resistances de 20 ohms en parallele.
+Attendu  : 10
+Obtenu   : 40
+Score    : 0.0
+Duree    : 4.04 s
+
+[TEST_BASELINE] 9/10 | CYBER-01 | cybersecurite
+Question : Quel principe protege les informations contre les acces non autorises ?
+Attendu  : confidentialite
+Obtenu   : Le principe de la confidentialité
+Score    : 0.0
+Duree    : 3.37 s
+
+[TEST_BASELINE] 10/10 | MGMT-09 | management
+Question : Comment appelle-t-on un chemin de duree maximale dans ce reseau ?
+Attendu  : chemin critique
+Obtenu   : Chemin critique
+Score    : 1.0
+Duree    : 3.24 s
+
+[TEST_OPTIMIZED] 1/10 | MGMT-04 | management
+Question : Quelle phase du PDCA concerne les ajustements ?
+Attendu  : Act
+Obtenu   : Act
+Score    : 1.0
+Duree    : 3.14 s
+
+[TEST_OPTIMIZED] 2/10 | PY-02 | python
+Question : Quel est le resultat de len([10,20,30]) ?
+Attendu  : 3
+Obtenu   : 3
+Score    : 1.0
+Duree    : 4.28 s
+
+[TEST_OPTIMIZED] 3/10 | CYBER-02 | cybersecurite
+Question : Quel principe protege les donnees contre les modifications non autorisees ?
+Attendu  : integrite
+Obtenu   : integrite
+Score    : 1.0
+Duree    : 3.52 s
+
+[TEST_OPTIMIZED] 4/10 | MATH-07 | mathematiques
+Question : Calculer la derivee de x^2+3*x.
+Attendu  : 2*x+3
+Obtenu   : 2*x + 3
+Score    : 1.0
+Duree    : 4.14 s
+
+[TEST_OPTIMIZED] 5/10 | ELEC-07 | genie_electrique
+Question : Calculer P en watts pour R=4 et I=3. Donner uniquement le nombre.
+Attendu  : 36
+Obtenu   : 36
+Score    : 1.0
+Duree    : 4.52 s
+
+[TEST_OPTIMIZED] 6/10 | PY-06 | python
+Question : Quel est le resultat de max(3,7,5) ?
+Attendu  : 7
+Obtenu   : 7
+Score    : 1.0
+Duree    : 3.76 s
+
+[TEST_OPTIMIZED] 7/10 | MATH-06 | mathematiques
+Question : Calculer la moyenne de 2, 4 et 6.
+Attendu  : 4
+Obtenu   : 4
+Score    : 1.0
+Duree    : 4.91 s
+
+[TEST_OPTIMIZED] 8/10 | ELEC-10 | genie_electrique
+Question : Calculer la resistance equivalente en ohms de deux resistances de 20 ohms en parallele.
+Attendu  : 10
+Obtenu   : {answer}
+Score    : 0.0
+Duree    : 3.71 s
+
+[TEST_OPTIMIZED] 9/10 | CYBER-01 | cybersecurite
+Question : Quel principe protege les informations contre les acces non autorises ?
+Attendu  : confidentialite
+Obtenu   : confidentialite
+Score    : 1.0
+Duree    : 3.43 s
+
+[TEST_OPTIMIZED] 10/10 | MGMT-09 | management
+Question : Comment appelle-t-on un chemin de duree maximale dans ce reseau ?
+Attendu  : chemin critique
+Obtenu   : chemin critique
+Score    : 1.0
+Duree    : 4.05 s
+
+=== RESULTATS FINAUX SUR TEST ===
+Avant : 5/10 (50.0 %)
+Apres : 9/10 (90.0 %)
+Gain : +40.00 points
+Duree avant : 46.17 s
+Duree apres : 39.46 s
+
+=== RESULTATS PAR DOMAINE ===
+cybersecurite             :    0.0 % ->  100.0 %
+genie_electrique          :    0.0 % ->   50.0 %
+management                :   50.0 % ->  100.0 %
+mathematiques             :  100.0 % ->  100.0 %
+python                    :  100.0 % ->  100.0 %
+
+=== TRANSITIONS ===
+improved                  : 4
+regressed                 : 0
+unchanged_correct         : 5
+unchanged_incorrect       : 1
+
+Erreurs techniques : 0
+
+Rapport : results/dspy/final_test_comparison.json

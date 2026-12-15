@@ -1,0 +1,314 @@
+{
+  "templates": 5,
+  "generated_variants": 15,
+  "calculation_backend": "SymPy",
+  "human_validation_required": true,
+  "variants": [
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-c3b951e3fba45ddc",
+      "template_id": "linear_equation",
+      "domain": "mathematiques",
+      "concept": "Equation du premier degre",
+      "parameters": {
+        "a": 3,
+        "b": 6,
+        "c": 24
+      },
+      "statement": "Resoudre l'equation 3*x + 6 = 24. Donner la valeur de x.",
+      "expression": "(24-6)/3",
+      "expected_answer": "6",
+      "explanation": "Isoler x : x = (24-6)/3. Resultat : 6.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-08bdd589ee2b64d6",
+      "template_id": "linear_equation",
+      "domain": "mathematiques",
+      "concept": "Equation du premier degre",
+      "parameters": {
+        "a": 2,
+        "b": 4,
+        "c": 48
+      },
+      "statement": "Resoudre l'equation 2*x + 4 = 48. Donner la valeur de x.",
+      "expression": "(48-4)/2",
+      "expected_answer": "22",
+      "explanation": "Isoler x : x = (48-4)/2. Resultat : 22.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-acb1d8a2fb9e548f",
+      "template_id": "linear_equation",
+      "domain": "mathematiques",
+      "concept": "Equation du premier degre",
+      "parameters": {
+        "a": 4,
+        "b": 8,
+        "c": 24
+      },
+      "statement": "Resoudre l'equation 4*x + 8 = 24. Donner la valeur de x.",
+      "expression": "(24-8)/4",
+      "expected_answer": "4",
+      "explanation": "Isoler x : x = (24-8)/4. Resultat : 4.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-e60bd92835ccc54c",
+      "template_id": "ohm_law",
+      "domain": "genie_electrique",
+      "concept": "Loi d'Ohm",
+      "parameters": {
+        "r": 10,
+        "i": 5
+      },
+      "statement": "Calculer la tension en volts pour une resistance de 10 ohms traversee par un courant de 5 amperes.",
+      "expression": "10*5",
+      "expected_answer": "50",
+      "explanation": "Appliquer U = R*I = 10*5. Resultat : 50.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-8586d86d669735cc",
+      "template_id": "ohm_law",
+      "domain": "genie_electrique",
+      "concept": "Loi d'Ohm",
+      "parameters": {
+        "r": 15,
+        "i": 3
+      },
+      "statement": "Calculer la tension en volts pour une resistance de 15 ohms traversee par un courant de 3 amperes.",
+      "expression": "15*3",
+      "expected_answer": "45",
+      "explanation": "Appliquer U = R*I = 15*3. Resultat : 45.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-2a53900f06a59048",
+      "template_id": "ohm_law",
+      "domain": "genie_electrique",
+      "concept": "Loi d'Ohm",
+      "parameters": {
+        "r": 10,
+        "i": 3
+      },
+      "statement": "Calculer la tension en volts pour une resistance de 10 ohms traversee par un courant de 3 amperes.",
+      "expression": "10*3",
+      "expected_answer": "30",
+      "explanation": "Appliquer U = R*I = 10*3. Resultat : 30.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-036ebe679acbf31a",
+      "template_id": "joule_effect",
+      "domain": "genie_electrique",
+      "concept": "Effet Joule",
+      "parameters": {
+        "r": 4,
+        "i": 5
+      },
+      "statement": "Calculer la puissance thermique en watts pour R=4 ohms et I=5 amperes.",
+      "expression": "4*5**2",
+      "expected_answer": "100",
+      "explanation": "Appliquer P = R*I^2 = 4*5^2. Resultat : 100.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-5b00ea16647fdc40",
+      "template_id": "joule_effect",
+      "domain": "genie_electrique",
+      "concept": "Effet Joule",
+      "parameters": {
+        "r": 6,
+        "i": 3
+      },
+      "statement": "Calculer la puissance thermique en watts pour R=6 ohms et I=3 amperes.",
+      "expression": "6*3**2",
+      "expected_answer": "54",
+      "explanation": "Appliquer P = R*I^2 = 6*3^2. Resultat : 54.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-3f1b831f789377af",
+      "template_id": "joule_effect",
+      "domain": "genie_electrique",
+      "concept": "Effet Joule",
+      "parameters": {
+        "r": 4,
+        "i": 3
+      },
+      "statement": "Calculer la puissance thermique en watts pour R=4 ohms et I=3 amperes.",
+      "expression": "4*3**2",
+      "expected_answer": "36",
+      "explanation": "Appliquer P = R*I^2 = 4*3^2. Resultat : 36.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-59b5662ed65af487",
+      "template_id": "python_sum",
+      "domain": "python",
+      "concept": "Somme des elements d'une liste",
+      "parameters": {
+        "a": 2,
+        "b": 6,
+        "c": 12
+      },
+      "statement": "Quel est le resultat de sum([2, 6, 12]) en Python ?",
+      "expression": "2+6+12",
+      "expected_answer": "20",
+      "explanation": "Additionner les valeurs 2, 6 et 12. Resultat : 20.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-b8d162bf79baa865",
+      "template_id": "python_sum",
+      "domain": "python",
+      "concept": "Somme des elements d'une liste",
+      "parameters": {
+        "a": 2,
+        "b": 7,
+        "c": 10
+      },
+      "statement": "Quel est le resultat de sum([2, 7, 10]) en Python ?",
+      "expression": "2+7+10",
+      "expected_answer": "19",
+      "explanation": "Additionner les valeurs 2, 7 et 10. Resultat : 19.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-c2a3ab98e1f82ec3",
+      "template_id": "python_sum",
+      "domain": "python",
+      "concept": "Somme des elements d'une liste",
+      "parameters": {
+        "a": 1,
+        "b": 6,
+        "c": 12
+      },
+      "statement": "Quel est le resultat de sum([1, 6, 12]) en Python ?",
+      "expression": "1+6+12",
+      "expected_answer": "19",
+      "explanation": "Additionner les valeurs 1, 6 et 12. Resultat : 19.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-a984044378d3e4ec",
+      "template_id": "revenue",
+      "domain": "management",
+      "concept": "Chiffre d'affaires",
+      "parameters": {
+        "q": 20,
+        "p": 100
+      },
+      "statement": "Une entreprise vend 20 produits au prix unitaire de 100 MAD. Calculer son chiffre d'affaires en MAD.",
+      "expression": "20*100",
+      "expected_answer": "2000",
+      "explanation": "Appliquer CA = 20*100. Resultat : 2000.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-daba6f2b52a770ef",
+      "template_id": "revenue",
+      "domain": "management",
+      "concept": "Chiffre d'affaires",
+      "parameters": {
+        "q": 30,
+        "p": 50
+      },
+      "statement": "Une entreprise vend 30 produits au prix unitaire de 50 MAD. Calculer son chiffre d'affaires en MAD.",
+      "expression": "30*50",
+      "expected_answer": "1500",
+      "explanation": "Appliquer CA = 30*50. Resultat : 1500.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    },
+    {
+      "variant_type": "numeric",
+      "variant_id": "NUM-V-e9081bbe66a05f8f",
+      "template_id": "revenue",
+      "domain": "management",
+      "concept": "Chiffre d'affaires",
+      "parameters": {
+        "q": 20,
+        "p": 50
+      },
+      "statement": "Une entreprise vend 20 produits au prix unitaire de 50 MAD. Calculer son chiffre d'affaires en MAD.",
+      "expression": "20*50",
+      "expected_answer": "1000",
+      "explanation": "Appliquer CA = 20*50. Resultat : 1000.",
+      "bloom_level": "Appliquer",
+      "difficulty": "Intermédiaire",
+      "seed": 42,
+      "status": "pending_review",
+      "human_validation_required": true
+    }
+  ]
+}

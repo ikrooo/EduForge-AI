@@ -1,0 +1,114 @@
+[
+  {
+    "task": {
+      "operation": "calculate",
+      "expression": "2+3*4",
+      "variable": "x",
+      "lower": null,
+      "upper": null
+    },
+    "result": {
+      "status": "success",
+      "result": "14",
+      "explanation": "Calcul symbolique effectue."
+    }
+  },
+  {
+    "task": {
+      "operation": "simplify",
+      "expression": "2*x+3*x",
+      "variable": "x",
+      "lower": null,
+      "upper": null
+    },
+    "result": {
+      "status": "success",
+      "result": "5*x",
+      "explanation": "Calcul symbolique effectue."
+    }
+  },
+  {
+    "task": {
+      "operation": "solve",
+      "expression": "x^2-9=0",
+      "variable": "x",
+      "lower": null,
+      "upper": null
+    },
+    "result": {
+      "status": "success",
+      "result": "{-3, 3}",
+      "explanation": "Solutions calculees dans R."
+    }
+  },
+  {
+    "task": {
+      "operation": "differentiate",
+      "expression": "x^3",
+      "variable": "x",
+      "lower": null,
+      "upper": null
+    },
+    "result": {
+      "status": "success",
+      "result": "3*x**2",
+      "explanation": "Derivee symbolique calculee."
+    }
+  },
+  {
+    "task": {
+      "operation": "integrate",
+      "expression": "2*x",
+      "variable": "x",
+      "lower": null,
+      "upper": null
+    },
+    "result": {
+      "status": "success",
+      "result": "C + x**2",
+      "explanation": "Primitive avec constante C."
+    }
+  },
+  {
+    "task": {
+      "operation": "definite_integral",
+      "expression": "2*x",
+      "variable": "x",
+      "lower": "0",
+      "upper": "2"
+    },
+    "result": {
+      "status": "success",
+      "result": "4",
+      "explanation": "Integrale definie calculee."
+    }
+  },
+  {
+    "task": {
+      "operation": "solve",
+      "expression": "x/x=1",
+      "variable": "x",
+      "lower": null,
+      "upper": null
+    },
+    "result": {
+      "status": "not_verifiable",
+      "result": null,
+      "explanation": "Restrictions possibles du domaine."
+    }
+  },
+  {
+    "task": {
+      "operation": "calculate",
+      "expression": "1/0",
+      "variable": "x",
+      "lower": null,
+      "upper": null
+    },
+    "result": {
+      "status": "invalid",
+      "result": null,
+      "explanation": "Division par zero."
+    }
+  }
+]

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet/optimization/run_final_evaluation.py", line 221, in <module>
+    main()
+  File "/mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet/optimization/run_final_evaluation.py", line 60, in main
+    demo.domain,
+    ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'domain'

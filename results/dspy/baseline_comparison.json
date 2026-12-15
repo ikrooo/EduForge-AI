@@ -1,0 +1,81 @@
+{
+  "model": "qwen2.5:3b",
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "split": "validation",
+  "cache": false,
+  "strategies": {
+    "direct": {
+      "total": 10,
+      "correct": 7,
+      "incorrect": 3,
+      "errors": 0,
+      "accuracy_percent": 70.0,
+      "total_duration_seconds": 52.81,
+      "average_duration_seconds": 5.28,
+      "by_domain": {
+        "cybersecurite": {
+          "total": 2,
+          "correct": 2,
+          "accuracy_percent": 100.0
+        },
+        "genie_electrique": {
+          "total": 2,
+          "correct": 1,
+          "accuracy_percent": 50.0
+        },
+        "management": {
+          "total": 2,
+          "correct": 2,
+          "accuracy_percent": 100.0
+        },
+        "mathematiques": {
+          "total": 2,
+          "correct": 1,
+          "accuracy_percent": 50.0
+        },
+        "python": {
+          "total": 2,
+          "correct": 1,
+          "accuracy_percent": 50.0
+        }
+      }
+    },
+    "reasoning": {
+      "total": 10,
+      "correct": 3,
+      "incorrect": 7,
+      "errors": 0,
+      "accuracy_percent": 30.0,
+      "total_duration_seconds": 78.74,
+      "average_duration_seconds": 7.87,
+      "by_domain": {
+        "cybersecurite": {
+          "total": 2,
+          "correct": 1,
+          "accuracy_percent": 50.0
+        },
+        "genie_electrique": {
+          "total": 2,
+          "correct": 1,
+          "accuracy_percent": 50.0
+        },
+        "management": {
+          "total": 2,
+          "correct": 0,
+          "accuracy_percent": 0.0
+        },
+        "mathematiques": {
+          "total": 2,
+          "correct": 0,
+          "accuracy_percent": 0.0
+        },
+        "python": {
+          "total": 2,
+          "correct": 1,
+          "accuracy_percent": 50.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+[
+  {
+    "review_id": "REV-336f9cfd030a",
+    "content_id": "QCM-1dfad8555cb8",
+    "evaluation": {
+      "scores": {
+        "accuracy": 8,
+        "alignment": 9,
+        "completeness": 3,
+        "explanation": 7,
+        "bloom": 8,
+        "difficulty": 8
+      },
+      "issues": [
+        {
+          "criterion": "completeness",
+          "severity": "critique",
+          "description": "La question annonce un element suivant qui est absent de l'enonce.",
+          "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+        },
+        {
+          "criterion": "completeness",
+          "severity": "mineure",
+          "description": "Le programme mentionné dans le contenu généré correspond à celui mentionné dans le passage source.",
+          "suggestion": "Aucune suggestion nécessaire."
+        }
+      ],
+      "feedback": "Des anomalies ont ete detectees par les controles Python. Le contenu généré est conforme aux critères de vérification. Il est précisé que le programme mentionné est celui utilisé dans le passage source. Il n'y a pas d'erreurs majeures ou critiques."
+    },
+    "global_score": 73.0,
+    "decision": "needs_revision",
+    "source_id": "329f3447cdb0_page_2_0",
+    "iteration": 1
+  },
+  {
+    "review_id": "REV-55d2dcaa75ce",
+    "content_id": "QCM-7f72b0f7e736",
+    "evaluation": {
+      "scores": {
+        "accuracy": 10,
+        "alignment": 10,
+        "completeness": 10,
+        "explanation": 10,
+        "bloom": 10,
+        "difficulty": 10
+      },
+      "issues": [],
+      "feedback": "Le contenu est conforme au passage source et respecte l'objectif pédagogique. Il est complet et exact, avec une bonne qualité d'explication. La difficulté est adaptée au niveau attendu. Il n'y a aucune erreur à signaler."
+    },
+    "global_score": 100.0,
+    "decision": "accepted_by_critic",
+    "source_id": "329f3447cdb0_page_3_0",
+    "iteration": 1
+  }
+]

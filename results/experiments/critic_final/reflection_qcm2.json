@@ -1,0 +1,305 @@
+{
+  "initial_content": {
+    "question_id": "QCM-1dfad8555cb8",
+    "question_type": "qcm",
+    "content": {
+      "question": "Quel est le résultat de l'exécution du programme suivant ?",
+      "option_a": "Tres bien",
+      "option_b": "Admis",
+      "option_c": "Ajourné",
+      "option_d": "Erreur",
+      "correct_answer": "B",
+      "explanation": "Le programme teste la note de l'étudiant. Si la note est supérieure ou égale à 16, il affiche 'Tres bien'. Si la note est supérieure ou égale à 10 mais inférieure à 16, il affiche 'Admis'. Si la note est inférieure à 10, il affiche 'Ajourné'. Pour une note de 14, la condition 'note >= 10 and note <= 16' est vraie, donc le programme affiche 'Admis'."
+    },
+    "concept": "structures conditionnelles",
+    "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+    "bloom_level": "Appliquer",
+    "difficulty": "Intermédiaire",
+    "source_id": "329f3447cdb0_page_2_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 2,
+    "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+    "status": "pending_review"
+  },
+  "final_content": {
+    "question_id": "QCM-1dfad8555cb8",
+    "question_type": "qcm",
+    "content": {
+      "question": "Pour une note de 14, quel message affiche le programme suivant ?\n\n```python\nif note >= 16:\n    print(\"Tres bien\")\nelif note >= 10:\n    print(\"Admis\")\nelse:\n    print(\"Ajourné\")\n```\n\nA. Tres bien\nB. Admis\nC. Ajourné\nD. Tres mauvais",
+      "option_a": "Tres bien",
+      "option_b": "Admis",
+      "option_c": "Ajourné",
+      "option_d": "Tres mauvais",
+      "correct_answer": "B",
+      "explanation": "Le programme utilise des structures conditionnelles if, elif et else pour déterminer le statut de l'étudiant en fonction de sa note. Pour une note de 14, la condition `note >= 16` est fausse, donc le programme passe à la condition `elif note >= 10`. Cette condition est vraie, donc le message 'Admis' est affiché."
+    },
+    "concept": "structures conditionnelles",
+    "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+    "bloom_level": "Appliquer",
+    "difficulty": "Intermédiaire",
+    "source_id": "329f3447cdb0_page_2_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 2,
+    "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+    "status": "pending_review"
+  },
+  "history": [
+    {
+      "iteration": 1,
+      "content": {
+        "question_id": "QCM-1dfad8555cb8",
+        "question_type": "qcm",
+        "content": {
+          "question": "Quel est le résultat de l'exécution du programme suivant ?",
+          "option_a": "Tres bien",
+          "option_b": "Admis",
+          "option_c": "Ajourné",
+          "option_d": "Erreur",
+          "correct_answer": "B",
+          "explanation": "Le programme teste la note de l'étudiant. Si la note est supérieure ou égale à 16, il affiche 'Tres bien'. Si la note est supérieure ou égale à 10 mais inférieure à 16, il affiche 'Admis'. Si la note est inférieure à 10, il affiche 'Ajourné'. Pour une note de 14, la condition 'note >= 10 and note <= 16' est vraie, donc le programme affiche 'Admis'."
+        },
+        "concept": "structures conditionnelles",
+        "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+        "bloom_level": "Appliquer",
+        "difficulty": "Intermédiaire",
+        "source_id": "329f3447cdb0_page_2_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 2,
+        "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+        "status": "pending_review"
+      },
+      "review": {
+        "content_id": "QCM-1dfad8555cb8",
+        "critic_report": {
+          "review_id": "REV-996b1f026b22",
+          "content_id": "QCM-1dfad8555cb8",
+          "evaluation": {
+            "scores": {
+              "accuracy": 8,
+              "alignment": 9,
+              "completeness": 3,
+              "explanation": 7,
+              "bloom": 8,
+              "difficulty": 8
+            },
+            "issues": [
+              {
+                "criterion": "completeness",
+                "severity": "critique",
+                "description": "La question annonce un element suivant qui est absent de l'enonce.",
+                "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+              },
+              {
+                "criterion": "completeness",
+                "severity": "critique",
+                "description": "Le programme mentionné dans le contenu est absent.",
+                "suggestion": "Ajouter le programme complet et les valeurs initiales."
+              }
+            ],
+            "feedback": "Des anomalies ont ete detectees par les controles Python. La question doit être complète avant utilisation. Le programme mentionné dans le contenu est absent."
+          },
+          "global_score": 73.0,
+          "decision": "needs_revision",
+          "source_id": "329f3447cdb0_page_2_0",
+          "iteration": 1
+        },
+        "solver_result": {
+          "status": "insufficient_information",
+          "answer": "NONE",
+          "reasoning": "Il manque des informations pour déterminer le résultat de l'exécution du programme. Les options proposées sont subjectives et ne fournissent pas de données suffisantes pour prendre une décision éclairée."
+        },
+        "solver_comparison": "missing_information",
+        "deterministic_issues": [
+          {
+            "criterion": "completeness",
+            "severity": "critique",
+            "description": "La question annonce un element suivant qui est absent de l'enonce.",
+            "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+          }
+        ],
+        "final_issues": [
+          {
+            "criterion": "completeness",
+            "severity": "critique",
+            "description": "La question annonce un element suivant qui est absent de l'enonce.",
+            "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+          },
+          {
+            "criterion": "completeness",
+            "severity": "majeure",
+            "description": "Le solveur ne dispose pas des informations necessaires.",
+            "suggestion": "Completer la question avec toutes les donnees utiles."
+          },
+          {
+            "criterion": "completeness",
+            "severity": "critique",
+            "description": "Le programme mentionné dans le contenu est absent.",
+            "suggestion": "Ajouter le programme complet et les valeurs initiales."
+          }
+        ],
+        "decision": "needs_revision",
+        "final_verification_required": true
+      }
+    },
+    {
+      "iteration": 2,
+      "content": {
+        "question_id": "QCM-1dfad8555cb8",
+        "question_type": "qcm",
+        "content": {
+          "question": "Écrire un programme Python qui calcule le statut d'un étudiant en fonction de sa note. La note doit être comprise entre 0 et 20. Le programme doit utiliser des structures conditionnelles if, elif et else. Si la note est supérieure ou égale à 16, imprimer 'Tres bien'. Si la note est supérieure ou égale à 10, imprimer 'Admis'. Sinon, imprimer 'Ajourné'. Pour une note de 14, le programme doit afficher 'Admis'. Pour une note de 8, le programme doit afficher 'Ajourné'. Quel est le statut de l'étudien",
+          "option_a": "Tres bien",
+          "option_b": "Admis",
+          "option_c": "Ajourné",
+          "option_d": "Tres mauvais",
+          "correct_answer": "B",
+          "explanation": "Pour une note de 14, le programme affiche 'Admis'. Pour une note de 8, il affiche 'Ajourné'. Donc, la seule bonne réponse est 'Admis'."
+        },
+        "concept": "structures conditionnelles",
+        "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+        "bloom_level": "Appliquer",
+        "difficulty": "Intermédiaire",
+        "source_id": "329f3447cdb0_page_2_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 2,
+        "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+        "status": "pending_review"
+      },
+      "review": {
+        "content_id": "QCM-1dfad8555cb8",
+        "critic_report": {
+          "review_id": "REV-47155430c007",
+          "content_id": "QCM-1dfad8555cb8",
+          "evaluation": {
+            "scores": {
+              "accuracy": 8,
+              "alignment": 9,
+              "completeness": 8,
+              "explanation": 7,
+              "bloom": 8,
+              "difficulty": 8
+            },
+            "issues": [
+              {
+                "criterion": "completeness",
+                "severity": "mineure",
+                "description": "La question mentionne 'Tres bien' et 'Ajourné' mais 'Tres mauvais' n'est pas mentionné.",
+                "suggestion": "Ajouter une option pour 'Tres mauvais' pour compléter le choix de réponse."
+              }
+            ],
+            "feedback": "La question est complète et les options sont correctes. Les explications et les niveaux de compréhension sont corrects. Les difficultés sont adaptées au niveau intermédiaire."
+          },
+          "global_score": 80.5,
+          "decision": "needs_revision",
+          "source_id": "329f3447cdb0_page_2_0",
+          "iteration": 2
+        },
+        "solver_result": {
+          "status": "solvable",
+          "answer": "B",
+          "reasoning": "Le programme doit utiliser des structures conditionnelles if, elif et else pour calculer le statut de l'étudiant en fonction de sa note. La note doit être comprise entre 0 et 20. Pour une note de 14, le programme doit afficher 'Admis'. Pour une note de 8, le programme doit afficher 'Ajourné'. Cela correspond à l'option 'Admis'."
+        },
+        "solver_comparison": "answer_agreement",
+        "deterministic_issues": [],
+        "final_issues": [
+          {
+            "criterion": "completeness",
+            "severity": "mineure",
+            "description": "La question mentionne 'Tres bien' et 'Ajourné' mais 'Tres mauvais' n'est pas mentionné.",
+            "suggestion": "Ajouter une option pour 'Tres mauvais' pour compléter le choix de réponse."
+          }
+        ],
+        "decision": "needs_revision",
+        "final_verification_required": true
+      }
+    },
+    {
+      "iteration": 3,
+      "content": {
+        "question_id": "QCM-1dfad8555cb8",
+        "question_type": "qcm",
+        "content": {
+          "question": "Pour une note de 14, quel message affiche le programme suivant ?\n\n```python\nif note >= 16:\n    print(\"Tres bien\")\nelif note >= 10:\n    print(\"Admis\")\nelse:\n    print(\"Ajourné\")\n```\n\nA. Tres bien\nB. Admis\nC. Ajourné\nD. Tres mauvais",
+          "option_a": "Tres bien",
+          "option_b": "Admis",
+          "option_c": "Ajourné",
+          "option_d": "Tres mauvais",
+          "correct_answer": "B",
+          "explanation": "Le programme utilise des structures conditionnelles if, elif et else pour déterminer le statut de l'étudiant en fonction de sa note. Pour une note de 14, la condition `note >= 16` est fausse, donc le programme passe à la condition `elif note >= 10`. Cette condition est vraie, donc le message 'Admis' est affiché."
+        },
+        "concept": "structures conditionnelles",
+        "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+        "bloom_level": "Appliquer",
+        "difficulty": "Intermédiaire",
+        "source_id": "329f3447cdb0_page_2_0",
+        "source_file": "cours_reel.pdf",
+        "source_type": "page",
+        "source_number": 2,
+        "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+        "status": "pending_review"
+      },
+      "review": {
+        "content_id": "QCM-1dfad8555cb8",
+        "critic_report": {
+          "review_id": "REV-48230ea2a7b9",
+          "content_id": "QCM-1dfad8555cb8",
+          "evaluation": {
+            "scores": {
+              "accuracy": 8,
+              "alignment": 9,
+              "completeness": 8,
+              "explanation": 7,
+              "bloom": 8,
+              "difficulty": 8
+            },
+            "issues": [
+              {
+                "criterion": "completeness",
+                "severity": "mineure",
+                "description": "La question manque de précision sur la note de 14.",
+                "suggestion": "Ajouter une note de 14 pour clarifier la réponse."
+              }
+            ],
+            "feedback": "La question est correcte, mais manque de précision sur la note de 14."
+          },
+          "global_score": 80.5,
+          "decision": "needs_revision",
+          "source_id": "329f3447cdb0_page_2_0",
+          "iteration": 3
+        },
+        "solver_result": {
+          "status": "solvable",
+          "answer": "C",
+          "reasoning": "Le programme vérifie si la note est supérieure ou égale à 16, si elle est supérieure ou égale à 10, et si elle est inférieure à 10. Puisque la note est de 14, qui est inférieure à 10, le programme affichera le message « Ajourné ». La bonne réponse est donc C."
+        },
+        "solver_comparison": "answer_mismatch",
+        "deterministic_issues": [],
+        "final_issues": [
+          {
+            "criterion": "accuracy",
+            "severity": "majeure",
+            "description": "Desaccord entre le generateur et le solveur independant.",
+            "suggestion": "Verifier la question et le corrige avant toute acceptation."
+          },
+          {
+            "criterion": "completeness",
+            "severity": "mineure",
+            "description": "La question manque de précision sur la note de 14.",
+            "suggestion": "Ajouter une note de 14 pour clarifier la réponse."
+          }
+        ],
+        "decision": "needs_revision",
+        "final_verification_required": true
+      }
+    }
+  ],
+  "evaluations": 3,
+  "corrections": 2,
+  "status": "requires_human_review",
+  "stop_reason": "max_corrections_reached",
+  "final_verification_required": true
+}

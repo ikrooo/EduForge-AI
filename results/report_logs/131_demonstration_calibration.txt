@@ -1,0 +1,43 @@
+=== CALIBRATION PEDAGOGIQUE ===
+
+Scenario : Definition d'une variable Python
+Demandee : Facile
+Estimee  : Facile
+Score    : 14.5 / 100
+Conforme : Oui
+Conseil  : La difficulte estimee correspond au niveau demande.
+
+Scenario : Prediction de la sortie d'une boucle
+Demandee : Intermédiaire
+Estimee  : Intermédiaire
+Score    : 49.0 / 100
+Conforme : Oui
+Conseil  : La difficulte estimee correspond au niveau demande.
+
+Scenario : Conception d'un algorithme complexe
+Demandee : Difficile
+Estimee  : Difficile
+Score    : 90.5 / 100
+Conforme : Oui
+Conseil  : La difficulte estimee correspond au niveau demande.
+
+Scenario : Calcul electrique elementaire
+Demandee : Difficile
+Estimee  : Facile
+Score    : 28.0 / 100
+Conforme : Non
+Conseil  : Augmenter la complexite du raisonnement ou l'autonomie demandee.
+
+Scenario : Analyse multicritere complexe
+Demandee : Facile
+Estimee  : Difficile
+Score    : 77.5 / 100
+Conforme : Non
+Conseil  : Simplifier le raisonnement, les operations ou les prerequis necessaires.
+
+=== BILAN ===
+Scenarios : 5
+Conformes : 3
+Ecarts detectes : 2
+Appels LLM : 0
+Rapport : results/difficulty_calibration_demo.json

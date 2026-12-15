@@ -1,0 +1,71 @@
+[
+  {
+    "question_id": "QCM-7314016d06cf",
+    "question_type": "qcm",
+    "content": {
+      "question": "Quel est le rôle principal d'une variable en Python ?",
+      "option_a": "Stocker une valeur numérique.",
+      "option_b": "Associer un nom à une valeur.",
+      "option_c": "Executer une fonction.",
+      "option_d": "Créer un nouveau type de variable.",
+      "correct_answer": "B",
+      "explanation": "Une variable en Python associe un nom à une valeur. Par exemple, `age = 20` associe le nom `age` à la valeur numérique 20. Cette association permet de manipuler et de manipuler la valeur de manière plus intuitive et dynamique dans le code."
+    },
+    "concept": "variables",
+    "learning_objective": "Expliquer le concept de variables en Python.",
+    "bloom_level": "Comprendre",
+    "difficulty": "Facile",
+    "source_id": "329f3447cdb0_page_1_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 1,
+    "evidence": "Les variables Une variable est un nom associé à une valeur.",
+    "status": "pending_review"
+  },
+  {
+    "question_id": "QCM-1dfad8555cb8",
+    "question_type": "qcm",
+    "content": {
+      "question": "Quel est le résultat de l'exécution du programme suivant ?",
+      "option_a": "Tres bien",
+      "option_b": "Admis",
+      "option_c": "Ajourné",
+      "option_d": "Erreur",
+      "correct_answer": "B",
+      "explanation": "Le programme teste la note de l'étudiant. Si la note est supérieure ou égale à 16, il affiche 'Tres bien'. Si la note est supérieure ou égale à 10 mais inférieure à 16, il affiche 'Admis'. Si la note est inférieure à 10, il affiche 'Ajourné'. Pour une note de 14, la condition 'note >= 10 and note <= 16' est vraie, donc le programme affiche 'Admis'."
+    },
+    "concept": "structures conditionnelles",
+    "learning_objective": "Appliquer les structures conditionnelles if, elif et else.",
+    "bloom_level": "Appliquer",
+    "difficulty": "Intermédiaire",
+    "source_id": "329f3447cdb0_page_2_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 2,
+    "evidence": "Structures conditionnelles if exécute un bloc si la condition est vraie. elif teste une condition supplémentaire si les précédentes sont fausses. else couvre les autres cas.",
+    "status": "pending_review"
+  },
+  {
+    "question_id": "QCM-7f72b0f7e736",
+    "question_type": "qcm",
+    "content": {
+      "question": "Quel est le résultat de l'exécution du code suivant ?\nfor i in range(1, 6): print(i)",
+      "option_a": "1 2 3 4 5",
+      "option_b": "0 1 2 3 4",
+      "option_c": "1 3 5 7 9",
+      "option_d": "1 2 3 4 5 6",
+      "correct_answer": "A",
+      "explanation": "Le code `for i in range(1, 6): print(i)` imprime les nombres de 1 à 5. La fonction `range(1, 6)` génère les entiers de 1 à 5-1, c'est-à-dire 1, 2, 3, 4, 5. Donc, l'affichage sera : 1, 2, 3, 4, 5."
+    },
+    "concept": "boucle for",
+    "learning_objective": "Utiliser la boucle for pour parcourir les éléments d'un objet itérable.",
+    "bloom_level": "Appliquer",
+    "difficulty": "Difficile",
+    "source_id": "329f3447cdb0_page_3_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 3,
+    "evidence": "La boucle for Une boucle for parcourt les éléments d’un objet itérable. range(n) produit les entiers de 0 à n-1. range(debut, fin, pas) exclut la borne fin. for i in range(1, 6): print(i) 2.",
+    "status": "pending_review"
+  }
+]

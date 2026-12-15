@@ -1,0 +1,107 @@
+[
+  {
+    "content_id": "QCM-1dfad8555cb8",
+    "critic_report": {
+      "review_id": "REV-f3ed4391c044",
+      "content_id": "QCM-1dfad8555cb8",
+      "evaluation": {
+        "scores": {
+          "accuracy": 8,
+          "alignment": 9,
+          "completeness": 3,
+          "explanation": 7,
+          "bloom": 8,
+          "difficulty": 8
+        },
+        "issues": [
+          {
+            "criterion": "completeness",
+            "severity": "critique",
+            "description": "La question annonce un element suivant qui est absent de l'enonce.",
+            "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+          },
+          {
+            "criterion": "completeness",
+            "severity": "critique",
+            "description": "Le programme mentionné dans le contenu généré est absent.",
+            "suggestion": "Ajouter le programme complet et les valeurs initiales."
+          }
+        ],
+        "feedback": "Des anomalies ont ete detectees par les controles Python. Le programme mentionné dans le contenu généré est absent. Il est important de fournir le programme complet pour permettre une vérification correcte."
+      },
+      "global_score": 73.0,
+      "decision": "needs_revision",
+      "source_id": "329f3447cdb0_page_2_0",
+      "iteration": 1
+    },
+    "solver_result": {
+      "status": "insufficient_information",
+      "answer": "NONE",
+      "reasoning": "Il manque des informations pour déterminer le résultat de l'exécution du programme. Les options proposées ne sont pas suffisantes pour établir une conclusion précise."
+    },
+    "solver_comparison": "missing_information",
+    "deterministic_issues": [
+      {
+        "criterion": "completeness",
+        "severity": "critique",
+        "description": "La question annonce un element suivant qui est absent de l'enonce.",
+        "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+      }
+    ],
+    "final_issues": [
+      {
+        "criterion": "completeness",
+        "severity": "critique",
+        "description": "La question annonce un element suivant qui est absent de l'enonce.",
+        "suggestion": "Inclure integralement l'element annonce et les donnees necessaires."
+      },
+      {
+        "criterion": "completeness",
+        "severity": "majeure",
+        "description": "Le solveur ne dispose pas des informations necessaires.",
+        "suggestion": "Completer la question avec toutes les donnees utiles."
+      },
+      {
+        "criterion": "completeness",
+        "severity": "critique",
+        "description": "Le programme mentionné dans le contenu généré est absent.",
+        "suggestion": "Ajouter le programme complet et les valeurs initiales."
+      }
+    ],
+    "decision": "needs_revision",
+    "final_verification_required": true
+  },
+  {
+    "content_id": "QCM-7f72b0f7e736",
+    "critic_report": {
+      "review_id": "REV-177374b4de7c",
+      "content_id": "QCM-7f72b0f7e736",
+      "evaluation": {
+        "scores": {
+          "accuracy": 10,
+          "alignment": 10,
+          "completeness": 10,
+          "explanation": 10,
+          "bloom": 10,
+          "difficulty": 10
+        },
+        "issues": [],
+        "feedback": "Le contenu, le QCM et la réponse sont exactement conformes au passage source et à l'objectif. Il n'y a aucune erreur ou insuffisance à signaler."
+      },
+      "global_score": 100.0,
+      "decision": "accepted_by_critic",
+      "source_id": "329f3447cdb0_page_3_0",
+      "iteration": 1
+    },
+    "solver_result": {
+      "status": "solvable",
+      "answer": "A",
+      "reasoning": "Le code utilise une boucle for pour itérer sur les nombres de 1 à 5. L'expression print(i) est évaluée pour chaque itération, ce qui affiche les nombres de 1 à 5. La bonne réponse est donc la liste qui contient exactement ces nombres, qui est option_a : 1 2 3 4 5."
+    },
+    "solver_comparison": "answer_agreement",
+    "deterministic_issues": [],
+    "final_issues": [],
+    "decision": "accepted_by_critic",
+    "final_verification_required": true
+  }
+]

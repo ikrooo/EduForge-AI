@@ -1,0 +1,350 @@
+{
+  "stage": 9,
+  "files_copied": 57,
+  "confirmed_global_tests": 789,
+  "missing_log_numbers": [],
+  "files": [
+    {
+      "source": "optimization/__init__.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "source": "optimization/dataset.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/dataset.py",
+      "sha256": "55e025327c10e5e38ad23b1568f6ef49d0b4c9bb131885eb9da151c1d7161d5b",
+      "size_bytes": 3718
+    },
+    {
+      "source": "optimization/evaluator.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/evaluator.py",
+      "sha256": "9124aff29450a24757cd15dbdd7e07342cb4ad0999fdc7c15034a14aab00ca66",
+      "size_bytes": 4294
+    },
+    {
+      "source": "optimization/examples.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/examples.py",
+      "sha256": "ed6f61c08563fe7d2f3288d9a4ab411c9d7fe2e41876758c93a9e1b225c06df9",
+      "size_bytes": 885
+    },
+    {
+      "source": "optimization/lm_config.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/lm_config.py",
+      "sha256": "be1e939dc8f4cff6bab3551428762b92560f4791da02237e254c59dc2d4cd17b",
+      "size_bytes": 540
+    },
+    {
+      "source": "optimization/metrics.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/metrics.py",
+      "sha256": "a2e3f02570148c22905e9326bad1d815a0d3ff3d32f6973627321d0c0d0dc1a1",
+      "size_bytes": 3079
+    },
+    {
+      "source": "optimization/programs.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/programs.py",
+      "sha256": "9c5ab70f3b30ab6f8ac2a01c835dcdbc7f7b3572a8a0045a3904119c72defeaa",
+      "size_bytes": 962
+    },
+    {
+      "source": "optimization/run_baseline.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/run_baseline.py",
+      "sha256": "df3be562466e274fa3aa60f9f402f6f218e9f5c74c7456ef6fb8d927e27d203e",
+      "size_bytes": 2647
+    },
+    {
+      "source": "optimization/run_comparison.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/run_comparison.py",
+      "sha256": "40e4fff434dd1d40a9ef86ed68948484d43365e9c6e197c9217db4337aa967eb",
+      "size_bytes": 4675
+    },
+    {
+      "source": "optimization/run_final_evaluation.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/run_final_evaluation.py",
+      "sha256": "9946cd9ec8e85152cd17173445e170fba7018ea3b1c07e74cda680dd83bc12fb",
+      "size_bytes": 5188
+    },
+    {
+      "source": "optimization/run_optimization.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/run_optimization.py",
+      "sha256": "93ad96a8dba0bacba0368825e353f024436f2cad91fd1581ca08674fc07a3197",
+      "size_bytes": 3395
+    },
+    {
+      "source": "optimization/service.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/service.py",
+      "sha256": "d2e0ad48d61f013ea5f0a63d2da63949b681345b42ace60187a25139f5d7ba77",
+      "size_bytes": 2489
+    },
+    {
+      "source": "optimization/signatures.py",
+      "destination": "results/experiments/dspy_optimization_final/optimization/signatures.py",
+      "sha256": "71ab1d20de556cd3946f490e14cfd1a84c9095b0e09b3e1b6a3a8308f52df388",
+      "size_bytes": 778
+    },
+    {
+      "source": "data/dspy/reference_dataset.json",
+      "destination": "results/experiments/dspy_optimization_final/data/reference_dataset.json",
+      "sha256": "19405a0eb5df4e900d8a67b446a5e5905daad9d397df1bce78d580ce83c4292d",
+      "size_bytes": 12253
+    },
+    {
+      "source": "data/dspy/test.json",
+      "destination": "results/experiments/dspy_optimization_final/data/test.json",
+      "sha256": "7473760a8fe72a7a7289b3c8a9500f83be56730b7f076c806c801be52958ef5e",
+      "size_bytes": 2468
+    },
+    {
+      "source": "data/dspy/train.json",
+      "destination": "results/experiments/dspy_optimization_final/data/train.json",
+      "sha256": "0d696ab09626818211d05a594cb4b0378a0158c7f9771d0bef21bc7c9a1ad5aa",
+      "size_bytes": 7285
+    },
+    {
+      "source": "data/dspy/validation.json",
+      "destination": "results/experiments/dspy_optimization_final/data/validation.json",
+      "sha256": "e2e3b9d626953abbc96167d1809fb940dcb60e6bf1576d8b9f3963c70415336d",
+      "size_bytes": 2503
+    },
+    {
+      "source": "results/dspy/baseline_comparison.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/baseline_comparison.json",
+      "sha256": "020dc91e8cb497e140993676c9a2baa18864c6339761fcc7f25613e62119e9b8",
+      "size_bytes": 1798
+    },
+    {
+      "source": "results/dspy/baseline_direct.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/baseline_direct.json",
+      "sha256": "23ff394f501e164b54c696f59c8d24c9f789de464557089556f9a54f94dd03da",
+      "size_bytes": 3820
+    },
+    {
+      "source": "results/dspy/baseline_reasoning.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/baseline_reasoning.json",
+      "sha256": "c2ae390b01a0f35b0ed6343db443debad8e335e68954275e2de46f95cdc299af",
+      "size_bytes": 3924
+    },
+    {
+      "source": "results/dspy/before_after_validation.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/before_after_validation.json",
+      "sha256": "d93a4e7aa067abb2342405732365813261b83b8ae79b0622f90cc671ea5de49b",
+      "size_bytes": 1799
+    },
+    {
+      "source": "results/dspy/final_test_comparison.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/final_test_comparison.json",
+      "sha256": "cd2e98b6056222b0389c102879912dda0f8130077b53b4406fc2bd69b0a6cdb0",
+      "size_bytes": 1853
+    },
+    {
+      "source": "results/dspy/optimization_report.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/optimization_report.json",
+      "sha256": "ad2df157e8396eed162d09405fec95598049a81f5927a6cb866219c00ee5f850",
+      "size_bytes": 435
+    },
+    {
+      "source": "results/dspy/optimized_direct.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/optimized_direct.json",
+      "sha256": "81e6e5b7f8acaaefe97644e99892cb5ccad421083e2d6396e9fb6ac88c0337ee",
+      "size_bytes": 2157
+    },
+    {
+      "source": "results/dspy/optimized_validation.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/optimized_validation.json",
+      "sha256": "2a7676af385c48349ad708e7bf4c83a76a7fc5a0c87a6755cc6a8ad2aa474d25",
+      "size_bytes": 3808
+    },
+    {
+      "source": "results/dspy/service_real_validation.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/service_real_validation.json",
+      "sha256": "d6698f3fa321618b83765ba00bf3fdd6c91d415fba5ecd68830484000793f609",
+      "size_bytes": 2713
+    },
+    {
+      "source": "results/dspy/test_baseline.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/test_baseline.json",
+      "sha256": "02872b4fcd0cd8675602d3552d7b22708b61e92d06d53ed57e6951978fc1114f",
+      "size_bytes": 3814
+    },
+    {
+      "source": "results/dspy/test_optimized.json",
+      "destination": "results/experiments/dspy_optimization_final/reports/test_optimized.json",
+      "sha256": "8e98df6db415bfbbd6915d5552c1c448da8346d32cb0b8501e0aa1b712d635c9",
+      "size_bytes": 3780
+    },
+    {
+      "source": "tests/test_dspy_dataset.py",
+      "destination": "results/experiments/dspy_optimization_final/tests/test_dspy_dataset.py",
+      "sha256": "28031d3fd6ae4589bad363d04d20b4adcb0fe674f3ad5816479494146bb6be06",
+      "size_bytes": 3072
+    },
+    {
+      "source": "tests/test_dspy_evaluator.py",
+      "destination": "results/experiments/dspy_optimization_final/tests/test_dspy_evaluator.py",
+      "sha256": "8d616871b9f912b000ea75a3db06966c9eaf21561339f0d2aaabfdf83921ae75",
+      "size_bytes": 4243
+    },
+    {
+      "source": "tests/test_dspy_metrics.py",
+      "destination": "results/experiments/dspy_optimization_final/tests/test_dspy_metrics.py",
+      "sha256": "34a28b00aeb5ef177e1dceff82933a72fe03781ade70e3645e5258772e7c6170",
+      "size_bytes": 3392
+    },
+    {
+      "source": "tests/test_dspy_programs.py",
+      "destination": "results/experiments/dspy_optimization_final/tests/test_dspy_programs.py",
+      "sha256": "274d8349b17323e3d996229453bf5a6b9f1d2bef6f2608bfc9c78c30be4e1ae8",
+      "size_bytes": 3439
+    },
+    {
+      "source": "tests/test_dspy_service.py",
+      "destination": "results/experiments/dspy_optimization_final/tests/test_dspy_service.py",
+      "sha256": "e2de23a0dc4cc6108320355eb3085b1599f2ee8b212d05d86ca21acfc6d5d026",
+      "size_bytes": 2764
+    },
+    {
+      "source": "tests/check_dspy_service_real.py",
+      "destination": "results/experiments/dspy_optimization_final/tests/check_dspy_service_real.py",
+      "sha256": "1976aa107f986c1545e32e6869d5c5af9a423d89f0831a25fcdfe3e74c63b8c8",
+      "size_bytes": 3941
+    },
+    {
+      "source": "results/report_logs/109_verification_environnement_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/109_verification_environnement_dspy.txt",
+      "sha256": "6313b169f1754ef603351a26e2f16a16fce244776aa27deae044284a5678582c",
+      "size_bytes": 988
+    },
+    {
+      "source": "results/report_logs/109_verification_environnement_dspy_corrigee.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/109_verification_environnement_dspy_corrigee.txt",
+      "sha256": "b9aef89788fd62ff1c5c8b4dbc788639102bd1cedbc779b62a8bb7c21d774f51",
+      "size_bytes": 3564
+    },
+    {
+      "source": "results/report_logs/110_validation_dataset_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/110_validation_dataset_dspy.txt",
+      "sha256": "440bee8a4be0d90a9ad4d70394612f30dba6745faf4d939b3010640cb806994a",
+      "size_bytes": 496
+    },
+    {
+      "source": "results/report_logs/111_separation_dataset_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/111_separation_dataset_dspy.txt",
+      "sha256": "660723b0a998947df725841349626b08082f2ca79f6bd1671cc6be672bcf8dcf",
+      "size_bytes": 911
+    },
+    {
+      "source": "results/report_logs/112_tests_dataset_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/112_tests_dataset_dspy.txt",
+      "sha256": "b97bf409788200d07b85311d532ff9fed91f7b56ab31d2a151f5cd3dc4cfa76d",
+      "size_bytes": 2293
+    },
+    {
+      "source": "results/report_logs/113_tests_globaux_dataset_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/113_tests_globaux_dataset_dspy.txt",
+      "sha256": "e5faaf7f291ec7e90aa9478b60a7063c378700ab04de95e47d1660d2fe3d9e38",
+      "size_bytes": 821
+    },
+    {
+      "source": "results/report_logs/114_tests_signatures_programmes_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/114_tests_signatures_programmes_dspy.txt",
+      "sha256": "0738ee4730d6cbf69ac75e79b7a4d40f2e3b632531242593b25ad71cac70f787",
+      "size_bytes": 1815
+    },
+    {
+      "source": "results/report_logs/115_tests_globaux_signatures_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/115_tests_globaux_signatures_dspy.txt",
+      "sha256": "08c7030746abb2433c8d4a43cb00a30ecb67d412231699e832984c5cbcfb3b73",
+      "size_bytes": 821
+    },
+    {
+      "source": "results/report_logs/116_tests_metriques_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/116_tests_metriques_dspy.txt",
+      "sha256": "357a51c01d57940800d962ea3b620461ab0e47864dfb2f5c01c8feab5e7d9922",
+      "size_bytes": 3997
+    },
+    {
+      "source": "results/report_logs/117_tests_globaux_metriques_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/117_tests_globaux_metriques_dspy.txt",
+      "sha256": "e5b1282ce3a88da3c9e8bd138da640054c27f4fd5efed6277eaf87fca4fe5276",
+      "size_bytes": 901
+    },
+    {
+      "source": "results/report_logs/118_diagnostic_connexion_dspy_ollama.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/118_diagnostic_connexion_dspy_ollama.txt",
+      "sha256": "bf2c8c2c9184715f0d5e12343a9ca476b85a00d9358aa15da8e8a832d18c6dc6",
+      "size_bytes": 512
+    },
+    {
+      "source": "results/report_logs/119_premiere_generation_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/119_premiere_generation_dspy.txt",
+      "sha256": "49e8c4d2a30d62119e1f91924d6cb5bd5149f3062a5624c8cd531886a26c3e3b",
+      "size_bytes": 398
+    },
+    {
+      "source": "results/report_logs/120_tests_evaluateur_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/120_tests_evaluateur_dspy.txt",
+      "sha256": "3133d34fa0a39f63e9103cf0ffc4530de6790c41f82cca4bb3c2a78b5c538215",
+      "size_bytes": 1092
+    },
+    {
+      "source": "results/report_logs/121_evaluation_baseline_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/121_evaluation_baseline_dspy.txt",
+      "sha256": "7fa4c4a9624c8455dfe8afff908f20b0eb78d0ea1d287660f73d9018d6d904ff",
+      "size_bytes": 4731
+    },
+    {
+      "source": "results/report_logs/122_optimisation_bootstrap_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/122_optimisation_bootstrap_dspy.txt",
+      "sha256": "15fd28aedccdca9f9e35dc41034bbfba05d8bce55da4b35a0a47485339ae9796",
+      "size_bytes": 1363
+    },
+    {
+      "source": "results/report_logs/123_comparaison_avant_apres_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/123_comparaison_avant_apres_dspy.txt",
+      "sha256": "1f99f4ec6f9f6fb9b06d4402838ab88d93d05f3de2ab95b96023b22213e421ac",
+      "size_bytes": 2737
+    },
+    {
+      "source": "results/report_logs/124_tests_globaux_optimisation_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/124_tests_globaux_optimisation_dspy.txt",
+      "sha256": "92620b5a3f4629cd24fe37ec8f464b1d18e75f1b74098049159760248ab50870",
+      "size_bytes": 911
+    },
+    {
+      "source": "results/report_logs/125_evaluation_finale_test_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/125_evaluation_finale_test_dspy.txt",
+      "sha256": "ca08a0aa066b7b1bed241804efd0400105a35e599b6e6341373ec9d9b7207fee",
+      "size_bytes": 533
+    },
+    {
+      "source": "results/report_logs/125_evaluation_finale_test_dspy_corrigee.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/125_evaluation_finale_test_dspy_corrigee.txt",
+      "sha256": "99117c49f8ece93ccbeb669b7c1175523a0027e6ab2fd717c79772392d9cdbeb",
+      "size_bytes": 4528
+    },
+    {
+      "source": "results/report_logs/125a_verification_demonstrations_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/125a_verification_demonstrations_dspy.txt",
+      "sha256": "86dd6348d1fbc89744ce05293fe55b9d9c6573689f208a5cb2a1ad168bdc516c",
+      "size_bytes": 223
+    },
+    {
+      "source": "results/report_logs/126_tests_service_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/126_tests_service_dspy.txt",
+      "sha256": "24ffb2eb05314a8123ae1b457ab2ffa63e5441b8fcd49fa6e402d7e77807f9a4",
+      "size_bytes": 2380
+    },
+    {
+      "source": "results/report_logs/127_tests_globaux_service_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/127_tests_globaux_service_dspy.txt",
+      "sha256": "192fc1f1be064ce661517cbe418075cc17167a8f01a830a988ef1e2492285c8f",
+      "size_bytes": 911
+    },
+    {
+      "source": "results/report_logs/128_validation_reelle_service_dspy.txt",
+      "destination": "results/experiments/dspy_optimization_final/report_logs/128_validation_reelle_service_dspy.txt",
+      "sha256": "3183be31dcdb30f546adb41363fcb0ca75124253c22617d0c4139a034a261a26",
+      "size_bytes": 975
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "question_id": "EX-11a711b3e5b9",
+    "question_type": "theorique",
+    "content": {
+      "statement": "Explicitez la différence entre les listes, les tuples et les dictionnaires en Python. Quelle structure choisiriez-vous pour une fiche d'étudiant contenant son nom, son âge et ses notes ?",
+      "expected_answer": "dictionnaire",
+      "explanation": "Un dictionnaire est idéal pour représenter une fiche d'étudiant car il permet d'associer des clés (par exemple, 'nom', 'âge', 'notes') à des valeurs (par exemple, 'Sara', 15, [12, 15, 9]). Les listes et les tuples ne permettent pas de faire cette association de manière nommée.",
+      "solution_code": ""
+    },
+    "concept": "dictionnaire",
+    "learning_objective": "Expliquer le concept d'un dictionnaire.",
+    "bloom_level": "Comprendre",
+    "difficulty": "Facile",
+    "source_id": "329f3447cdb0_page_4_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 4,
+    "evidence": "Les dictionnaires Un dictionnaire associe des clés uniques à des valeurs.",
+    "status": "pending_review"
+  },
+  {
+    "question_id": "EX-c4072814c0c3",
+    "question_type": "pratique",
+    "content": {
+      "statement": "Ecrire un programme Python qui calcule la somme des entiers pairs de 2 à 10 inclus.",
+      "expected_answer": "30",
+      "explanation": "La boucle parcourt les entiers pairs de 2 à 10 et additionne chaque entier au total.",
+      "solution_code": "total = 0\nfor i in range(2, 11, 2):\n    total += i\nprint(total)"
+    },
+    "concept": "boucle for",
+    "learning_objective": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+    "bloom_level": "Appliquer",
+    "difficulty": "Intermédiaire",
+    "source_id": "329f3447cdb0_page_6_0",
+    "source_file": "cours_reel.pdf",
+    "source_type": "page",
+    "source_number": 6,
+    "evidence": "Corrigé : la somme vaut 30. total = 0 for i in range(2, 11, 2): total += i assert total == 30 Exercice 4 - Collections Compter le nombre de notes supérieures ou égales à 10 dans une liste.",
+    "status": "pending_review"
+  }
+]

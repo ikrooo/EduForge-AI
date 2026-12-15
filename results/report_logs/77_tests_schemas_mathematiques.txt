@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 21 items
+
+tests/test_math_schemas.py::test_valid_tasks[calculate-2+3*4] PASSED     [  4%]
+tests/test_math_schemas.py::test_valid_tasks[simplify-2*x+3*x] PASSED    [  9%]
+tests/test_math_schemas.py::test_valid_tasks[solve-2*x+4=10] PASSED      [ 14%]
+tests/test_math_schemas.py::test_valid_tasks[differentiate-x^3] PASSED   [ 19%]
+tests/test_math_schemas.py::test_valid_tasks[integrate-2*x] PASSED       [ 23%]
+tests/test_math_schemas.py::test_definite_integral PASSED                [ 28%]
+tests/test_math_schemas.py::test_invalid_tasks[data0] PASSED             [ 33%]
+tests/test_math_schemas.py::test_invalid_tasks[data1] PASSED             [ 38%]
+tests/test_math_schemas.py::test_invalid_tasks[data2] PASSED             [ 42%]
+tests/test_math_schemas.py::test_invalid_tasks[data3] PASSED             [ 47%]
+tests/test_math_schemas.py::test_invalid_tasks[data4] PASSED             [ 52%]
+tests/test_math_schemas.py::test_invalid_tasks[data5] PASSED             [ 57%]
+tests/test_math_schemas.py::test_invalid_tasks[data6] PASSED             [ 61%]
+tests/test_math_schemas.py::test_invalid_tasks[data7] PASSED             [ 66%]
+tests/test_math_schemas.py::test_invalid_tasks[data8] PASSED             [ 71%]
+tests/test_math_schemas.py::test_invalid_tasks[data9] PASSED             [ 76%]
+tests/test_math_schemas.py::test_invalid_tasks[data10] PASSED            [ 80%]
+tests/test_math_schemas.py::test_invalid_tasks[data11] PASSED            [ 85%]
+tests/test_math_schemas.py::test_invalid_tasks[data12] PASSED            [ 90%]
+tests/test_math_schemas.py::test_serialization PASSED                    [ 95%]
+tests/test_math_schemas.py::test_immutable_task PASSED                   [100%]
+
+============================== 21 passed in 0.46s ==============================

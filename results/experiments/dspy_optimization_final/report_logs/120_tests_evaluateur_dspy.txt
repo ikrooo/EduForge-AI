@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 8 items
+
+tests/test_dspy_evaluator.py::test_correct_predictions PASSED            [ 12%]
+tests/test_dspy_evaluator.py::test_incorrect_prediction PASSED           [ 25%]
+tests/test_dspy_evaluator.py::test_model_error PASSED                    [ 37%]
+tests/test_dspy_evaluator.py::test_empty_prediction PASSED               [ 50%]
+tests/test_dspy_evaluator.py::test_report_saved PASSED                   [ 62%]
+tests/test_dspy_evaluator.py::test_no_answer_leakage PASSED              [ 75%]
+tests/test_dspy_evaluator.py::test_empty_summary PASSED                  [ 87%]
+tests/test_dspy_evaluator.py::test_domain_summary PASSED                 [100%]
+
+============================== 8 passed in 1.33s ===============================

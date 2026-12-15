@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_math_qcm_verifier.py::test_solution_sets[{3}-{3}-True] PASSED [  5%]
+tests/test_math_qcm_verifier.py::test_solution_sets[{-3, 3}-{3, -3}-True] PASSED [ 10%]
+tests/test_math_qcm_verifier.py::test_solution_sets[{2, 3}-{2}-False] PASSED [ 15%]
+tests/test_math_qcm_verifier.py::test_solution_sets[{1/2}-{0.5}-True] PASSED [ 20%]
+tests/test_math_qcm_verifier.py::test_solution_sets[{-2, 2}-{-2, 3}-False] PASSED [ 25%]
+tests/test_math_qcm_verifier.py::test_solution_sets[Reals-Reals-True] PASSED [ 30%]
+tests/test_math_qcm_verifier.py::test_solution_sets[EmptySet-EmptySet-True] PASSED [ 35%]
+tests/test_math_qcm_verifier.py::test_arithmetic_qcm[options0-B-verified-matching0] PASSED [ 40%]
+tests/test_math_qcm_verifier.py::test_arithmetic_qcm[options1-A-incorrect-matching1] PASSED [ 45%]
+tests/test_math_qcm_verifier.py::test_arithmetic_qcm[options2-B-ambiguous-matching2] PASSED [ 50%]
+tests/test_math_qcm_verifier.py::test_arithmetic_qcm[options3-B-incorrect-matching3] PASSED [ 55%]
+tests/test_math_qcm_verifier.py::test_arithmetic_qcm[options4-B-requires_human_review-matching4] PASSED [ 60%]
+tests/test_math_qcm_verifier.py::test_fraction_ambiguity PASSED          [ 65%]
+tests/test_math_qcm_verifier.py::test_symbolic_qcm PASSED                [ 70%]
+tests/test_math_qcm_verifier.py::test_equation_qcm PASSED                [ 75%]
+tests/test_math_qcm_verifier.py::test_derivative_qcm PASSED              [ 80%]
+tests/test_math_qcm_verifier.py::test_integral_qcm PASSED                [ 85%]
+tests/test_math_qcm_verifier.py::test_invalid_task PASSED                [ 90%]
+tests/test_math_qcm_verifier.py::test_restricted_domain PASSED           [ 95%]
+tests/test_math_qcm_verifier.py::test_original_content_preserved PASSED  [100%]
+
+============================== 20 passed in 2.45s ==============================

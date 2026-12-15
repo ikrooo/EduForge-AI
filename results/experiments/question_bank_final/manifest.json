@@ -1,0 +1,143 @@
+{
+  "stage": 12,
+  "confirmed_global_tests": 985,
+  "statistics": {
+    "documents": 1,
+    "contents": 6,
+    "variants": 27,
+    "verification_reports": 0,
+    "difficulty_reports": 5,
+    "review_history": 0
+  },
+  "dashboard": {
+    "contents": {
+      "approved": 0,
+      "needs_revision": 0,
+      "pending_review": 6,
+      "rejected": 0
+    },
+    "variants": {
+      "approved": 0,
+      "needs_revision": 0,
+      "pending_review": 27,
+      "rejected": 0
+    },
+    "total_items": 33,
+    "approved_items": 0
+  },
+  "missing_log_numbers": [],
+  "database_backup": "results/experiments/question_bank_final/snapshot/eduforge.db",
+  "database_sha256": "598abc230e00288b2914b3b885c9220ce715496aeeaa10ffbb611dfd28611682",
+  "database_integrity": "ok",
+  "restore_verified": true,
+  "files": [
+    {
+      "source": "database/__init__.py",
+      "destination": "results/experiments/question_bank_final/database/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    {
+      "source": "database/schema.sql",
+      "destination": "results/experiments/question_bank_final/database/schema.sql",
+      "sha256": "9df03e0bbfbd2b1eafde6fe0ef71f26520c265e7c8aea854fc77e1af07bfdb5d",
+      "size_bytes": 4545
+    },
+    {
+      "source": "database/connection.py",
+      "destination": "results/experiments/question_bank_final/database/connection.py",
+      "sha256": "b3675e63e6432ce15a612756942169ad55e222ec24a02a77f6d05ffc57de345e",
+      "size_bytes": 1202
+    },
+    {
+      "source": "database/repository.py",
+      "destination": "results/experiments/question_bank_final/database/repository.py",
+      "sha256": "531b7dfa6e6bc0f09073a9af2629301b8c23e6c95326432f873dce8deae0d005",
+      "size_bytes": 8039
+    },
+    {
+      "source": "database/importer.py",
+      "destination": "results/experiments/question_bank_final/database/importer.py",
+      "sha256": "6e61ab4aa5576206dbab7f091242b5d25194877d1e02247c4ad6f72b94978282",
+      "size_bytes": 6507
+    },
+    {
+      "source": "database/management.py",
+      "destination": "results/experiments/question_bank_final/database/management.py",
+      "sha256": "100c136ad8506b0b6f2089c289dffa57b79249772c9092f1563f6b1d025bb392",
+      "size_bytes": 9699
+    },
+    {
+      "source": "tests/test_question_bank.py",
+      "destination": "results/experiments/question_bank_final/tests/test_question_bank.py",
+      "sha256": "6887f15f034b27aaa5cc5b5d3cc1a5f3e6b5121b702820eb469556437a925d1d",
+      "size_bytes": 5129
+    },
+    {
+      "source": "tests/test_database_importer.py",
+      "destination": "results/experiments/question_bank_final/tests/test_database_importer.py",
+      "sha256": "17bc71c618211ad3f5fcdf4005c3e4d0c486ed322a5c9b684de20c73ee2d1113",
+      "size_bytes": 5159
+    },
+    {
+      "source": "tests/test_bank_management.py",
+      "destination": "results/experiments/question_bank_final/tests/test_bank_management.py",
+      "sha256": "1f1506a066e62100e3e69034f440f19107d5bd75a990aff83620ceec67d7f397",
+      "size_bytes": 7217
+    },
+    {
+      "source": "results/database_import_report.json",
+      "destination": "results/experiments/question_bank_final/reports/database_import_report.json",
+      "sha256": "8aef7891f9d95a2a83100965d9a0771719a2915bbf8140000df9ec3255afd01c",
+      "size_bytes": 437
+    },
+    {
+      "source": "results/database_management_report.json",
+      "destination": "results/experiments/question_bank_final/reports/database_management_report.json",
+      "sha256": "409623a9fb15ccb31541d5fee2e588bd3b7e2fddc7459774947c9d9c1496b81e",
+      "size_bytes": 454
+    },
+    {
+      "source": "results/report_logs/146_tests_banque_sqlite.txt",
+      "destination": "results/experiments/question_bank_final/report_logs/146_tests_banque_sqlite.txt",
+      "sha256": "037d251695083a90278ff27c265b5b6ed6cd181e4c8ffa84bb79c531bf95b049",
+      "size_bytes": 2453
+    },
+    {
+      "source": "results/report_logs/147_initialisation_sqlite.txt",
+      "destination": "results/experiments/question_bank_final/report_logs/147_initialisation_sqlite.txt",
+      "sha256": "e9e406b2714ca04a94c9680b8d86b4545f37ab3244446d61cc75d24aeb4d8bf1",
+      "size_bytes": 690
+    },
+    {
+      "source": "results/report_logs/148_tests_importation_sqlite.txt",
+      "destination": "results/experiments/question_bank_final/report_logs/148_tests_importation_sqlite.txt",
+      "sha256": "c6bf26d524e1e7f4ec7b408acee259741265a0c737fde2afe6fb654b0b2a96fd",
+      "size_bytes": 2076
+    },
+    {
+      "source": "results/report_logs/149_importation_banque_reelle.txt",
+      "destination": "results/experiments/question_bank_final/report_logs/149_importation_banque_reelle.txt",
+      "sha256": "6b4faf490c4ec15cfcccb8cbebed7ff986614f2a590a68eeda3d1c0c59736171",
+      "size_bytes": 952
+    },
+    {
+      "source": "results/report_logs/150_tests_gestion_pedagogique.txt",
+      "destination": "results/experiments/question_bank_final/report_logs/150_tests_gestion_pedagogique.txt",
+      "sha256": "dbb435d1c31f184367747e86afe60e8ed6896e4a5edb326c43f614b9185a01ad",
+      "size_bytes": 2953
+    },
+    {
+      "source": "results/report_logs/151_demonstration_banque.txt",
+      "destination": "results/experiments/question_bank_final/report_logs/151_demonstration_banque.txt",
+      "sha256": "1ef701b39312a60759174d1bc3101a6559ba11a9751765b1890db3d9342a2094",
+      "size_bytes": 1247
+    },
+    {
+      "source": "results/report_logs/152_tests_globaux_sqlite.txt",
+      "destination": "results/experiments/question_bank_final/report_logs/152_tests_globaux_sqlite.txt",
+      "sha256": "720d9f012654785a7e43ec908c80a6851025b98ad80d84d4c3224a7e7e90fd65",
+      "size_bytes": 1152
+    }
+  ]
+}

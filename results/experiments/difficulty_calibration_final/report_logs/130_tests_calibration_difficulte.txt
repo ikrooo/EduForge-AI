@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 33 items
+
+tests/test_difficulty_calibrator.py::test_weights PASSED                 [  3%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[M\xe9moriser-10] PASSED [  6%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[Comprendre-25] PASSED [  9%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[Appliquer-50] PASSED [ 12%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[Analyser-70] PASSED [ 15%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[\xc9valuer-85] PASSED [ 18%]
+tests/test_difficulty_calibrator.py::test_bloom_scores[Cr\xe9er-100] PASSED [ 21%]
+tests/test_difficulty_calibrator.py::test_thresholds[0-Facile] PASSED    [ 24%]
+tests/test_difficulty_calibrator.py::test_thresholds[34.99-Facile] PASSED [ 27%]
+tests/test_difficulty_calibrator.py::test_thresholds[35-Interm\xe9diaire] PASSED [ 30%]
+tests/test_difficulty_calibrator.py::test_thresholds[49-Interm\xe9diaire] PASSED [ 33%]
+tests/test_difficulty_calibrator.py::test_thresholds[69.99-Interm\xe9diaire] PASSED [ 36%]
+tests/test_difficulty_calibrator.py::test_thresholds[70-Difficile] PASSED [ 39%]
+tests/test_difficulty_calibrator.py::test_thresholds[100-Difficile] PASSED [ 42%]
+tests/test_difficulty_calibrator.py::test_invalid_numeric_scores[-1] PASSED [ 45%]
+tests/test_difficulty_calibrator.py::test_invalid_numeric_scores[101] PASSED [ 48%]
+tests/test_difficulty_calibrator.py::test_invalid_numeric_scores[nan] PASSED [ 51%]
+tests/test_difficulty_calibrator.py::test_invalid_numeric_scores[inf] PASSED [ 54%]
+tests/test_difficulty_calibrator.py::test_invalid_score_types[True] PASSED [ 57%]
+tests/test_difficulty_calibrator.py::test_invalid_score_types[50] PASSED [ 60%]
+tests/test_difficulty_calibrator.py::test_invalid_score_types[None] PASSED [ 63%]
+tests/test_difficulty_calibrator.py::test_unknown_bloom PASSED           [ 66%]
+tests/test_difficulty_calibrator.py::test_weighted_calculation PASSED    [ 69%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[20-Facile-Facile-0] PASSED [ 72%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[50-Interm\xe9diaire-Interm\xe9diaire-0] PASSED [ 75%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[90-Difficile-Difficile-0] PASSED [ 78%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[90-Facile-Difficile-2] PASSED [ 81%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[20-Difficile-Facile--2] PASSED [ 84%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[50-Facile-Interm\xe9diaire-1] PASSED [ 87%]
+tests/test_difficulty_calibrator.py::test_difficulty_alignment[50-Difficile-Interm\xe9diaire--1] PASSED [ 90%]
+tests/test_difficulty_calibrator.py::test_invalid_factor PASSED          [ 93%]
+tests/test_difficulty_calibrator.py::test_invalid_requested_level PASSED [ 96%]
+tests/test_difficulty_calibrator.py::test_serialization PASSED           [100%]
+
+============================== 33 passed in 0.89s ==============================

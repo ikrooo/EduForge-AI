@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/ikram/venvs/eduforge/bin/python
+cachedir: .pytest_cache
+rootdir: /mnt/c/Users/ioril/Downloads/IKRO/CSIA_S5/IA_Générative_&_IA_Agentique/Projet
+plugins: langsmith-0.16.10, anyio-4.16.0
+collecting ... collected 23 items
+
+tests/test_dspy_dataset.py::test_reference_dataset PASSED                [  4%]
+tests/test_dspy_dataset.py::test_unique_identifiers PASSED               [  8%]
+tests/test_dspy_dataset.py::test_balanced_domains PASSED                 [ 13%]
+tests/test_dspy_dataset.py::test_split_sizes[train-30] PASSED            [ 17%]
+tests/test_dspy_dataset.py::test_split_sizes[validation-10] PASSED       [ 21%]
+tests/test_dspy_dataset.py::test_split_sizes[test-10] PASSED             [ 26%]
+tests/test_dspy_dataset.py::test_stratification[train-6] PASSED          [ 30%]
+tests/test_dspy_dataset.py::test_stratification[validation-2] PASSED     [ 34%]
+tests/test_dspy_dataset.py::test_stratification[test-2] PASSED           [ 39%]
+tests/test_dspy_dataset.py::test_no_overlap PASSED                       [ 43%]
+tests/test_dspy_dataset.py::test_no_data_loss PASSED                     [ 47%]
+tests/test_dspy_dataset.py::test_reproducibility PASSED                  [ 52%]
+tests/test_dspy_dataset.py::test_original_dataset_preserved PASSED       [ 56%]
+tests/test_dspy_dataset.py::test_duplicate_id_rejected PASSED            [ 60%]
+tests/test_dspy_dataset.py::test_duplicate_question_rejected PASSED      [ 65%]
+tests/test_dspy_dataset.py::test_missing_example_rejected PASSED         [ 69%]
+tests/test_dspy_dataset.py::test_empty_field_rejected PASSED             [ 73%]
+tests/test_dspy_dataset.py::test_invalid_domain_rejected PASSED          [ 78%]
+tests/test_dspy_dataset.py::test_invalid_split_rejected PASSED           [ 82%]
+tests/test_dspy_dataset.py::test_saved_split[train] PASSED               [ 86%]
+tests/test_dspy_dataset.py::test_saved_split[validation] PASSED          [ 91%]
+tests/test_dspy_dataset.py::test_saved_split[test] PASSED                [ 95%]
+tests/test_dspy_dataset.py::test_invalid_split_name PASSED               [100%]
+
+============================== 23 passed in 0.67s ==============================

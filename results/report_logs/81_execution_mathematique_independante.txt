@@ -1,0 +1,55 @@
+=================================================================
+    EDUFORGE AI - EXECUTION MATHEMATIQUE INDEPENDANTE
+=================================================================
+
+Operation : calculate
+Expression : 2+3*4
+Resultat : 14
+Statut : success
+
+Operation : simplify
+Expression : 2*x+3*x
+Resultat : 5*x
+Statut : success
+
+Operation : solve
+Expression : x^2-9=0
+Resultat : {-3, 3}
+Statut : success
+
+Operation : differentiate
+Expression : x^3
+Resultat : 3*x**2
+Statut : success
+
+Operation : integrate
+Expression : 2*x
+Resultat : C + x**2
+Statut : success
+
+Operation : definite_integral
+Expression : 2*x
+Bornes : 0 2
+Resultat : 4
+Statut : success
+
+Operation : solve
+Expression : x/x=1
+Resultat : None
+Statut : not_verifiable
+
+Operation : calculate
+Expression : 1/0
+Resultat : None
+Statut : invalid
+
+--- BILAN FINAL ---
+Operations : 8
+success : 6
+not_verifiable : 1
+invalid : 1
+[OK] Execution mathematique independante
+[OK] Rapports JSON sauvegardes
+Appel LLM : NON
+Connexion Internet : NON NECESSAIRE
+=================================================================

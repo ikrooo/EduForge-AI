@@ -1,0 +1,45 @@
+=== VALIDATION REELLE DU SERVICE DSPY ===
+Programme : Predict optimise
+Nombre de scenarios : 5
+
+[1/5] mathematiques
+Question : Calculer la derivee de x^4.
+Attendu  : 4*x^3
+Obtenu   : 4*x^3
+Score    : 1.0
+Duree    : 12.4 s
+
+[2/5] python
+Question : Quel est le resultat de sum([3,5,7]) ?
+Attendu  : 15
+Obtenu   : 15
+Score    : 1.0
+Duree    : 4.04 s
+
+[3/5] cybersecurite
+Question : Quel acronyme designe ce mecanisme ?
+Attendu  : VPN
+Obtenu   : VPN
+Score    : 1.0
+Duree    : 3.39 s
+
+[4/5] genie_electrique
+Question : Calculer U en volts pour R=6 et I=4. Donner uniquement le nombre.
+Attendu  : 24
+Obtenu   : 24
+Score    : 1.0
+Duree    : 4.17 s
+
+[5/5] management
+Question : Comment appelle-t-on cette ressource limitante ?
+Attendu  : goulot d'etranglement
+Obtenu   : goulot d'écoulement
+Score    : 0.0
+Duree    : 3.77 s
+
+=== BILAN ===
+Reponses correctes : 4/5
+Exactitude : 80.0 %
+Erreurs techniques : 0
+Duree totale : 27.77 s
+Rapport : results/dspy/service_real_validation.json
