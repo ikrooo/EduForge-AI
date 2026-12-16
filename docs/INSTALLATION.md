@@ -35,8 +35,8 @@ docker compose build backend
 docker compose run --rm backend python -m pytest tests/ -q
 ```
 
-Résultat attendu : 1016 tests réussis (les 985 du socle
-et 31 pour l'API).
+Résultat attendu : 1037 tests réussis (les 985 du socle
+et 52 pour l'API).
 
 Initialiser la banque SQLite :
 
@@ -50,13 +50,20 @@ Démarrer l'API :
 docker compose up backend
 ```
 
-Vérifier son état sur <http://127.0.0.1:8010/api/health> :
+Vérifier son état sur <http://localhost:8010/api/health> :
 
 - `ollama` : Ollama répond ;
 - `modeles_manquants` : modèles à télécharger avec `ollama pull` ;
 - `sandbox` : Bubblewrap exécute réellement du code isolé.
 
-La documentation interactive est sur <http://127.0.0.1:8010/docs>.
+La documentation interactive est sur <http://localhost:8010/docs>.
+
+Utiliser `localhost`, pas 127.0.0.1 : le navigateur les
+traite comme deux sites différents, et la session
+ne serait pas transmise depuis le frontend.
+
+Après une modification du code, relancer l'API avec
+`docker compose restart backend`.
 
 La banque et les fichiers importés sont conservés dans
 deux volumes Docker. `docker compose down` les garde ;
@@ -191,13 +198,14 @@ Résultat de référence :
 
 python -m pytest tests/ -q --tb=short
 
-Dernier résultat confirmé sur la machine initiale :
-985 tests réussis.
-
-Ce résultat doit être reproduit sur la nouvelle machine.
+Résultat attendu : 1037 tests réussis.
 
 Les tests de sandbox nécessitent un environnement
 Linux compatible avec Bubblewrap.
+
+Démarrer l'API sans Docker :
+
+uvicorn backend.main:application --factory --port 8010
 
 ## 8. Reprendre le développement
 

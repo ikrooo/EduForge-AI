@@ -21,15 +21,18 @@ des contenus pédagogiques à partir de supports de cours.
 12 étapes sur 18 terminées.
 
 Dernière suite globale exécutée :
-1016 tests réussis en 101,59 secondes, le 16 décembre 2026,
-dans l'environnement Docker commun (preuve 156) :
-les 985 du socle et 31 pour l'API.
+1037 tests réussis en 94,57 secondes, le 16 décembre 2026,
+dans l'environnement Docker commun (preuve 158) :
+les 985 du socle et 52 pour l'API.
 
 Suites précédentes, 985 tests :
 
 - fin de l'étape 12, machine initiale : 107,78 secondes (preuve 152) ;
 - avant publication sur GitHub, machine initiale : 102,52 secondes (preuve 154) ;
 - environnement Docker commun : 75,31 secondes (preuve 155).
+
+Première version de l'API, 1016 tests : 101,59 secondes
+(preuve 156).
 
 ## Travail déjà réalisé
 

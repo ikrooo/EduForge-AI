@@ -79,6 +79,10 @@ Exemple :
 - Avant publication sur GitHub : 102,52 secondes (preuve 154).
 - Environnement Docker commun : 75,31 secondes (preuve 155).
 - Socle de l'API, 1016 tests : 101,59 secondes (preuve 156).
+- Socle de l'API après relecture, 1037 tests :
+  94,57 secondes (preuve 158).
+- Réponse de /api/health sur le serveur réel, Ollama
+  démarré, le 16 décembre 2026 (preuve 157).
 - 6 contenus originaux.
 - 27 variantes candidates.
 - 33 contenus pédagogiques enregistrés.
