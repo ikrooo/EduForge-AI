@@ -17,6 +17,12 @@ requests
 # Verification mathematique
 sympy
 
+# API web
+fastapi
+uvicorn
+python-multipart
+argon2-cffi
+
 # Interface utilisateur
 streamlit
 plotly
@@ -30,3 +36,4 @@ numpy
 
 # Tests
 pytest
+httpx
