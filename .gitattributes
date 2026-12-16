@@ -1,0 +1,11 @@
+# Memes fins de ligne (LF) pour tous, y compris sous Windows.
+* text=auto eol=lf
+
+# Fichiers binaires : jamais convertis.
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.pptx binary
+*.docx binary
+*.xlsx binary
+*.db   binary
