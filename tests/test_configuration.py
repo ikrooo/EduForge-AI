@@ -92,3 +92,16 @@ def test_origine_du_frontend_configurable():
         "print(load_settings().frontend_origin)",
         EDUFORGE_FRONTEND_ORIGIN="http://127.0.0.1:4000/"
     ) == "http://127.0.0.1:4000"
+
+
+def test_application_lancee_par_compose():
+    """compose.yaml demarre uvicorn sur backend.main:application."""
+
+    assert "uvicorn backend.main:application --factory" in (
+        BASE_DIR / "compose.yaml"
+    ).read_text(encoding="utf-8")
+
+    assert executer(
+        "from backend.main import application; "
+        "print('/api/health' in application().openapi()['paths'])"
+    ) == "True"

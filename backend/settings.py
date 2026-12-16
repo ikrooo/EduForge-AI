@@ -10,7 +10,10 @@ from config import DATA_DIR
 from database.connection import DATABASE_PATH
 
 
-ORIGINE_VALIDE = re.compile(r"https?://[^/\s*]+")
+# Forme exacte envoyee par les navigateurs : minuscules, sans chemin.
+ORIGINE_VALIDE = re.compile(
+    r"https?://([a-z0-9.-]+|\[[0-9a-f:]+\])(:[0-9]{1,5})?"
+)
 
 
 @dataclass(frozen=True)

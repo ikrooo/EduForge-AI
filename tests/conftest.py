@@ -54,6 +54,7 @@ class FauxOllama:
 
         threading.Thread(
             target=self.serveur.serve_forever,
+            kwargs={"poll_interval": 0.01},
             daemon=True
         ).start()
 
