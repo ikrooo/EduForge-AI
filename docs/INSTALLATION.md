@@ -35,13 +35,28 @@ docker compose build backend
 docker compose run --rm backend python -m pytest tests/ -q
 ```
 
-Résultat attendu : 985 tests réussis.
+Résultat attendu : 1016 tests réussis (les 985 du socle
+et 31 pour l'API).
 
 Initialiser la banque SQLite :
 
 ```bash
 docker compose run --rm backend python -c "from database.repository import QuestionBank; from database.importer import import_existing_results; print(import_existing_results(QuestionBank()))"
 ```
+
+Démarrer l'API :
+
+```bash
+docker compose up backend
+```
+
+Vérifier son état sur <http://127.0.0.1:8010/api/health> :
+
+- `ollama` : Ollama répond ;
+- `modeles_manquants` : modèles à télécharger avec `ollama pull` ;
+- `sandbox` : Bubblewrap exécute réellement du code isolé.
+
+La documentation interactive est sur <http://127.0.0.1:8010/docs>.
 
 La banque et les fichiers importés sont conservés dans
 deux volumes Docker. `docker compose down` les garde ;
@@ -51,6 +66,8 @@ Réglages facultatifs dans `.env` :
 
 - `EDUFORGE_PORT` : port local de l'API (8010 par défaut).
 - `OLLAMA_URL_DOCKER` : adresse d'Ollama vue du conteneur.
+- `EDUFORGE_FRONTEND_ORIGIN` : adresse du frontend autorisée
+  à appeler l'API (`http://localhost:5173` par défaut).
 
 Vérifié sous Windows avec Docker Desktop. macOS et Linux
 n'ont pas encore été testés par le groupe.
@@ -197,7 +214,8 @@ Créer une branche dédiée aux développements restants.
 
 Ne pas reconstruire les agents ou la banque SQLite.
 
-L'interface React et FastAPI reste à développer.
+L'API FastAPI est commencée dans `backend/` ;
+l'interface React reste à développer.
 
 ## 9. Preuves scientifiques
 

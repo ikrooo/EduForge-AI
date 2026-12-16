@@ -160,7 +160,7 @@ Chaque lot est une branche `feature/<lot>` et une pull request relue par un autr
 **Fichiers :** créer `backend/main.py`, `backend/settings.py`, `backend/routers/health.py`, `tests/conftest.py` (fixtures `client` sur base temporaire et `client_sans_ollama` sur un port fermé), `tests/test_api_health.py` ; modifier `optimization/lm_config.py`, `agents/solver.py`.
 **Produit :** `create_app(settings: Settings) -> FastAPI` ; `Settings(db_path: Path, upload_dir: Path, frontend_origin: str, session_hours: int = 8, max_upload_mb: int = 20)` ; `load_settings() -> Settings`.
 
-- [ ] Écrire les tests, les voir échouer :
+- [x] Écrire les tests, les voir échouer :
 
 ```python
 def test_sante_sans_ollama(client_sans_ollama):
@@ -181,10 +181,10 @@ def test_dspy_lit_la_meme_url_que_les_agents():
     assert sortie.stdout.strip() == "http://exemple.test:1"
 ```
 
-- [ ] `lm_config.py` importe `OLLAMA_BASE_URL` et `OLLAMA_MODEL` depuis `config` ; `solver.py` lit `OLLAMA_SOLVER_MODEL`, défaut `llama3.2:3b`.
-- [ ] `GET /api/health` renvoie `api`, `ollama`, `modeles_manquants`, `sandbox` (exécution réelle de `print(1)` par `execute_python`, résultat mis en cache 60 s).
-- [ ] Erreurs uniformes : `{"code": str, "message": str}`, sans trace ni chemin interne.
-- [ ] Suite complète verte. Commit.
+- [x] `lm_config.py` importe `OLLAMA_BASE_URL` et `OLLAMA_MODEL` depuis `config` ; `solver.py` lit `OLLAMA_SOLVER_MODEL`, défaut `llama3.2:3b`.
+- [x] `GET /api/health` renvoie `api`, `ollama`, `modeles_manquants`, `sandbox` (exécution réelle de `print(1)` par `execute_python`, résultat mis en cache 60 s).
+- [x] Erreurs uniformes : `{"code": str, "message": str}`, sans trace ni chemin interne.
+- [x] Suite complète verte. Commit.
 
 ### Lot 13.2 : comptes, sessions, rôles
 

@@ -74,10 +74,11 @@ Exemple :
 
 ## Résultats de référence
 
-- 985 tests globaux réussis.
+- 985 tests globaux réussis à la fin de l'étape 12.
 - Fin de l'étape 12 : 107,78 secondes (preuve 152).
 - Avant publication sur GitHub : 102,52 secondes (preuve 154).
 - Environnement Docker commun : 75,31 secondes (preuve 155).
+- Socle de l'API, 1016 tests : 101,59 secondes (preuve 156).
 - 6 contenus originaux.
 - 27 variantes candidates.
 - 33 contenus pédagogiques enregistrés.
