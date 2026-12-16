@@ -21,7 +21,11 @@ des contenus pédagogiques à partir de supports de cours.
 12 étapes sur 18 terminées.
 
 Dernière suite globale exécutée :
-985 tests réussis en 107,78 secondes.
+985 tests réussis en 102,52 secondes
+(preuve 154, avant publication sur GitHub).
+
+Résultat reproduit le 16 décembre 2026 dans
+l'environnement Docker commun (preuve 155).
 
 ## Travail déjà réalisé
 

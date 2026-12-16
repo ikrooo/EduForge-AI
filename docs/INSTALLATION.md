@@ -9,10 +9,55 @@
 - Bubblewrap.
 - Node.js et npm pour le futur frontend.
 
+## Installation avec Docker (recommandée)
+
+Environnement identique pour les trois membres du
+groupe, sous Windows, macOS ou Linux.
+
+Prérequis : Git, Docker et Ollama avec les modèles
+`qwen2.5:3b` et `llama3.2:3b`.
+
+Depuis la racine du projet :
+
+```bash
+docker compose build backend
+docker compose run --rm backend python -m pytest tests/ -q
+```
+
+Résultat attendu : 985 tests réussis.
+
+Initialiser la banque SQLite :
+
+```bash
+docker compose run --rm backend python -c "from database.repository import QuestionBank; from database.importer import import_existing_results; print(import_existing_results(QuestionBank()))"
+```
+
+La banque et les fichiers importés sont conservés dans
+deux volumes Docker. `docker compose down` les garde ;
+`docker compose down -v` les efface.
+
+Réglages facultatifs dans `.env` :
+
+- `EDUFORGE_PORT` : port local de l'API (8010 par défaut).
+- `OLLAMA_URL_DOCKER` : adresse d'Ollama vue du conteneur.
+
+Sous Windows et macOS, Ollama est joint automatiquement.
+Sous Linux, Ollama n'écoute que sur 127.0.0.1 par défaut :
+le faire écouter sur l'adresse du pont Docker, par exemple
+`OLLAMA_HOST=172.17.0.1 ollama serve`. Ce cas n'a pas
+encore été testé. Ne pas utiliser 0.0.0.0, qui exposerait
+Ollama au réseau local.
+
+Les sections 1 à 7 décrivent l'installation manuelle.
+
 ## 1. Cloner le dépôt
 
-Cloner le dépôt GitHub privé après acceptation
-de l'invitation du propriétaire.
+Cloner le dépôt GitHub. L'accès en écriture demande
+une invitation de la propriétaire du projet.
+
+Sous Windows, un clone antérieur à l'ajout de
+`.gitattributes` contient des fins de ligne CRLF :
+refaire un clone.
 
 Se placer à la racine du projet.
 
@@ -110,6 +155,10 @@ L'interface React et FastAPI reste à développer.
 Les résultats JSON nécessaires au fonctionnement
 et aux tests sont conservés dans le dépôt.
 
-Les captures et preuves terminales historiques
-sont conservées séparément par la propriétaire
-du projet et pourront être partagées après contrôle.
+Les captures (`captures/`) et les preuves terminales
+historiques (`results/report_logs/`) sont versionnées
+dans le dépôt. Voir docs/GUIDE_PREUVES.md.
+
+Les preuves des étapes 13 à 16 sont placées dans
+`results/etape_13/` à `results/etape_16/`, numérotées
+à partir de 155.

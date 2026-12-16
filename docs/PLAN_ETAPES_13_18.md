@@ -146,14 +146,14 @@ Chaque lot est une branche `feature/<lot>` et une pull request relue par un autr
 **Fichiers :** créer `docker/Dockerfile`, `compose.yaml`, `.gitattributes`, `.github/workflows/tests.yml` ; modifier `requirements.txt`, `requirements-lock.txt`, `HANDOVER.md`, `docs/INSTALLATION.md`, `docs/GUIDE_PREUVES.md`.
 **Produit :** `docker compose run --rm backend python -m pytest tests/ -q`, commande de référence de tous les lots.
 
-- [ ] Créer la branche `feature/13-0-socle`.
-- [ ] `.gitattributes` : `* text=auto eol=lf`, puis `*.png`, `*.pdf`, `*.pptx`, `*.docx` en `binary`. Vérifier que `git status` ne montre aucune preuve modifiée.
-- [ ] `docker/Dockerfile` : base `ubuntu:24.04`, paquets `python3 python3-venv bubblewrap util-linux graphviz`, utilisateur non root existant `ubuntu`, installation de `requirements-lock.txt`.
-- [ ] `compose.yaml` : service `backend`, port `127.0.0.1:8010` par défaut (`EDUFORGE_PORT`), le 8000 étant souvent occupé, trois `security_opt` de la décision 1, `OLLAMA_BASE_URL=http://host.docker.internal:11434`, volumes nommés pour `data/uploads` et `data/database` seulement (`data/dspy` et `data/courses` sont versionnés et ne doivent pas être masqués).
-- [ ] Ajouter `fastapi`, `uvicorn`, `python-multipart`, `argon2-cffi`, `httpx` à `requirements.txt` et les versions exactes au fichier verrouillé.
-- [ ] Workflow GitHub Actions : construire l'image et lancer la suite, après `sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0` sur l'hôte Ubuntu.
-- [ ] Corriger les contradictions du constat 17.
-- [ ] Lancer la suite. Attendu : `985 passed`. Commit.
+- [x] Créer la branche `feature/13-0-socle`.
+- [x] `.gitattributes` : `* text=auto eol=lf`, puis `*.png`, `*.pdf`, `*.pptx`, `*.docx` en `binary`. Vérifier que `git status` ne montre aucune preuve modifiée.
+- [x] `docker/Dockerfile` : base `ubuntu:24.04`, paquets `python3 python3-venv bubblewrap util-linux graphviz`, utilisateur non root existant `ubuntu`, installation de `requirements-lock.txt`.
+- [x] `compose.yaml` : service `backend`, port `127.0.0.1:8010` par défaut (`EDUFORGE_PORT`), le 8000 étant souvent occupé, trois `security_opt` de la décision 1, `OLLAMA_BASE_URL=http://host.docker.internal:11434`, volumes nommés pour `data/uploads` et `data/database` seulement (`data/dspy` et `data/courses` sont versionnés et ne doivent pas être masqués).
+- [x] Ajouter `fastapi`, `uvicorn`, `python-multipart`, `argon2-cffi`, `httpx` à `requirements.txt` et les versions exactes au fichier verrouillé.
+- [x] Workflow GitHub Actions : construire l'image et lancer la suite, après `sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0` sur l'hôte Ubuntu.
+- [x] Corriger les contradictions du constat 17.
+- [x] Lancer la suite. Attendu : `985 passed`. Commit.
 
 ### Lot 13.1 : application, configuration, santé
 

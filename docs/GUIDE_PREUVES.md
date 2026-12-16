@@ -71,7 +71,8 @@ Exemple :
 ## Résultats de référence
 
 - 985 tests globaux réussis.
-- Dernière validation : 102,52 secondes.
+- Fin de l'étape 12 : 107,78 secondes (preuve 152).
+- Avant publication sur GitHub : 102,52 secondes (preuve 154).
 - 6 contenus originaux.
 - 27 variantes candidates.
 - 33 contenus pédagogiques enregistrés.
