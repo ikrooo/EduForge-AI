@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # Ubuntu 24.04 interdit par defaut les espaces de noms non privilegies,
+      # dont Bubblewrap a besoin.
+      - name: Autoriser les espaces de noms utilisateur
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      - name: Construire l'image
+        run: docker compose build backend
+
+      - name: Lancer la suite de tests
+        run: docker compose run --rm backend python -m pytest tests/ -q --tb=short -p no:cacheprovider

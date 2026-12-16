@@ -1,0 +1,3 @@
+# Seul le fichier des dependances entre dans l'image : ni .env, ni supports, ni preuves.
+*
+!requirements-lock.txt
