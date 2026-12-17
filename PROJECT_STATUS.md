@@ -28,7 +28,9 @@
 ## Résultats techniques confirmés
 
 - Tests automatisés : 985/985.
-- Durée de la dernière suite : 107,78 s.
+- Durée à la fin de l'étape 12 : 107,78 s (preuve 152).
+- Durée avant publication sur GitHub : 102,52 s (preuve 154).
+- Durée dans l'environnement Docker commun : 75,31 s (preuve 155).
 - Contenus originaux : 6.
 - QCM originaux : 3.
 - Exercices originaux : 2.

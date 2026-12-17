@@ -2,9 +2,8 @@
 
 ## Objectif
 
-Les preuves documentent les douze premières étapes
-du développement et permettent de rédiger le rapport
-sans reproduire inutilement les expérimentations.
+Les preuves documentent les étapes du développement
+et permettent de rédiger le rapport sans reproduire inutilement les expérimentations.
 
 ## Organisation
 
@@ -19,6 +18,11 @@ Résultats terminaux détaillés au format TXT.
 
 Conserver les preuves des réussites ainsi que les
 échecs significatifs et leurs corrections.
+
+### results/etape_13/ à results/etape_16/
+
+Résultats terminaux des étapes 13 à 16, numérotés
+à partir de 155. Seul `etape_13/` existe à ce jour.
 
 ### results/experiments/
 
@@ -71,7 +75,9 @@ Exemple :
 ## Résultats de référence
 
 - 985 tests globaux réussis.
-- Dernière validation : 102,52 secondes.
+- Fin de l'étape 12 : 107,78 secondes (preuve 152).
+- Avant publication sur GitHub : 102,52 secondes (preuve 154).
+- Environnement Docker commun : 75,31 secondes (preuve 155).
 - 6 contenus originaux.
 - 27 variantes candidates.
 - 33 contenus pédagogiques enregistrés.

@@ -1,6 +1,107 @@
 # Installation et reprise — EduForge AI
 
-## Prérequis
+Deux méthodes : Docker (recommandée, identique pour les
+trois membres du groupe) ou installation manuelle.
+
+## 1. Cloner le dépôt
+
+Cloner le dépôt GitHub. L'accès en écriture demande
+une invitation de la propriétaire du projet.
+
+Sous Windows, un clone antérieur à l'ajout de
+`.gitattributes` contient des fins de ligne CRLF :
+refaire un clone.
+
+Se placer à la racine du projet.
+
+## Installation avec Docker (recommandée)
+
+Prérequis : Git, Docker avec Compose, et Ollama
+installé sur la machine (pas dans le conteneur).
+
+Télécharger les modèles :
+
+```bash
+ollama pull qwen2.5:3b
+ollama pull llama3.2:3b
+```
+
+Sous Linux, lire d'abord « Particularités de Linux ».
+
+Construire l'image, puis lancer les tests :
+
+```bash
+docker compose build backend
+docker compose run --rm backend python -m pytest tests/ -q
+```
+
+Résultat attendu : 985 tests réussis.
+
+Initialiser la banque SQLite :
+
+```bash
+docker compose run --rm backend python -c "from database.repository import QuestionBank; from database.importer import import_existing_results; print(import_existing_results(QuestionBank()))"
+```
+
+La banque et les fichiers importés sont conservés dans
+deux volumes Docker. `docker compose down` les garde ;
+`docker compose down -v` les efface.
+
+Réglages facultatifs dans `.env` :
+
+- `EDUFORGE_PORT` : port local de l'API (8010 par défaut).
+- `OLLAMA_URL_DOCKER` : adresse d'Ollama vue du conteneur.
+
+Vérifié sous Windows avec Docker Desktop. macOS et Linux
+n'ont pas encore été testés par le groupe.
+
+### Particularités de Linux
+
+1. Ubuntu 23.10 et suivants bloquent les espaces de noms
+dont Bubblewrap a besoin. Les autoriser sur la machine hôte :
+
+```bash
+sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+```
+
+Ce réglage affaiblit une protection du système. Il est
+annulé au redémarrage. Sans lui, les tests de sandbox
+échouent avec le statut `isolation_unavailable`.
+
+2. Ollama n'écoute que sur 127.0.0.1, adresse que le
+conteneur ne peut pas joindre. Ouvrir la configuration
+du service avec `sudo systemctl edit ollama.service`
+et ajouter :
+
+```ini
+[Service]
+Environment="OLLAMA_HOST=172.17.0.1:11434"
+```
+
+Puis appliquer :
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart ollama
+```
+
+Ollama ne répond alors plus sur 127.0.0.1 : définir aussi
+`OLLAMA_HOST=172.17.0.1:11434` pour la commande `ollama`.
+Un pare-feu actif (`ufw`) peut bloquer l'accès. Ne pas
+utiliser 0.0.0.0, qui exposerait Ollama au réseau local.
+
+3. Le conteneur utilise l'identifiant 1000. Si `id -u`
+affiche une autre valeur, les tests passent, mais les
+scripts ne peuvent pas enregistrer dans `results/`.
+Autoriser l'écriture :
+
+```bash
+chmod -R o+rwX results
+```
+
+## Installation manuelle (Linux ou WSL2)
+
+Prérequis :
 
 - Linux Ubuntu ou WSL2 sous Windows.
 - Python 3.12.
@@ -8,13 +109,6 @@
 - Ollama.
 - Bubblewrap.
 - Node.js et npm pour le futur frontend.
-
-## 1. Cloner le dépôt
-
-Cloner le dépôt GitHub privé après acceptation
-de l'invitation du propriétaire.
-
-Se placer à la racine du projet.
 
 ## 2. Installer les dépendances système
 
@@ -110,6 +204,10 @@ L'interface React et FastAPI reste à développer.
 Les résultats JSON nécessaires au fonctionnement
 et aux tests sont conservés dans le dépôt.
 
-Les captures et preuves terminales historiques
-sont conservées séparément par la propriétaire
-du projet et pourront être partagées après contrôle.
+Les captures (`captures/`) et les preuves terminales
+historiques (`results/report_logs/`) sont versionnées
+dans le dépôt. Voir docs/GUIDE_PREUVES.md.
+
+Les preuves des étapes 13 à 16 sont placées dans
+`results/etape_13/` à `results/etape_16/`, numérotées
+à partir de 155.

@@ -54,7 +54,8 @@ Thumbs.db
 !/data/courses/cours_test_ia.pptx
 
 /data/referentials/*
-/data/uploads/
+/data/uploads/*
+!/data/uploads/.gitkeep
 /data/student_responses/
 
 # Exports generes (pas le code source)
