@@ -97,6 +97,8 @@ Exemple :
   275,29 secondes (preuve 165).
 - Variantes et assistant après relecture, 1235 tests :
   239,58 secondes (preuve 166).
+- Interface React (route de l'avis du critique), 1236 tests :
+  225,29 secondes (preuve 167).
 - Réponse de /api/health sur le serveur réel, Ollama
   démarré, le 16 décembre 2026 (preuve 157).
 - 6 contenus originaux.

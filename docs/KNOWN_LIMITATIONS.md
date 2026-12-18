@@ -98,6 +98,17 @@
   doit être relue (« validation humaine requise »).
 - La documentation interactive (/docs) reste accessible sans
   connexion : elle ne décrit que les routes, sans données.
+- Les types TypeScript de l'interface (`frontend/src/api.ts`)
+  sont écrits à la main d'après `backend/schemas.py`, pas
+  générés depuis OpenAPI : un champ modifié côté serveur doit
+  l'être aussi dans ce fichier.
+- Les pages Exports et Analytics affichent « Indisponible » :
+  leurs routes arrivent aux étapes 14 et 15.
+- L'interface est servie par le serveur de développement Vite ;
+  aucune configuration de production (fichiers statiques servis
+  par l'API ou un serveur web) n'est fournie.
+- Le paquet JavaScript dépasse 500 ko (Recharts) : il n'est pas
+  découpé par page.
 - Le programme DSPy a été optimisé et mesuré avec
   `qwen2.5:3b`. Si `OLLAMA_MODEL` change, son score
   de test ne s'applique plus.
