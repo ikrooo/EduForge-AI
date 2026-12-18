@@ -472,3 +472,203 @@ def test_decoupage_identique_au_chargement(auteur):
     )
 
     assert chunk_document(document) == chunk_document(load_document(COURS))
+
+
+# --- Robustesse de la file ---
+
+def runner_seul(tmp_path, executeurs):
+
+    from backend.services.jobs import JobRunner
+    from backend.store import Store
+
+    store = Store(tmp_path / "file.db")
+    utilisateur = store.create_user("auteur1", "Auteur", "auteur", "x" * 12)
+
+    return store, utilisateur, JobRunner(store.db_path, executeurs)
+
+
+def pauses_courtes(monkeypatch):
+
+    import backend.services.jobs as jobs
+
+    monkeypatch.setattr(jobs, "PAUSES", (0.01, 0.01, 0.01), raising=False)
+
+
+def test_fin_enregistree_malgre_un_verrou_passager(tmp_path, monkeypatch):
+
+    import sqlite3
+
+    import backend.services.jobs as jobs
+
+    def executeur(tache):
+        raise jobs.EchecTache("analyse_echouee", "Échec.")
+
+    store, utilisateur, runner = runner_seul(tmp_path, {"analyse": executeur})
+    vrai = jobs.ajouter_evenement
+    pannes = []
+
+    def evenement_fragile(connexion, job_id, etape, *args):
+        if etape == "failed" and len(pannes) < 2:
+            pannes.append(etape)
+            raise sqlite3.OperationalError("database is locked")
+        return vrai(connexion, job_id, etape, *args)
+
+    monkeypatch.setattr(jobs, "ajouter_evenement", evenement_fragile)
+    pauses_courtes(monkeypatch)
+
+    job_id = runner.submit("analyse", {}, utilisateur)
+    runner.attendre(30)
+
+    assert len(pannes) == 2
+    assert runner.detail(job_id)["statut"] == "failed"
+
+
+def test_fin_perdue_ne_laisse_pas_la_tache_en_cours(tmp_path, monkeypatch):
+
+    import sqlite3
+
+    import backend.services.jobs as jobs
+    from backend.errors import ErreurAPI
+
+    def executeur(tache):
+        raise jobs.EchecTache("analyse_echouee", "Échec.")
+
+    store, utilisateur, runner = runner_seul(tmp_path, {"analyse": executeur})
+    vrai = jobs.ajouter_evenement
+
+    def evenement_casse(connexion, job_id, etape, *args):
+        if etape == "failed":
+            raise sqlite3.OperationalError("disk I/O error")
+        return vrai(connexion, job_id, etape, *args)
+
+    monkeypatch.setattr(jobs, "ajouter_evenement", evenement_casse)
+    pauses_courtes(monkeypatch)
+
+    job_id = runner.submit("analyse", {}, utilisateur)
+    runner.attendre(30)
+    fin = runner.detail(job_id)
+
+    assert fin["statut"] == "interrupted"
+    assert fin["erreur"]["code"] == "tache_interrompue"
+
+    with pytest.raises(ErreurAPI) as erreur:
+        runner.annuler(job_id)
+
+    assert erreur.value.statut == 409
+
+
+def test_file_reprise_apres_une_erreur_de_base(tmp_path, monkeypatch):
+
+    import sqlite3
+
+    store, utilisateur, runner = runner_seul(
+        tmp_path, {"analyse": lambda tache: {"ok": True}}
+    )
+    vrai = runner.prendre
+    pannes = []
+
+    def prendre_fragile():
+        if not pannes:
+            pannes.append(1)
+            raise sqlite3.OperationalError("database is locked")
+        return vrai()
+
+    monkeypatch.setattr(runner, "prendre", prendre_fragile)
+    pauses_courtes(monkeypatch)
+
+    job_id = runner.submit("analyse", {}, utilisateur)
+    runner.attendre(30)
+
+    assert pannes == [1]
+    assert runner.detail(job_id)["statut"] == "succeeded"
+
+
+def test_second_runner_n_interrompt_pas_une_tache_vivante(tmp_path):
+
+    from backend.services.jobs import JobRunner
+
+    entree, relache = threading.Event(), threading.Event()
+
+    def executeur(tache):
+        entree.set()
+        relache.wait(20)
+        return {}
+
+    store, utilisateur, premier = runner_seul(
+        tmp_path, {"analyse": executeur}
+    )
+    job_id = premier.submit("analyse", {}, utilisateur)
+    assert entree.wait(10)
+
+    second = JobRunner(store.db_path, {"analyse": executeur})
+    pendant = second.detail(job_id)["statut"]
+
+    relache.set()
+    premier.attendre(30)
+
+    assert pendant == "running"
+    assert premier.detail(job_id)["statut"] == "succeeded"
+
+
+def test_une_tache_a_la_fois_entre_deux_runners(tmp_path):
+
+    from backend.services.jobs import JobRunner
+
+    entree, relache = threading.Event(), threading.Event()
+    verrou = threading.Lock()
+    compte = {"actives": 0, "maximum": 0}
+
+    def executeur(tache):
+        with verrou:
+            compte["actives"] += 1
+            compte["maximum"] = max(compte["maximum"], compte["actives"])
+        entree.set()
+        relache.wait(20)
+        with verrou:
+            compte["actives"] -= 1
+        return {}
+
+    store, utilisateur, premier = runner_seul(
+        tmp_path, {"analyse": executeur}
+    )
+    second = JobRunner(store.db_path, {"analyse": executeur})
+
+    a = premier.submit("analyse", {}, utilisateur)
+    assert entree.wait(10)
+    b = second.submit("analyse", {}, utilisateur)
+    second.attendre(5)
+    pendant = second.detail(b)["statut"]
+
+    relache.set()
+    premier.attendre(30)
+    second.attendre(30)
+
+    assert pendant == "queued"
+    assert premier.detail(a)["statut"] == "succeeded"
+    assert premier.detail(b)["statut"] == "succeeded"
+    assert compte["maximum"] == 1
+
+
+def test_runner_mort_interrompu(tmp_path):
+
+    from backend.services.jobs import JobRunner, dossier_presence
+
+    store, utilisateur, premier = runner_seul(
+        tmp_path, {"analyse": lambda tache: {}}
+    )
+    dossier = dossier_presence(store.db_path)
+    dossier.mkdir(exist_ok=True)
+    (dossier / "RUN-mort.lock").write_text("")
+
+    with connect(store.db_path) as connexion:
+        connexion.execute(
+            "INSERT INTO jobs (job_id, kind, user_id, params_json, status, "
+            "created_at, runner_id) VALUES "
+            "('JOB-mort', 'analyse', ?, '{}', 'running', ?, 'RUN-mort')",
+            (utilisateur.user_id, time.time())
+        )
+
+    second = JobRunner(store.db_path, {"analyse": lambda tache: {}})
+
+    assert second.detail("JOB-mort")["statut"] == "interrupted"
+    assert not (dossier / "RUN-mort.lock").exists()

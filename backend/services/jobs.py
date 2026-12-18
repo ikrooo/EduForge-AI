@@ -4,13 +4,29 @@ Une seule tache a la fois, dans un fil a part : Ollama traite une
 requete a la fois et la sandbox est couteuse. Les taches et leurs
 evenements sont en base : une tache en cours lors d'un arret devient
 `interrupted` au demarrage suivant, une tache en attente est reprise.
+
+Chaque runner tient un verrou de fichier tant qu'il vit (`Presence`).
+Une tache `running` dont le runner ne tient plus son verrou est
+orpheline ; celle d'un runner vivant n'est jamais interrompue, et
+aucun runner ne commence une tache tant qu'une autre est en cours,
+meme si plusieurs processus partagent la base.
 """
 
+import errno
 import json
 import logging
+import re
 import secrets
 import threading
 import time
+import weakref
+from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+    import msvcrt
 
 from backend.errors import ErreurAPI
 from database.connection import connect
@@ -20,8 +36,15 @@ FILE_MAX = 20
 PAR_UTILISATEUR = 3
 MESSAGE_MAX = 500
 
+# Pauses entre deux essais d'ecriture en base (verrou passager).
+PAUSES = (0.2, 1.0, 3.0)
+
 MESSAGE_INTERRUPTION = (
     "Tâche interrompue par un arrêt du serveur : relancez-la."
+)
+MESSAGE_PERDUE = (
+    "Tâche interrompue : son résultat n'a pas pu être enregistré. "
+    "Relancez-la."
 )
 MESSAGE_INTERNE = (
     "Erreur interne pendant la tâche. Le détail est dans le journal "
@@ -43,6 +66,108 @@ class EchecTache(Exception):
         super().__init__(message)
         self.code = code
         self.message = message
+
+
+class Occupe(Exception):
+    """Le verrou est tenu par un autre."""
+
+
+VERROU_TENU = {
+    errno.EACCES, errno.EAGAIN, errno.EWOULDBLOCK,
+    getattr(errno, "EDEADLK", errno.EAGAIN)
+}
+
+IDENTIFIANT_RUNNER = re.compile(r"[A-Za-z0-9-]{1,40}")
+
+
+def dossier_presence(db_path):
+    """Dossier des verrous de presence des runners d'une base."""
+
+    chemin = Path(db_path)
+
+    return chemin.with_name(chemin.name + ".taches")
+
+
+def verrouiller(fichier):
+    """Verrou exclusif non bloquant ; Occupe s'il est deja tenu."""
+
+    fichier.seek(0)
+
+    try:
+        if fcntl is not None:
+            fcntl.flock(fichier.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        else:
+            msvcrt.locking(fichier.fileno(), msvcrt.LK_NBLCK, 1)
+    except OSError as erreur:
+        if erreur.errno in VERROU_TENU:
+            raise Occupe() from erreur
+        raise
+
+
+class Presence:
+    """Verrou de fichier tenu tant que le runner vit.
+
+    Le systeme le libere a la mort du processus. Si le systeme de
+    fichiers ne permet pas de verrou, la presence est inactive et tout
+    autre runner est tenu pour mort (comportement d'un seul processus).
+    """
+
+    def __init__(self, db_path, runner_id):
+
+        self.dossier = dossier_presence(db_path)
+        self.actif = False
+
+        try:
+            self.dossier.mkdir(exist_ok=True)
+            fichier = open(self.dossier / f"{runner_id}.lock", "a+")
+        except OSError:
+            journal.warning("Presence des runners indisponible", exc_info=True)
+            return
+
+        weakref.finalize(self, fichier.close)
+
+        try:
+            verrouiller(fichier)
+        except (Occupe, OSError):
+            journal.warning("Verrou de presence impossible", exc_info=True)
+            return
+
+        self.actif = True
+
+    def vivant(self, runner_id):
+
+        if not self.actif or not runner_id:
+            return False
+
+        if not IDENTIFIANT_RUNNER.fullmatch(runner_id):
+            return False
+
+        chemin = self.dossier / f"{runner_id}.lock"
+
+        try:
+            fichier = open(chemin, "r+")
+        except FileNotFoundError:
+            return False
+        except OSError:
+            journal.warning("Presence de %s illisible", runner_id)
+            return False
+
+        with fichier:
+            try:
+                verrouiller(fichier)
+            except Occupe:
+                return True
+            except OSError:
+                journal.warning("Presence de %s illisible", runner_id)
+                return False
+
+        # Verrou obtenu : son proprietaire est mort.
+        try:
+            chemin.unlink()
+        except OSError:
+            pass
+
+        return False
 
 
 def ajouter_evenement(connexion, job_id, etape, message, horodatage):
@@ -161,37 +286,21 @@ class JobRunner:
         self.horloge = horloge
         self.verrou = threading.Lock()
         self.fil = None
+        self.en_cours = None
+        self.runner_id = "RUN-" + secrets.token_hex(8)
+        self.presence = Presence(db_path, self.runner_id)
 
         self.reprendre()
 
     # --- Cycle de vie ---
 
     def reprendre(self):
-        """Au demarrage : une tache restee en cours a ete interrompue."""
-
-        maintenant = self.horloge()
+        """Au demarrage : taches orphelines closes, file reprise."""
 
         with connect(self.db_path) as connexion:
 
             connexion.execute("BEGIN IMMEDIATE")
-
-            en_cours = [
-                ligne["job_id"] for ligne in connexion.execute(
-                    "SELECT job_id FROM jobs WHERE status = 'running'"
-                )
-            ]
-
-            for job_id in en_cours:
-                connexion.execute(
-                    "UPDATE jobs SET status = 'interrupted', "
-                    "finished_at = ?, error_code = 'tache_interrompue', "
-                    "error_message = ? WHERE job_id = ?",
-                    (maintenant, MESSAGE_INTERRUPTION, job_id)
-                )
-                ajouter_evenement(
-                    connexion, job_id, "interruption",
-                    MESSAGE_INTERRUPTION, maintenant
-                )
+            self.nettoyer(connexion, self.horloge())
 
             en_attente = connexion.execute(
                 "SELECT 1 FROM jobs WHERE status = 'queued' LIMIT 1"
@@ -200,6 +309,46 @@ class JobRunner:
         if en_attente:
             with self.verrou:
                 self.demarrer()
+
+    def nettoyer(self, connexion, maintenant):
+        """Clot les taches `running` qu'aucun runner vivant n'execute.
+
+        Dans la transaction de l'appelant. Retourne True si une tache
+        est reellement en cours, ici ou dans un autre processus.
+        """
+
+        vivante = False
+
+        for ligne in connexion.execute(
+            "SELECT job_id, runner_id FROM jobs WHERE status = 'running'"
+        ).fetchall():
+
+            if ligne["runner_id"] == self.runner_id:
+                if ligne["job_id"] == self.en_cours:
+                    vivante = True
+                    continue
+                # Fin non enregistree par ce runner.
+                message = MESSAGE_PERDUE
+
+            elif self.presence.vivant(ligne["runner_id"]):
+                vivante = True
+                continue
+
+            else:
+                message = MESSAGE_INTERRUPTION
+
+            connexion.execute(
+                "UPDATE jobs SET status = 'interrupted', "
+                "finished_at = ?, error_code = 'tache_interrompue', "
+                "error_message = ? WHERE job_id = ?",
+                (maintenant, message, ligne["job_id"])
+            )
+            ajouter_evenement(
+                connexion, ligne["job_id"], "interruption", message,
+                maintenant
+            )
+
+        return vivante
 
     def demarrer(self):
         """Lance le fil de traitement s'il ne tourne pas (sous verrou)."""
@@ -219,17 +368,40 @@ class JobRunner:
 
     def boucle(self):
 
+        erreurs = 0
+
         while True:
 
-            # Prendre la tache suivante et, s'il n'y en a plus,
-            # arreter le fil se font sous le verrou de submit.
-            with self.verrou:
-                ligne = self.prendre()
-                if ligne is None:
-                    self.fil = None
+            try:
+                # Prendre la tache suivante et, s'il n'y en a plus,
+                # arreter le fil se font sous le verrou de submit.
+                with self.verrou:
+                    ligne = self.prendre()
+                    if ligne is None:
+                        self.fil = None
+                        return
+
+            except Exception:
+                # Base verrouillee ou indisponible : nouvel essai, puis
+                # abandon ; le prochain submit relance le fil.
+                self.en_cours = None
+                journal.exception("File des taches illisible")
+
+                if erreurs >= len(PAUSES):
+                    with self.verrou:
+                        self.fil = None
                     return
 
-            self.executer(ligne)
+                time.sleep(PAUSES[erreurs])
+                erreurs += 1
+                continue
+
+            erreurs = 0
+
+            try:
+                self.executer(ligne)
+            finally:
+                self.en_cours = None
 
     def prendre(self):
 
@@ -238,6 +410,11 @@ class JobRunner:
         with connect(self.db_path) as connexion:
 
             connexion.execute("BEGIN IMMEDIATE")
+
+            # Une tache vivante, d'ici ou d'un autre processus : celui
+            # qui l'execute prendra la suivante.
+            if self.nettoyer(connexion, maintenant):
+                return None
 
             ligne = connexion.execute(
                 "SELECT * FROM jobs WHERE status = 'queued' "
@@ -248,14 +425,16 @@ class JobRunner:
                 return None
 
             connexion.execute(
-                "UPDATE jobs SET status = 'running', started_at = ? "
-                "WHERE job_id = ?",
-                (maintenant, ligne["job_id"])
+                "UPDATE jobs SET status = 'running', started_at = ?, "
+                "runner_id = ? WHERE job_id = ?",
+                (maintenant, self.runner_id, ligne["job_id"])
             )
             ajouter_evenement(
                 connexion, ligne["job_id"], "debut", "Tâche commencée.",
                 maintenant
             )
+            # Avant la validation : aucun nettoyage ne la voit orpheline.
+            self.en_cours = ligne["job_id"]
 
         return dict(ligne)
 
@@ -293,23 +472,48 @@ class JobRunner:
             )
 
     def finir(self, job_id, statut, code, message, evenement):
+        """Enregistre la fin, avec quelques essais. Si elle reste
+        impossible, la tache devient orpheline et le nettoyage suivant
+        la clot (`interrupted`)."""
+
+        for essai in range(len(PAUSES) + 1):
+
+            try:
+                self.ecrire_fin(job_id, statut, code, message, evenement)
+                return
+
+            except Exception:
+                if essai == len(PAUSES):
+                    journal.exception(
+                        "Fin de la tache %s non enregistree", job_id
+                    )
+                    return
+
+                journal.warning(
+                    "Fin de la tache %s : nouvel essai", job_id,
+                    exc_info=True
+                )
+                time.sleep(PAUSES[essai])
+
+    def ecrire_fin(self, job_id, statut, code, message, evenement):
 
         maintenant = self.horloge()
 
-        try:
-            with connect(self.db_path) as connexion:
-                connexion.execute("BEGIN IMMEDIATE")
-                connexion.execute(
-                    "UPDATE jobs SET status = ?, error_code = ?, "
-                    "error_message = ?, finished_at = ? "
-                    "WHERE job_id = ? AND status = 'running'",
-                    (statut, code, message, maintenant, job_id)
-                )
+        with connect(self.db_path) as connexion:
+
+            connexion.execute("BEGIN IMMEDIATE")
+
+            curseur = connexion.execute(
+                "UPDATE jobs SET status = ?, error_code = ?, "
+                "error_message = ?, finished_at = ? "
+                "WHERE job_id = ? AND status = 'running'",
+                (statut, code, message, maintenant, job_id)
+            )
+
+            if curseur.rowcount == 1:
                 ajouter_evenement(
                     connexion, job_id, statut, evenement, maintenant
                 )
-        except Exception:
-            journal.exception("Fin de la tache %s non enregistree", job_id)
 
     # --- Operations ---
 
@@ -327,6 +531,7 @@ class JobRunner:
             with connect(self.db_path) as connexion:
 
                 connexion.execute("BEGIN IMMEDIATE")
+                self.nettoyer(connexion, maintenant)
 
                 actives = connexion.execute(
                     "SELECT COUNT(*) FROM jobs "
@@ -379,6 +584,7 @@ class JobRunner:
         with connect(self.db_path) as connexion:
 
             connexion.execute("BEGIN IMMEDIATE")
+            self.nettoyer(connexion, maintenant)
 
             ligne = connexion.execute(
                 "SELECT status FROM jobs WHERE job_id = ?", (job_id,)

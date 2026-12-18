@@ -86,7 +86,8 @@ CREATE TABLE IF NOT EXISTS jobs (
     error_message TEXT,
     created_at REAL NOT NULL,
     started_at REAL,
-    finished_at REAL
+    finished_at REAL,
+    runner_id TEXT
 );
 
 CREATE INDEX IF NOT EXISTS jobs_par_statut ON jobs (status, created_at);
