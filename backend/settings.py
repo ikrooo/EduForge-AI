@@ -24,6 +24,10 @@ class Settings:
     frontend_origin: str
     session_hours: int = 8
     max_upload_mb: int = 20
+    # Vrai derriere HTTPS ; en local, le site est servi en HTTP.
+    cookie_secure: bool = False
+    # Noms d'hote acceptes (en-tete Host) : protege du rebinding DNS.
+    allowed_hosts: tuple[str, ...] = ("localhost", "127.0.0.1", "[::1]")
 
     def __post_init__(self):
 
@@ -42,8 +46,16 @@ def load_settings() -> Settings:
         "EDUFORGE_FRONTEND_ORIGIN", "http://localhost:5173"
     )
 
+    hotes = os.getenv("EDUFORGE_ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]")
+
     return Settings(
         db_path=DATABASE_PATH,
         upload_dir=DATA_DIR / "uploads",
-        frontend_origin=origine.rstrip("/")
+        frontend_origin=origine.rstrip("/"),
+        cookie_secure=os.getenv("EDUFORGE_COOKIE_SECURE", "0").lower()
+        in {"1", "true", "oui", "yes"},
+        allowed_hosts=tuple(
+            hote.strip().lower() for hote in hotes.split(",")
+            if hote.strip()
+        )
     )

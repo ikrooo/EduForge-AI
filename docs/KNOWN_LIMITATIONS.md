@@ -67,6 +67,12 @@
 ## Évaluation
 
 - Les 985 tests ne prouvent pas une exactitude de 95 %.
+- Cinq mots de passe faux en cinq minutes bloquent un compte
+  pendant cinq minutes, même envoyés par un autre que son
+  titulaire. L'API n'écoute que sur la machine locale, ce qui
+  limite ce risque ; aucun déblocage par un administrateur.
+- La documentation interactive (/docs) reste accessible sans
+  connexion : elle ne décrit que les routes, sans données.
 - Le programme DSPy a été optimisé et mesuré avec
   `qwen2.5:3b`. Si `OLLAMA_MODEL` change, son score
   de test ne s'applique plus.
