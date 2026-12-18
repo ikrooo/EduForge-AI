@@ -35,8 +35,8 @@ docker compose build backend
 docker compose run --rm backend python -m pytest tests/ -q
 ```
 
-Résultat attendu : 1037 tests réussis (les 985 du socle
-et 52 pour l'API).
+Résultat attendu : 1235 tests réussis (les 985 du socle
+et 179 pour l'API).
 
 Initialiser la banque SQLite :
 
@@ -65,6 +65,16 @@ ne serait pas transmise depuis le frontend.
 Après une modification du code, relancer l'API avec
 `docker compose restart backend`.
 
+Aucun compte n'existe par défaut. En créer un ; le mot
+de passe, d'au moins 12 caractères, est demandé au clavier :
+
+```bash
+docker compose run --rm backend python -m backend.create_user prof --role enseignant --nom "Mme Prof"
+```
+
+Rôles : `auteur` (importe et génère), `enseignant`
+(valide les contenus) et `admin`.
+
 La banque et les fichiers importés sont conservés dans
 deux volumes Docker. `docker compose down` les garde ;
 `docker compose down -v` les efface.
@@ -78,6 +88,28 @@ Réglages facultatifs dans `.env` :
 
 Vérifié sous Windows avec Docker Desktop. macOS et Linux
 n'ont pas encore été testés par le groupe.
+
+### Interface React
+
+L'interface tourne hors de Docker. Elle demande Node.js 22
+ou plus récent. Depuis le dossier `frontend/` :
+
+```bash
+npm install
+npm run dev
+```
+
+Ouvrir ensuite http://localhost:5173. Le serveur de
+développement relaie `/api` vers l'API (port 8010 par
+défaut) : navigateur et API partagent ainsi la même
+origine. Pour une API sur un autre port :
+`EDUFORGE_API=http://127.0.0.1:8011 npm run dev`.
+
+Autres commandes :
+
+- `npm test` : tests de l'interface (Vitest).
+- `npm run typecheck` : vérification des types.
+- `npm run build` : version de production dans `frontend/dist/`.
 
 ### Particularités de Linux
 
@@ -198,7 +230,7 @@ Résultat de référence :
 
 python -m pytest tests/ -q --tb=short
 
-Résultat attendu : 1037 tests réussis.
+Résultat attendu : 1235 tests réussis.
 
 Les tests de sandbox nécessitent un environnement
 Linux compatible avec Bubblewrap.

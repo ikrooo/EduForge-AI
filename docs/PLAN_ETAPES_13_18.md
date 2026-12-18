@@ -203,8 +203,9 @@ Tables : `users`, `sessions` (empreinte SHA-256 du jeton, expiration), `audit_lo
 | `test_origine_exigee` | `POST` avec `Origin` étrangère : 403 |
 | `test_mot_de_passe_non_stocke` | la base ne contient que `$argon2id$` |
 
-- [ ] Tests, échec constaté, implémentation, tests verts, commit.
-- [ ] Les mots de passe sont saisis au clavier par `python -m backend.create_user` ; aucun compte par défaut.
+- [x] Tests, échec constaté, implémentation, tests verts, commit.
+- [x] Les mots de passe sont saisis au clavier par `python -m backend.create_user` ; aucun compte par défaut.
+- [x] Relecture : tentatives simultanées comptées sous verrou, identifiants tentés gardés en empreinte HMAC, hôte vérifié contre le rebinding DNS (`EDUFORGE_ALLOWED_HOSTS`), cookie `Secure` réglable (`EDUFORGE_COOKIE_SECURE`), base en mode WAL. Preuve 159.
 
 ### Lot 13.3 : import et analyse des supports
 
@@ -227,6 +228,9 @@ Tables : `users`, `sessions` (empreinte SHA-256 du jeton, expiration), `audit_lo
 | `test_pptx_formes_groupees` | texte du groupe extrait |
 | `test_indentation_conservee` | avec `preserve_layout=True`, `"\n    print("` présent ; par défaut, sortie identique à l'actuelle |
 
+- [x] Tests, échec constaté, implémentation, tests verts, commit. Le fichier est envoyé brut dans le corps de `POST /api/documents?nom=…&droits_confirmes=true`, sans formulaire multipart : sa taille est contrôlée pendant la réception.
+- [x] Relecture : erreurs de MuPDF écrites sur la sortie standard (un PDF à une page abîmée renvoyait 500), causes d'échec de l'extraction distinguées, réception asynchrone avec délai de 120 s, document et texte enregistrés en une transaction. Preuve 160.
+
 ### Lot 13.4 : banque, vérification, validation
 
 **Fichiers :** créer `backend/services/bank.py`, `backend/routers/contents.py`, `backend/schemas.py`, `tests/test_api_contents.py`.
@@ -246,6 +250,10 @@ Règle d'approbation, appliquée par le service avant `BankManagement.review` :
 Autres règles : le validateur enregistré est toujours l'utilisateur connecté ; l'API n'expose que le statut SQL ; un doublon renvoie 409 avec l'identifiant existant dans le message ; une variante hérite du rapport de son original sauf si elle a le sien.
 
 Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modification`, `test_relecteur_impose_par_session`, `test_statut_unique_expose`, `test_vue_etudiant_sans_corrige` (clés `correct_answer`, `expected_answer`, `explanation`, `solution_code`, `evidence` absentes de `student_view(item)`).
+
+- [x] Tests, échec constaté, implémentation, tests verts, commit.
+- [x] Variantes : une permutation ou une reformulation exige un original approuvé et hérite de son rapport à jour (approbation forcée si l'original l'a été) ; une reformulation sans équivalence démontrée et une variante numérique, qui n'a pas de rapport possible, exigent une approbation forcée tracée. Le contrôle `check_content` porte aussi sur la variante elle-même.
+- [x] Relecture : approbation des variantes, contrôle et écriture sous un même verrou (une modification concurrente ne passe plus entre les deux), statut de rapport inconnu refusé, deux vérifications à la fois et une seule par contenu, source d'un contenu non modifiable, longueurs et taille des requêtes limitées (1 Mo). Preuve 161.
 
 ### Lot 13.5 : tâches longues et génération
 
@@ -267,6 +275,9 @@ Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modific
 | `test_un_seul_traitement` | deux tâches ne se chevauchent pas |
 | `test_doublon_genere` | la tâche réussit et pointe vers le contenu existant |
 
+- [x] Tests, échec constaté, implémentation, tests verts, commit. Le graphe de génération part de l'analyse déjà enregistrée ; une tâche est suivie par `GET /api/jobs/{id}?apres=<seq>`.
+- [x] Relecture : fin de tâche écrite avec plusieurs essais, puis close en `interrupted` si elle reste impossible ; le fil de la file survit à une erreur passagère de la base ; chaque processus tient un verrou de présence, si bien qu'un second processus sur la même base n'interrompt plus une tâche vivante et n'en commence pas une autre en parallèle. Preuves 163 et 164.
+
 ### Lot 13.6 : variantes et assistant DSPy
 
 **Fichiers :** créer `backend/services/variants.py`, `backend/routers/variants.py`, `tests/test_api_variants.py`.
@@ -275,6 +286,9 @@ Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modific
 - Un original défectueux (rapport `incorrect` ou `ambiguous`, ou anomalie bloquante de `check_content`) ne produit pas de variante : 409. Ce contrôle évite de multiplier une erreur, comme pour `QCM-1dfad8555cb8`. Un original en attente est accepté ; ses variantes restent des brouillons.
 - Les reformulations passent par la file de tâches ; les permutations et variantes numériques sont immédiates.
 - L'interface affiche « équivalence non démontrée » pour toute variante sémantique.
+
+- [x] Tests, échec constaté, implémentation, tests verts, commit. Routes : `POST /api/contents/{id}/variantes`, `GET /api/variantes/modeles`, `POST /api/variantes/numeriques`, `POST /api/assistant/reponse`. La table `jobs` d'une base existante est reconstruite pour admettre les reformulations.
+- [x] Relecture : l'assistant réel renvoie un dictionnaire (chaque réponse donnait 500, masqué par le faux des tests) ; une sortie inexploitable du modèle donne 502 ; une reformulation recontrôle l'original sous verrou avant d'insérer. Preuves 165 et 166.
 
 ### Lot 13.7 : interface React
 
@@ -288,13 +302,15 @@ Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modific
 
 Chaque page gère quatre états : chargement, vide, erreur, données. Une fonction sans backend affiche « Indisponible » et non des données fictives. Le studio montre les étapes du workflow en direct. La fiche d'un contenu montre côte à côte l'énoncé, le passage source, l'avis du critique et le rapport scientifique, avec le bouton de validation réservé aux enseignants.
 
+Réalisé (lot 13.7) : 13.7a, 13.7b et la page Variantes de 13.7c ; Exports et Analytics affichent « Indisponible ». Écart : les types sont écrits à la main d'après `backend/schemas.py` au lieu d'être générés par `openapi-typescript` (voir `docs/KNOWN_LIMITATIONS.md`).
+
 Contrôles : captures à 1440, 768 et 390 px, navigation au clavier, contraste AA (`#F97316` sur blanc n'atteint que 2,8:1, donc jamais pour du texte ; `#EA580C` atteint 3,6:1, réservé aux grands titres ; texte `#0F172A` sur fond orange : 6,4:1), mouvement réduit respecté.
 
 ### Lot 13.8 : validation de l'étape
 
-- [ ] Parcours réel : import, analyse, génération, vérification, rejet, approbation par un compte de test sur une base temporaire.
-- [ ] Suite complète : 985 tests d'origine plus les nouveaux.
-- [ ] `results/etape_13/BILAN_ETAPE_13.md`, preuves numérotées à partir de 155 (`captures/` et `results/report_logs/` partagent la même suite, arrêtée à 154), `PROJECT_STATUS.md` à jour.
+- [x] Parcours réel : import, analyse, génération, vérification, rejet, approbation par un compte de test sur une base temporaire (preuve 168 ; l'approbation a été refusée par le garde-fou, la vérification n'ayant pas conclu, et n'a pas été forcée).
+- [x] Suite complète : 985 tests d'origine plus les nouveaux (1236, preuve 167).
+- [x] `results/etape_13/BILAN_ETAPE_13.md`, preuves numérotées à partir de 155 (`captures/` et `results/report_logs/` partagent la même suite, arrêtée à 154), `PROJECT_STATUS.md` à jour.
 
 ---
 

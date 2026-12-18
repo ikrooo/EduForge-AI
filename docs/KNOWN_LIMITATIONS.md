@@ -67,6 +67,48 @@
 ## Évaluation
 
 - Les 985 tests ne prouvent pas une exactitude de 95 %.
+- Cinq mots de passe faux en cinq minutes bloquent un compte
+  pendant cinq minutes, même envoyés par un autre que son
+  titulaire. L'API n'écoute que sur la machine locale, ce qui
+  limite ce risque ; aucun déblocage par un administrateur.
+- Une variante numérique ou une reformulation dont l'équivalence
+  n'est pas démontrée n'a pas de rapport de vérification propre :
+  son approbation est toujours forcée et tracée.
+- Les vérifications ne sont pas limitées par utilisateur (deux à la
+  fois pour tout le serveur, une seule par contenu).
+- Aucun quota d'import : un utilisateur connecté peut remplir
+  le volume des dépôts avec des fichiers distincts de 20 Mo.
+- Les PDF numérisés (images sans texte) sont refusés :
+  l'OCR n'est pas pris en charge.
+- Une analyse de cours ne s'annule qu'entre deux étapes : celle
+  d'un long support occupe la file jusqu'à sa fin.
+- Relancer l'analyse d'un document remplace ses objectifs : une
+  génération déjà en file vise alors l'objectif de même numéro.
+- Le message d'échec d'un agent (texte de l'erreur, tronqué à
+  300 caractères) est visible de l'auteur de la tâche.
+- L'avis du critique enregistré n'est pas invalidé par une
+  modification du contenu, contrairement au rapport scientifique.
+- L'historique des tâches n'est jamais purgé.
+- Les limites de calcul (deux variantes numériques à la fois) et
+  d'assistant (une question à la fois) valent pour un processus :
+  le serveur est lancé avec un seul processus uvicorn.
+- Deux graines peuvent produire la même permutation d'un QCM : la
+  seconde demande renvoie alors la variante existante.
+- L'assistant pédagogique répond sans vérification : sa réponse
+  doit être relue (« validation humaine requise »).
+- La documentation interactive (/docs) reste accessible sans
+  connexion : elle ne décrit que les routes, sans données.
+- Les types TypeScript de l'interface (`frontend/src/api.ts`)
+  sont écrits à la main d'après `backend/schemas.py`, pas
+  générés depuis OpenAPI : un champ modifié côté serveur doit
+  l'être aussi dans ce fichier.
+- Les pages Exports et Analytics affichent « Indisponible » :
+  leurs routes arrivent aux étapes 14 et 15.
+- L'interface est servie par le serveur de développement Vite ;
+  aucune configuration de production (fichiers statiques servis
+  par l'API ou un serveur web) n'est fournie.
+- Le paquet JavaScript dépasse 500 ko (Recharts) : il n'est pas
+  découpé par page.
 - Le programme DSPy a été optimisé et mesuré avec
   `qwen2.5:3b`. Si `OLLAMA_MODEL` change, son score
   de test ne s'applique plus.

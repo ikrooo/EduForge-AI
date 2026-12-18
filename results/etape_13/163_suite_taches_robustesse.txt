@@ -1,0 +1,260 @@
+........................................................................ [  5%]
+...........................................FFFFF........................ [ 11%]
+........................................................................ [ 17%]
+............................................................F........... [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 95%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+___________________ test_nom_avec_traversee[../../config.py] ___________________
+
+auteur = <starlette.testclient.TestClient object at 0x7261b5432270>
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee_______0')
+nom = '../../config.py'
+
+    @pytest.mark.parametrize("nom", [
+        "../../config.py", "../../cours.pdf", "..\\..\\cours.pdf",
+        "/etc/cours.pdf", "C:\\Windows\\cours.pdf"
+    ])
+    def test_nom_avec_traversee(auteur, tmp_path, nom):
+    
+        r = envoyer(auteur, pdf(TEXTE), nom)
+        dossier = auteur.app.state.settings.upload_dir
+    
+        if nom.endswith(".pdf"):
+            assert r.status_code == 201
+            assert r.json()["nom"] == "cours.pdf"
+        else:
+            assert r.status_code == 415
+    
+        # Rien n'est ecrit hors du dossier des depots.
+        hors_depot = [
+            p for p in tmp_path.rglob("*")
+            if p.is_file() and dossier not in p.parents
+            and p.name not in {"test.db", "test.db-wal", "test.db-shm"}
+        ]
+    
+>       assert hors_depot == []
+E       AssertionError: assert [PosixPath('/...0ca23c.lock')] == []
+E         
+E         Left contains one more item: PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee_______0/test.db.taches/RUN-55f061ab070ca23c.lock')
+E         Use -v to get more diff
+
+tests/test_api_documents.py:219: AssertionError
+___________________ test_nom_avec_traversee[../../cours.pdf] ___________________
+
+auteur = <starlette.testclient.TestClient object at 0x7261b557c4d0>
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee_______1')
+nom = '../../cours.pdf'
+
+    @pytest.mark.parametrize("nom", [
+        "../../config.py", "../../cours.pdf", "..\\..\\cours.pdf",
+        "/etc/cours.pdf", "C:\\Windows\\cours.pdf"
+    ])
+    def test_nom_avec_traversee(auteur, tmp_path, nom):
+    
+        r = envoyer(auteur, pdf(TEXTE), nom)
+        dossier = auteur.app.state.settings.upload_dir
+    
+        if nom.endswith(".pdf"):
+            assert r.status_code == 201
+            assert r.json()["nom"] == "cours.pdf"
+        else:
+            assert r.status_code == 415
+    
+        # Rien n'est ecrit hors du dossier des depots.
+        hors_depot = [
+            p for p in tmp_path.rglob("*")
+            if p.is_file() and dossier not in p.parents
+            and p.name not in {"test.db", "test.db-wal", "test.db-shm"}
+        ]
+    
+>       assert hors_depot == []
+E       AssertionError: assert [PosixPath('/...205475.lock')] == []
+E         
+E         Left contains one more item: PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee_______1/test.db.taches/RUN-e1228e18e1205475.lock')
+E         Use -v to get more diff
+
+tests/test_api_documents.py:219: AssertionError
+__________________ test_nom_avec_traversee[..\\..\\cours.pdf] __________________
+
+auteur = <starlette.testclient.TestClient object at 0x7261b5e85cd0>
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee_______2')
+nom = '..\\..\\cours.pdf'
+
+    @pytest.mark.parametrize("nom", [
+        "../../config.py", "../../cours.pdf", "..\\..\\cours.pdf",
+        "/etc/cours.pdf", "C:\\Windows\\cours.pdf"
+    ])
+    def test_nom_avec_traversee(auteur, tmp_path, nom):
+    
+        r = envoyer(auteur, pdf(TEXTE), nom)
+        dossier = auteur.app.state.settings.upload_dir
+    
+        if nom.endswith(".pdf"):
+            assert r.status_code == 201
+            assert r.json()["nom"] == "cours.pdf"
+        else:
+            assert r.status_code == 415
+    
+        # Rien n'est ecrit hors du dossier des depots.
+        hors_depot = [
+            p for p in tmp_path.rglob("*")
+            if p.is_file() and dossier not in p.parents
+            and p.name not in {"test.db", "test.db-wal", "test.db-shm"}
+        ]
+    
+>       assert hors_depot == []
+E       AssertionError: assert [PosixPath('/...937863.lock')] == []
+E         
+E         Left contains one more item: PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee_______2/test.db.taches/RUN-cd83808065937863.lock')
+E         Use -v to get more diff
+
+tests/test_api_documents.py:219: AssertionError
+___________________ test_nom_avec_traversee[/etc/cours.pdf] ____________________
+
+auteur = <starlette.testclient.TestClient object at 0x7261b55aba40>
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee__etc_c0')
+nom = '/etc/cours.pdf'
+
+    @pytest.mark.parametrize("nom", [
+        "../../config.py", "../../cours.pdf", "..\\..\\cours.pdf",
+        "/etc/cours.pdf", "C:\\Windows\\cours.pdf"
+    ])
+    def test_nom_avec_traversee(auteur, tmp_path, nom):
+    
+        r = envoyer(auteur, pdf(TEXTE), nom)
+        dossier = auteur.app.state.settings.upload_dir
+    
+        if nom.endswith(".pdf"):
+            assert r.status_code == 201
+            assert r.json()["nom"] == "cours.pdf"
+        else:
+            assert r.status_code == 415
+    
+        # Rien n'est ecrit hors du dossier des depots.
+        hors_depot = [
+            p for p in tmp_path.rglob("*")
+            if p.is_file() and dossier not in p.parents
+            and p.name not in {"test.db", "test.db-wal", "test.db-shm"}
+        ]
+    
+>       assert hors_depot == []
+E       AssertionError: assert [PosixPath('/...35edfd.lock')] == []
+E         
+E         Left contains one more item: PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee__etc_c0/test.db.taches/RUN-33f35ce98335edfd.lock')
+E         Use -v to get more diff
+
+tests/test_api_documents.py:219: AssertionError
+_______________ test_nom_avec_traversee[C:\\Windows\\cours.pdf] ________________
+
+auteur = <starlette.testclient.TestClient object at 0x7261b5e919a0>
+tmp_path = PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee_C___Wi0')
+nom = 'C:\\Windows\\cours.pdf'
+
+    @pytest.mark.parametrize("nom", [
+        "../../config.py", "../../cours.pdf", "..\\..\\cours.pdf",
+        "/etc/cours.pdf", "C:\\Windows\\cours.pdf"
+    ])
+    def test_nom_avec_traversee(auteur, tmp_path, nom):
+    
+        r = envoyer(auteur, pdf(TEXTE), nom)
+        dossier = auteur.app.state.settings.upload_dir
+    
+        if nom.endswith(".pdf"):
+            assert r.status_code == 201
+            assert r.json()["nom"] == "cours.pdf"
+        else:
+            assert r.status_code == 415
+    
+        # Rien n'est ecrit hors du dossier des depots.
+        hors_depot = [
+            p for p in tmp_path.rglob("*")
+            if p.is_file() and dossier not in p.parents
+            and p.name not in {"test.db", "test.db-wal", "test.db-shm"}
+        ]
+    
+>       assert hors_depot == []
+E       AssertionError: assert [PosixPath('/...355e17.lock')] == []
+E         
+E         Left contains one more item: PosixPath('/tmp/pytest-of-ubuntu/pytest-0/test_nom_avec_traversee_C___Wi0/test.db.taches/RUN-c74fc70d4b355e17.lock')
+E         Use -v to get more diff
+
+tests/test_api_documents.py:219: AssertionError
+_____________________ test_application_lancee_par_compose ______________________
+
+    def test_application_lancee_par_compose():
+        """compose.yaml demarre uvicorn sur backend.main:application."""
+    
+        assert "uvicorn backend.main:application --factory" in (
+            BASE_DIR / "compose.yaml"
+        ).read_text(encoding="utf-8")
+    
+>       assert executer(
+            "from backend.main import application; "
+            "print('/api/health' in application().openapi()['paths'])"
+        ) == "True"
+
+tests/test_configuration.py:104: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = "from backend.main import application; print('/api/health' in application().openapi()['paths'])"
+variables = {}
+
+    def executer(code, **variables):
+        """Processus separe : aucun effet sur le .env local ni sur la suite."""
+    
+        environnement = {
+            nom: valeur for nom, valeur in os.environ.items()
+            if not nom.startswith(("OLLAMA_", "EDUFORGE_"))
+        }
+        environnement.update(variables)
+    
+        sortie = subprocess.run(
+            [sys.executable, "-c", SANS_ENV_LOCAL + code],
+            capture_output=True,
+            text=True,
+            cwd=BASE_DIR,
+            env=environnement
+        )
+    
+>       assert sortie.returncode == 0, sortie.stderr[-800:]
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 1, in <module>
+E           File "/app/backend/main.py", line 67, in application
+E             return create_app(load_settings())
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/app/backend/main.py", line 32, in create_app
+E             app.state.taches = JobRunner(settings.db_path, {
+E                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/app/backend/services/jobs.py", line 293, in __init__
+E             self.reprendre()
+E           File "/app/backend/services/jobs.py", line 303, in reprendre
+E             self.nettoyer(connexion, self.horloge())
+E           File "/app/backend/services/jobs.py", line 322, in nettoyer
+E             for ligne in connexion.execute(
+E                          ^^^^^^^^^^^^^^^^^^
+E         sqlite3.OperationalError: no such column: runner_id
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/opt/venv/bin/python', '-c', "import dotenv; dotenv.load_dotenv = lambda *a, **k: False; from ...gne in connexion.execute(\n                 ^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: no such column: runner_id\n').returncode
+
+tests/test_configuration.py:32: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_api_documents.py::test_nom_avec_traversee[../../config.py]
+FAILED tests/test_api_documents.py::test_nom_avec_traversee[../../cours.pdf]
+FAILED tests/test_api_documents.py::test_nom_avec_traversee[..\\..\\cours.pdf]
+FAILED tests/test_api_documents.py::test_nom_avec_traversee[/etc/cours.pdf]
+FAILED tests/test_api_documents.py::test_nom_avec_traversee[C:\\Windows\\cours.pdf]
+FAILED tests/test_configuration.py::test_application_lancee_par_compose - Ass...
+6 failed, 1195 passed in 207.38s (0:03:27)

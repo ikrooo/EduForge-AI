@@ -81,6 +81,24 @@ Exemple :
 - Socle de l'API, 1016 tests : 101,59 secondes (preuve 156).
 - Socle de l'API après relecture, 1037 tests :
   94,57 secondes (preuve 158).
+- Comptes, sessions et rôles, 1080 tests :
+  112,31 secondes (preuve 159).
+- Import des supports, 1120 tests :
+  136,11 secondes (preuve 160).
+- Banque, vérification et validation, 1164 tests :
+  167,38 secondes (preuve 161).
+- Tâches longues et génération, 1195 tests avant relecture :
+  199,82 secondes (preuve 162).
+- Tâches longues après relecture, avant migration de la base :
+  6 échecs sur 1201 (preuve 163, conservée).
+- Tâches longues après relecture et migration, 1202 tests :
+  199,47 secondes (preuve 164).
+- Variantes et assistant, 1232 tests avant relecture :
+  275,29 secondes (preuve 165).
+- Variantes et assistant après relecture, 1235 tests :
+  239,58 secondes (preuve 166).
+- Interface React (route de l'avis du critique), 1236 tests :
+  225,29 secondes (preuve 167).
 - Réponse de /api/health sur le serveur réel, Ollama
   démarré, le 16 décembre 2026 (preuve 157).
 - 6 contenus originaux.
