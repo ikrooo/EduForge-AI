@@ -4,6 +4,7 @@ import threading
 
 import pytest
 
+from database.connection import connect
 from database.importer import import_existing_results
 from database.repository import QuestionBank
 from tests.conftest import connecter, creer_compte
@@ -44,6 +45,7 @@ class FauxReformulateur:
     """Reformulations deterministes, sans Ollama."""
 
     erreur = None
+    pendant = None
 
     def __init__(self, *args, **kwargs):
 
@@ -59,6 +61,9 @@ class FauxReformulateur:
         if self.erreur is not None:
             raise self.erreur
 
+        if FauxReformulateur.pendant is not None:
+            FauxReformulateur.pendant()
+
         self.appels += 1
         lettre = "ABCDEFGHIJ"[self.appels - 1]
 
@@ -73,6 +78,7 @@ def reformulateur(monkeypatch):
     import backend.services.variants as service
 
     FauxReformulateur.erreur = None
+    FauxReformulateur.pendant = None
     monkeypatch.setattr(service, "SemanticVariantService", FauxReformulateur)
 
     return FauxReformulateur
@@ -223,6 +229,31 @@ def test_reformulation_ollama_indisponible(
     assert fin["erreur"]["code"] == "ollama_injoignable"
 
 
+@pytest.mark.parametrize("changement", [
+    "UPDATE contents SET status = 'rejected' WHERE content_id = ?",
+    "UPDATE contents SET fingerprint = 'modifie' WHERE content_id = ?"
+])
+def test_original_modifie_pendant_la_reformulation(
+    auteur, reformulateur, changement
+):
+
+    db_path = auteur.app.state.settings.db_path
+
+    def modifier():
+        with connect(db_path) as connexion:
+            connexion.execute(changement, (QCM_SAIN,))
+
+    reformulateur.pendant = modifier
+    avant = len(variantes_de(auteur, QCM_SAIN, "semantic"))
+
+    r = demander(auteur, QCM_SAIN, type="semantic", nombre=1)
+    fin = attendre(auteur, r.json()["job_id"])
+
+    assert fin["statut"] == "failed"
+    assert fin["erreur"]["code"] in {"original_modifie", "original_rejete"}
+    assert len(variantes_de(auteur, QCM_SAIN, "semantic")) == avant
+
+
 def test_reformulation_d_un_original_defectueux(auteur, reformulateur):
 
     r = demander(auteur, QCM_DEFECTUEUX, type="semantic", nombre=1)
@@ -283,7 +314,14 @@ class FauxAssistant:
         if FauxAssistant.erreur is not None:
             raise FauxAssistant.erreur
 
-        return f"Réponse ({domain}) à : {question}"
+        # Forme reelle de PedagogicalQAService.answer.
+        return {
+            "domain": domain,
+            "answer": f"Réponse ({domain}) à : {question}",
+            "optimized": True,
+            "status": "generated",
+            "human_validation_required": True
+        }
 
 
 @pytest.fixture
@@ -320,6 +358,18 @@ def test_assistant(auteur, assistant):
     assert r.json()["reponse"] == (
         "Réponse (python) à : Que fait une boucle for ?"
     )
+    assert r.json()["validation_humaine_requise"] is True
+
+
+def test_assistant_reponse_inexploitable(auteur, assistant):
+
+    assistant.erreur = ValueError("Placeholder non remplace dans la reponse.")
+
+    r = poser(auteur)
+
+    assert r.status_code == 502
+    assert r.json()["code"] == "reponse_invalide"
+    assert "Placeholder" not in r.json()["message"]
 
 
 @pytest.mark.parametrize("corps", [

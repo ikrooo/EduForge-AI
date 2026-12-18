@@ -188,6 +188,7 @@ def executer_reformulation(tache, *, db_path):
     except ErreurAPI as erreur:
         raise EchecTache(erreur.code, erreur.message) from None
 
+    empreinte = ligne["fingerprint"]
     item = banque.item_de(ligne)
     service = SemanticVariantService()
     lignes = []
@@ -224,7 +225,23 @@ def executer_reformulation(tache, *, db_path):
             "code, longueur). Relancez la demande."
         )
 
-    with connect(db_path) as connexion:
+    # Les appels a Ollama durent : l'original est recontrole, sous le
+    # verrou de la modification et de la validation, avant l'insertion.
+    with banque.Verrous(content_id), connect(db_path) as connexion:
+
+        actuelle = bank.get_content(content_id)
+
+        if actuelle is None or actuelle["fingerprint"] != empreinte:
+            raise EchecTache(
+                "original_modifie",
+                "L'original a été modifié pendant la reformulation : "
+                "relancez la demande."
+            )
+
+        try:
+            controler_original(actuelle, bank)
+        except ErreurAPI as erreur:
+            raise EchecTache(erreur.code, erreur.message) from None
 
         connexion.execute("BEGIN IMMEDIATE")
         creees, existantes = inserer(connexion, lignes)
@@ -280,8 +297,8 @@ def creer_numeriques(template_id, nombre, graine, bank):
         journal.exception("Calcul isole en echec")
         raise ErreurAPI(
             503, "calcul_indisponible",
-            "Le calcul isolé a échoué : vérifiez l'isolation "
-            "(Bubblewrap) avec /api/health."
+            "Le calcul isolé (processus limité par prlimit) a échoué. "
+            "Le détail est dans le journal du serveur."
         ) from None
     except (TypeError, ValueError) as erreur:
         raise ErreurAPI(
@@ -317,16 +334,16 @@ def repondre(domaine, passage, question):
     try:
 
         try:
-            return assistant().answer(domaine, passage, question)
+            return assistant().answer(domaine, passage, question)["answer"]
 
-        except ValueError as erreur:
-            if str(erreur).startswith("Reponse"):
-                raise ErreurAPI(
-                    502, "reponse_invalide",
-                    "L'assistant n'a pas produit de réponse exploitable."
-                ) from None
+        except (TypeError, ValueError):
+            # Entrees deja validees par la route : l'erreur vient de la
+            # sortie du modele.
+            journal.warning("Reponse de l'assistant rejetee", exc_info=True)
             raise ErreurAPI(
-                422, "question_invalide", f"Question invalide : {erreur}"
+                502, "reponse_invalide",
+                "L'assistant n'a pas produit de réponse exploitable. "
+                "Reformulez la question ou réessayez."
             ) from None
 
         except ErreurAPI:

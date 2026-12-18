@@ -75,6 +75,7 @@ class ReponseAssistant(BaseModel):
 
     domaine: str
     reponse: str
+    validation_humaine_requise: bool = True
 
 
 def banque(request: Request):
