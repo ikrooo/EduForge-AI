@@ -18,6 +18,14 @@ CREATE TABLE IF NOT EXISTS sessions (
     expires_at REAL NOT NULL
 );
 
+-- Cles propres a l'installation, creees au premier lancement.
+CREATE TABLE IF NOT EXISTS cles (
+    nom TEXT PRIMARY KEY,
+    valeur TEXT NOT NULL
+);
+
+-- Identifiant tente, sous forme d'empreinte HMAC : un mot de passe
+-- saisi par erreur dans le champ identifiant n'est pas conserve.
 CREATE TABLE IF NOT EXISTS login_failures (
     username TEXT NOT NULL,
     at REAL NOT NULL

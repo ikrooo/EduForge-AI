@@ -230,6 +230,29 @@ def test_origine_exigee(client, connexion):
     assert client.get("/api/auth/me").status_code == 200
 
 
+@pytest.mark.parametrize("origine", ["null", "http://localhost:5174"])
+def test_origines_refusees(client, connexion, origine):
+
+    connexion("auteur")
+
+    r = client.post("/api/auth/logout", headers={"Origin": origine})
+
+    assert r.status_code == 403
+
+
+def test_hote_refuse(client):
+    """Rebinding DNS : un site etranger resolu vers 127.0.0.1."""
+
+    for methode in ("GET", "POST"):
+        r = client.request(
+            methode, "/api/auth/login",
+            headers={"Host": "evil.test", "Origin": "http://evil.test"}
+        )
+
+        assert r.status_code == 400
+        assert r.json()["code"] == "hote_refuse"
+
+
 @pytest.mark.parametrize("entetes", [
     {"Origin": ORIGINE},
     {"Origin": "http://testserver"},
@@ -369,3 +392,199 @@ def test_creation_refuse_un_doublon(tmp_path, capsys):
 
     assert code == 1
     assert "existe déjà" in capsys.readouterr().err
+
+
+# --- Relecture du lot 13.2 ---
+
+def test_tentatives_simultanees(client):
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    creer_compte(client, "prof", "enseignant")
+
+    with ThreadPoolExecutor(max_workers=20) as groupe:
+        codes = list(groupe.map(
+            lambda _: connecter(client, "prof", "faux").status_code,
+            range(20)
+        ))
+
+    assert codes.count(401) <= 5
+    assert codes.count(429) >= 15
+
+
+def test_identifiant_inconnu_aussi_limite(client):
+
+    for _ in range(5):
+        assert connecter(client, "personne", "faux").status_code == 401
+
+    assert connecter(client, "personne", "faux").status_code == 429
+
+
+def test_fenetre_de_cinq_minutes(client):
+
+    creer_compte(client, "prof", "enseignant")
+
+    for _ in range(5):
+        connecter(client, "prof", "faux")
+
+    attente = int(connecter(client, "prof").headers["retry-after"])
+    assert 295 <= attente <= 301
+
+    avancer(client, 299)
+    r = connecter(client, "prof")
+
+    assert r.status_code == 429
+    assert 1 <= int(r.headers["retry-after"]) <= 2
+
+
+def test_succes_efface_les_echecs(client):
+
+    creer_compte(client, "prof", "enseignant")
+
+    for _ in range(2):
+        for _ in range(4):
+            connecter(client, "prof", "faux")
+        assert connecter(client, "prof").status_code == 200
+
+
+def test_nouveau_jeton_a_chaque_connexion(client):
+
+    creer_compte(client, "prof", "enseignant")
+    client.cookies.set("eduforge_session", "jeton-de-l-attaquant")
+
+    premier = connecter(client, "prof").cookies["eduforge_session"]
+
+    assert premier != "jeton-de-l-attaquant"
+
+    second = connecter(client, "prof").cookies["eduforge_session"]
+
+    # L'ancienne session ne vaut plus rien.
+    client.cookies.clear()
+    client.cookies.set("eduforge_session", premier)
+
+    assert second != premier
+    assert client.get("/api/auth/me").status_code == 401
+
+
+def test_cookie_efface_a_la_deconnexion(client, connexion):
+
+    connexion("auteur")
+
+    cookie = client.post("/api/auth/logout").headers["set-cookie"]
+
+    assert "Max-Age=0" in cookie
+    assert "Path=/" in cookie
+    assert "HttpOnly" in cookie
+
+
+def test_identifiant_secret_non_stocke(client):
+
+    secret = "Mon-Secret-Passw0rd!"
+
+    connecter(client, secret)
+
+    contenu = lire_base(client)
+
+    assert secret.encode() not in contenu
+    assert secret.lower().encode() not in contenu
+    assert client.app.state.store.audit_entries()[-1]["target"] == (
+        "<inconnu>"
+    )
+
+
+def test_cookie_secure(monkeypatch, client):
+
+    from dataclasses import replace
+
+    from backend.settings import load_settings
+
+    monkeypatch.setenv("EDUFORGE_COOKIE_SECURE", "1")
+    assert load_settings().cookie_secure is True
+
+    monkeypatch.setenv("EDUFORGE_COOKIE_SECURE", "0")
+    assert load_settings().cookie_secure is False
+
+    client.app.state.settings = replace(
+        client.app.state.settings, cookie_secure=True
+    )
+    creer_compte(client, "prof", "enseignant")
+
+    cookie = connecter(client, "prof").headers["set-cookie"]
+    jeton = cookie.split(";")[0].split("=", 1)[1]
+
+    assert "Secure" in cookie
+
+    # Le client de test, en HTTP, ne renverrait pas un cookie Secure.
+    deconnexion = client.post(
+        "/api/auth/logout",
+        headers={"Cookie": f"eduforge_session={jeton}"}
+    )
+
+    assert "Secure" in deconnexion.headers["set-cookie"]
+
+
+def test_compte_inconnu_verifie_quand_meme(client, monkeypatch):
+    """Meme duree de reponse : pas d'indice sur l'existence du compte."""
+
+    import backend.store as store
+
+    appels = []
+    vrai = store.hacheur
+
+    class Compteur:
+
+        def hash(self, *arguments):
+            return vrai.hash(*arguments)
+
+        def verify(self, *arguments):
+            appels.append(1)
+            return vrai.verify(*arguments)
+
+    monkeypatch.setattr(store, "hacheur", Compteur())
+
+    connecter(client, "personne")
+
+    assert appels == [1]
+
+
+def test_journal_wal(client):
+
+    with sqlite3.connect(client.app.state.settings.db_path) as base:
+        mode = base.execute("PRAGMA journal_mode").fetchone()[0]
+
+    assert mode == "wal"
+
+
+def test_saisie_masquee_par_defaut():
+
+    import getpass
+    import inspect
+
+    from backend.create_user import main
+
+    assert inspect.signature(main).parameters["saisir"].default is (
+        getpass.getpass
+    )
+
+
+def test_creation_refuse_mot_de_passe_vide(tmp_path, capsys):
+
+    code = lancer_creation(
+        tmp_path, "prof", "--role", "auteur",
+        saisie=saisies(" " * 12, " " * 12)
+    )
+
+    assert code == 1
+    assert "12 caractères" in capsys.readouterr().err
+
+
+def test_creation_interrompue(tmp_path, capsys):
+
+    def interrompre(invite):
+        raise KeyboardInterrupt
+
+    code = lancer_creation(tmp_path, "prof", "--role", "auteur",
+                           saisie=interrompre)
+
+    assert code == 1
+    assert "Traceback" not in capsys.readouterr().err

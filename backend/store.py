@@ -1,9 +1,11 @@
 """Acces aux tables de l'API : comptes, sessions, journal."""
 
 import hashlib
+import hmac
 import json
 import re
 import secrets
+import sqlite3
 import time
 import uuid
 
@@ -75,9 +77,18 @@ class Store:
         self.db_path = initialize_database(db_path)
 
         with connect(self.db_path) as connexion:
+            # Lectures et ecritures simultanees sans blocage.
+            connexion.execute("PRAGMA journal_mode = WAL")
             connexion.executescript(
                 SCHEMA_API.read_text(encoding="utf-8")
             )
+            connexion.execute(
+                "INSERT OR IGNORE INTO cles VALUES ('tentatives', ?)",
+                (secrets.token_hex(32),)
+            )
+            self.cle_tentatives = bytes.fromhex(connexion.execute(
+                "SELECT valeur FROM cles WHERE nom = 'tentatives'"
+            ).fetchone()[0])
 
     # --- Comptes ---
 
@@ -103,22 +114,20 @@ class Store:
 
         with connect(self.db_path) as connexion:
 
-            if connexion.execute(
-                "SELECT 1 FROM users WHERE username = ?", (username,)
-            ).fetchone():
+            try:
+                connexion.execute(
+                    "INSERT INTO users (user_id, username, "
+                    "display_name, role, password_hash, created_at) "
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    (
+                        user.user_id, user.username, user.display_name,
+                        user.role, hacheur.hash(password), time.time()
+                    )
+                )
+            except sqlite3.IntegrityError:
                 raise CompteExistant(
                     f"Le compte « {username} » existe déjà."
-                )
-
-            connexion.execute(
-                "INSERT INTO users (user_id, username, display_name, "
-                "role, password_hash, created_at) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-                (
-                    user.user_id, user.username, user.display_name,
-                    user.role, hacheur.hash(password), time.time()
-                )
-            )
+                ) from None
 
         self.audit(user.user_id, "compte_cree", user.username, {
             "role": user.role
@@ -132,6 +141,14 @@ class Store:
             return connexion.execute(
                 "SELECT COUNT(*) FROM users"
             ).fetchone()[0]
+
+    def username_exists(self, username):
+
+        with connect(self.db_path) as connexion:
+            return connexion.execute(
+                "SELECT 1 FROM users WHERE username = ?",
+                (normaliser(username),)
+            ).fetchone() is not None
 
     def set_active(self, user_id, active):
 
@@ -206,12 +223,24 @@ class Store:
 
     # --- Tentatives de connexion ---
 
+    def cle(self, username):
+        """Empreinte HMAC de l'identifiant tente, jamais l'identifiant."""
+
+        return hmac.new(
+            self.cle_tentatives, normaliser(username).encode("utf-8"),
+            hashlib.sha256
+        ).hexdigest()
+
     def record_failure(self, username, maintenant):
 
         with connect(self.db_path) as connexion:
             connexion.execute(
+                "DELETE FROM login_failures WHERE at < ?",
+                (maintenant - 24 * 3600,)
+            )
+            connexion.execute(
                 "INSERT INTO login_failures VALUES (?, ?)",
-                (normaliser(username), maintenant)
+                (self.cle(username), maintenant)
             )
 
     def recent_failures(self, username, depuis):
@@ -221,7 +250,7 @@ class Store:
             nombre, premier = connexion.execute(
                 "SELECT COUNT(*), MIN(at) FROM login_failures "
                 "WHERE username = ? AND at > ?",
-                (normaliser(username), depuis)
+                (self.cle(username), depuis)
             ).fetchone()
 
         return nombre, premier
@@ -231,7 +260,7 @@ class Store:
         with connect(self.db_path) as connexion:
             connexion.execute(
                 "DELETE FROM login_failures WHERE username = ?",
-                (normaliser(username),)
+                (self.cle(username),)
             )
 
     # --- Journal ---

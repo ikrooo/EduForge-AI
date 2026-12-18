@@ -29,16 +29,22 @@ def main(arguments=None, saisir=getpass.getpass):
 
     options = lecteur.parse_args(arguments)
 
-    mot_de_passe = saisir("Mot de passe : ")
+    try:
+        mot_de_passe = saisir("Mot de passe : ")
+        confirmation = saisir("Confirmation : ")
+    except (KeyboardInterrupt, EOFError):
+        print("\nCréation annulée.", file=sys.stderr)
+        return 1
 
-    if len(mot_de_passe) < LONGUEUR_MIN:
+    if len(mot_de_passe.strip()) < LONGUEUR_MIN:
         print(
-            f"Refusé : au moins {LONGUEUR_MIN} caractères.",
+            f"Refusé : au moins {LONGUEUR_MIN} caractères "
+            "hors espaces.",
             file=sys.stderr
         )
         return 1
 
-    if saisir("Confirmation : ") != mot_de_passe:
+    if confirmation != mot_de_passe:
         print(
             "Refusé : les deux saisies ne correspondent pas.",
             file=sys.stderr

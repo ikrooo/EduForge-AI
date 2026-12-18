@@ -28,7 +28,8 @@ def create_app(settings: Settings) -> FastAPI:
 
     installer_erreurs(app)
     app.add_middleware(
-        VerificationOrigine, frontend_origin=settings.frontend_origin
+        VerificationOrigine, frontend_origin=settings.frontend_origin,
+        allowed_hosts=settings.allowed_hosts
     )
 
     # Ajoute en dernier : CORS enveloppe aussi les erreurs internes.

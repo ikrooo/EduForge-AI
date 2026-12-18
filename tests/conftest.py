@@ -97,7 +97,8 @@ def creer_client(monkeypatch, tmp_path, url_ollama):
     settings = Settings(
         db_path=tmp_path / "test.db",
         upload_dir=tmp_path / "uploads",
-        frontend_origin="http://localhost:5173"
+        frontend_origin="http://localhost:5173",
+        allowed_hosts=("testserver", "localhost")
     )
 
     return TestClient(
