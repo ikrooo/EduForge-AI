@@ -308,9 +308,9 @@ Contrôles : captures à 1440, 768 et 390 px, navigation au clavier, contraste A
 
 ### Lot 13.8 : validation de l'étape
 
-- [ ] Parcours réel : import, analyse, génération, vérification, rejet, approbation par un compte de test sur une base temporaire.
-- [ ] Suite complète : 985 tests d'origine plus les nouveaux.
-- [ ] `results/etape_13/BILAN_ETAPE_13.md`, preuves numérotées à partir de 155 (`captures/` et `results/report_logs/` partagent la même suite, arrêtée à 154), `PROJECT_STATUS.md` à jour.
+- [x] Parcours réel : import, analyse, génération, vérification, rejet, approbation par un compte de test sur une base temporaire (preuve 168 ; l'approbation a été refusée par le garde-fou, la vérification n'ayant pas conclu, et n'a pas été forcée).
+- [x] Suite complète : 985 tests d'origine plus les nouveaux (1236, preuve 167).
+- [x] `results/etape_13/BILAN_ETAPE_13.md`, preuves numérotées à partir de 155 (`captures/` et `results/report_logs/` partagent la même suite, arrêtée à 154), `PROJECT_STATUS.md` à jour.
 
 ---
 
