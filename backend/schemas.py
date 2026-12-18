@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 StatutSQL = Literal["pending_review", "approved", "rejected", "needs_revision"]
@@ -123,3 +123,69 @@ class ResultatRevue(BaseModel):
     new_status: str
     reviewer: str
     comment: str
+
+
+# --- Taches longues (lot 13.5) ---
+
+class EvenementTache(BaseModel):
+
+    seq: int
+    etape: str
+    message: str
+    horodatage: float
+
+
+class ErreurTache(BaseModel):
+
+    code: str
+    message: str
+
+
+class TacheResume(BaseModel):
+
+    job_id: str
+    type: Literal["analyse", "generation"]
+    statut: Literal[
+        "queued", "running", "succeeded", "failed", "cancelled",
+        "interrupted"
+    ]
+    parametres: dict
+    cree_le: float
+    commence_le: float | None
+    termine_le: float | None
+    resultat: dict | None
+    erreur: ErreurTache | None
+    annulation_demandee: bool
+
+
+class TacheDetail(TacheResume):
+
+    evenements: list[EvenementTache]
+
+
+class DemandeGeneration(BaseModel):
+
+    model_config = ConfigDict(extra="forbid")
+
+    document_id: str = Field(min_length=1, max_length=40)
+    objectif: int = Field(0, ge=0, le=500)
+    type: Literal["qcm", "theorique", "pratique", "fiche_revision"] = "qcm"
+    difficulte: Literal["Facile", "Intermédiaire", "Difficile"] = (
+        "Intermédiaire"
+    )
+    corrections_max: int = Field(2, ge=0, le=3)
+
+
+class Objectif(BaseModel):
+
+    index: int
+    objectif: str
+    concept: str
+    bloom: str
+    source_id: str
+
+
+class ObjectifsDocument(BaseModel):
+
+    document_id: str
+    objectifs: list[Objectif]

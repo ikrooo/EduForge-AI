@@ -48,3 +48,65 @@ CREATE TABLE IF NOT EXISTS document_extractions (
     document_id TEXT PRIMARY KEY REFERENCES documents(document_id),
     sections_json TEXT NOT NULL
 );
+
+-- Analyse d'un support : faite une fois, reprise par chaque generation.
+CREATE TABLE IF NOT EXISTS analyses (
+    document_id TEXT PRIMARY KEY
+        REFERENCES documents(document_id) ON DELETE CASCADE,
+    payload_json TEXT NOT NULL,
+    chunks_json TEXT NOT NULL,
+    created_at REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS objectives (
+    document_id TEXT NOT NULL
+        REFERENCES analyses(document_id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    objective TEXT NOT NULL,
+    concept TEXT NOT NULL,
+    bloom_level TEXT NOT NULL,
+    source_id TEXT NOT NULL,
+    PRIMARY KEY (document_id, position)
+);
+
+-- Taches longues, traitees une a la fois.
+CREATE TABLE IF NOT EXISTS jobs (
+    job_id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL CHECK (kind IN ('analyse', 'generation')),
+    user_id TEXT NOT NULL REFERENCES users(user_id),
+    params_json TEXT NOT NULL,
+    status TEXT NOT NULL CHECK (status IN (
+        'queued', 'running', 'succeeded', 'failed', 'cancelled',
+        'interrupted'
+    )),
+    cancel_requested INTEGER NOT NULL DEFAULT 0
+        CHECK (cancel_requested IN (0, 1)),
+    result_json TEXT,
+    error_code TEXT,
+    error_message TEXT,
+    created_at REAL NOT NULL,
+    started_at REAL,
+    finished_at REAL
+);
+
+CREATE INDEX IF NOT EXISTS jobs_par_statut ON jobs (status, created_at);
+CREATE INDEX IF NOT EXISTS jobs_par_utilisateur ON jobs (user_id, created_at);
+
+CREATE TABLE IF NOT EXISTS job_events (
+    job_id TEXT NOT NULL REFERENCES jobs(job_id) ON DELETE CASCADE,
+    seq INTEGER NOT NULL,
+    at REAL NOT NULL,
+    step TEXT NOT NULL,
+    message TEXT NOT NULL,
+    PRIMARY KEY (job_id, seq)
+);
+
+CREATE TABLE IF NOT EXISTS critic_reviews (
+    review_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    content_id TEXT NOT NULL
+        REFERENCES contents(content_id) ON DELETE CASCADE,
+    job_id TEXT REFERENCES jobs(job_id),
+    decision TEXT NOT NULL,
+    payload_json TEXT NOT NULL,
+    created_at REAL NOT NULL
+);
