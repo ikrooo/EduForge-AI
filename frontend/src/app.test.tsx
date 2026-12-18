@@ -108,10 +108,34 @@ describe("fiche d'un contenu", () => {
 });
 
 describe("fonctions sans backend", () => {
-  it("signale les exports comme indisponibles", async () => {
+  it("signale l'analyse psychométrique comme indisponible", async () => {
     serveur({ "/api/auth/me": auteur, "/api/health": SANTE });
-    afficher("/exports");
+    afficher("/analytics");
     expect(await screen.findByText("Indisponible.")).toBeInTheDocument();
+  });
+});
+
+describe("exports", () => {
+  const banque = {
+    "/api/health": SANTE,
+    "/api/contents": [CONTENU, { ...CONTENU, content_id: "QCM-2", statut: "approved", concept: "Listes" }],
+    "/api/variants": [],
+    "/api/exports": [],
+  };
+
+  it("ne propose que les contenus approuvés", async () => {
+    serveur({ ...banque, "/api/auth/me": enseignant });
+    afficher("/exports");
+    expect(await screen.findByText("Listes")).toBeInTheDocument();
+    expect(screen.queryByText("Boucles")).not.toBeInTheDocument();
+  });
+
+  it("réserve les formats avec corrigés aux enseignants", async () => {
+    serveur({ ...banque, "/api/auth/me": auteur });
+    afficher("/exports");
+    const moodle = await screen.findByRole("option", { name: "Moodle XML (enseignants)" });
+    expect(moodle).toBeDisabled();
+    expect(screen.getByRole("option", { name: "Enseignant : avec corrigés" })).toBeDisabled();
   });
 });
 

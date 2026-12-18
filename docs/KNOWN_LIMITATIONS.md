@@ -102,8 +102,17 @@
   sont écrits à la main d'après `backend/schemas.py`, pas
   générés depuis OpenAPI : un champ modifié côté serveur doit
   l'être aussi dans ce fichier.
-- Les pages Exports et Analytics affichent « Indisponible » :
-  leurs routes arrivent aux étapes 14 et 15.
+- La page Analytics affiche « Indisponible » : sa route arrive
+  à l'étape 15.
+- Exports : l'import réel dans un Moodle n'a pas été testé, ni la
+  compilation des fichiers LaTeX (aucune distribution TeX dans
+  l'environnement Docker, faute de place disque).
+- Exports DOCX : la formule est écrite en OMML sous forme linéaire
+  (`x^2 - 9 = 0`), pas en équation structurée.
+- Exports GIFT : le corrigé des questions ouvertes est omis, GIFT
+  n'ayant pas d'équivalent du champ `graderinfo` de Moodle XML.
+- Un export refuse toute la sélection si un seul élément n'est pas
+  approuvé (sauf en mode brouillon) : il ne l'écarte pas en silence.
 - L'interface est servie par le serveur de développement Vite ;
   aucune configuration de production (fichiers statiques servis
   par l'API ou un serveur web) n'est fournie.
