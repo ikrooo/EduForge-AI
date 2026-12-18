@@ -24,6 +24,8 @@ class Settings:
     frontend_origin: str
     session_hours: int = 8
     max_upload_mb: int = 20
+    # Vrai derriere HTTPS ; en local, le site est servi en HTTP.
+    cookie_secure: bool = False
 
     def __post_init__(self):
 

@@ -3,14 +3,18 @@
 Lancement : uvicorn backend.main:application --factory
 """
 
+import time
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import APP_NAME
 
 from backend.errors import REPONSES_ERREUR, installer_erreurs
-from backend.routers import health
+from backend.routers import auth, health
+from backend.security import VerificationOrigine
 from backend.settings import Settings, load_settings
+from backend.store import Store
 
 
 def create_app(settings: Settings) -> FastAPI:
@@ -19,8 +23,13 @@ def create_app(settings: Settings) -> FastAPI:
 
     app.state.settings = settings
     app.state.sonde_sandbox = health.SondeSandbox()
+    app.state.store = Store(settings.db_path)
+    app.state.horloge = time.time
 
     installer_erreurs(app)
+    app.add_middleware(
+        VerificationOrigine, frontend_origin=settings.frontend_origin
+    )
 
     # Ajoute en dernier : CORS enveloppe aussi les erreurs internes.
     app.add_middleware(
@@ -31,6 +40,7 @@ def create_app(settings: Settings) -> FastAPI:
     )
 
     app.include_router(health.router)
+    app.include_router(auth.router)
 
     return app
 

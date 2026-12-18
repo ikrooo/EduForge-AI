@@ -118,3 +118,35 @@ def client_sans_ollama(monkeypatch, tmp_path, port_ferme):
     return creer_client(
         monkeypatch, tmp_path, f"http://127.0.0.1:{port_ferme}"
     )
+
+
+MOT_DE_PASSE = "correct-cheval-pile-agrafe"
+
+
+def creer_compte(client, username, role, mot_de_passe=MOT_DE_PASSE):
+    """Compte cree directement en base, comme le ferait create_user."""
+
+    return client.app.state.store.create_user(
+        username, f"Compte {username}", role, mot_de_passe
+    )
+
+
+def connecter(client, username, mot_de_passe=MOT_DE_PASSE):
+
+    return client.post("/api/auth/login", json={
+        "username": username, "password": mot_de_passe
+    })
+
+
+@pytest.fixture
+def connexion(client):
+    """Fabrique : client connecte avec le role demande."""
+
+    def fabrique(role="auteur", username=None):
+
+        username = username or f"{role}1"
+        creer_compte(client, username, role)
+        assert connecter(client, username).status_code == 200
+        return client
+
+    return fabrique
