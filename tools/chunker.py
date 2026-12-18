@@ -1,12 +1,20 @@
+import re
+
 from hashlib import sha256
 
 
 def chunk_document(
     document: dict,
     chunk_size: int = 250,
-    overlap: int = 40
+    overlap: int = 40,
+    preserve_layout: bool = False
 ) -> list[dict]:
-    """Decoupe un document en passages avec references."""
+    """Decoupe un document en passages avec references.
+
+    Avec preserve_layout, chaque mot garde l'espacement qui le
+    precede : retours a la ligne et retraits du code restent dans
+    le passage. Le decoupage en mots est le meme.
+    """
 
     if chunk_size <= 0:
         raise ValueError("chunk_size doit etre positif.")
@@ -27,7 +35,10 @@ def chunk_document(
 
     for section in document["sections"]:
 
-        words = section["text"].split()
+        if preserve_layout:
+            words = re.findall(r"\s*\S+", section["text"])
+        else:
+            words = section["text"].split()
 
         start = 0
 
@@ -36,7 +47,10 @@ def chunk_document(
             end = min(start + chunk_size, len(words))
 
             chunk_words = words[start:end]
-            chunk_text = " ".join(chunk_words)
+            if preserve_layout:
+                chunk_text = "".join(chunk_words).strip("\n")
+            else:
+                chunk_text = " ".join(chunk_words)
 
             chunk_id = (
                 f"{document_id}_"

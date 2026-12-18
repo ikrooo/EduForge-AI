@@ -70,6 +70,22 @@ def vers_user(ligne):
     )
 
 
+def vers_document(ligne):
+
+    meta = json.loads(ligne["metadata_json"] or "{}")
+
+    return {
+        "document_id": ligne["document_id"],
+        "nom": ligne["filename"],
+        "format": ligne["format"],
+        "taille_octets": meta.get("taille_octets"),
+        "sections": meta.get("sections"),
+        "mots": meta.get("mots"),
+        "importe_par": meta.get("importe_par"),
+        "importe_le": ligne["created_at"]
+    }
+
+
 class Store:
 
     def __init__(self, db_path):
@@ -262,6 +278,59 @@ class Store:
                 "DELETE FROM login_failures WHERE username = ?",
                 (self.cle(username),)
             )
+
+    # --- Supports importes ---
+
+    def save_extraction(self, document_id, sections):
+
+        with connect(self.db_path) as connexion:
+            connexion.execute(
+                "INSERT OR REPLACE INTO document_extractions "
+                "VALUES (?, ?)",
+                (document_id, json.dumps(sections, ensure_ascii=False))
+            )
+
+    def list_documents(self):
+
+        with connect(self.db_path) as connexion:
+            lignes = connexion.execute(
+                "SELECT * FROM documents "
+                "ORDER BY created_at DESC, document_id"
+            ).fetchall()
+
+        return [vers_document(ligne) for ligne in lignes]
+
+    def get_document(self, document_id, avec_contenu=False):
+
+        with connect(self.db_path) as connexion:
+            ligne = connexion.execute(
+                "SELECT * FROM documents WHERE document_id = ?",
+                (document_id,)
+            ).fetchone()
+            extraction = connexion.execute(
+                "SELECT sections_json FROM document_extractions "
+                "WHERE document_id = ?",
+                (document_id,)
+            ).fetchone()
+
+        if ligne is None:
+            return None
+
+        document = vers_document(ligne)
+
+        if avec_contenu:
+            document["contenu"] = [
+                {
+                    "type": section["type"],
+                    "numero": section["number"],
+                    "texte": section["text"]
+                }
+                for section in json.loads(
+                    extraction[0] if extraction else "[]"
+                )
+            ]
+
+        return document
 
     # --- Journal ---
 

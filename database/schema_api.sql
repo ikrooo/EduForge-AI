@@ -42,3 +42,9 @@ CREATE TABLE IF NOT EXISTS audit_log (
     target TEXT,
     details_json TEXT NOT NULL DEFAULT '{}'
 );
+
+-- Texte extrait d'un support importe, par section (page ou diapositive).
+CREATE TABLE IF NOT EXISTS document_extractions (
+    document_id TEXT PRIMARY KEY REFERENCES documents(document_id),
+    sections_json TEXT NOT NULL
+);
