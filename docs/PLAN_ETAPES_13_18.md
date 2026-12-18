@@ -251,6 +251,10 @@ Autres règles : le validateur enregistré est toujours l'utilisateur connecté 
 
 Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modification`, `test_relecteur_impose_par_session`, `test_statut_unique_expose`, `test_vue_etudiant_sans_corrige` (clés `correct_answer`, `expected_answer`, `explanation`, `solution_code`, `evidence` absentes de `student_view(item)`).
 
+- [x] Tests, échec constaté, implémentation, tests verts, commit.
+- [x] Variantes : une permutation ou une reformulation exige un original approuvé et hérite de son rapport à jour (approbation forcée si l'original l'a été) ; une reformulation sans équivalence démontrée et une variante numérique, qui n'a pas de rapport possible, exigent une approbation forcée tracée. Le contrôle `check_content` porte aussi sur la variante elle-même.
+- [x] Relecture : approbation des variantes, contrôle et écriture sous un même verrou (une modification concurrente ne passe plus entre les deux), statut de rapport inconnu refusé, deux vérifications à la fois et une seule par contenu, source d'un contenu non modifiable, longueurs et taille des requêtes limitées (1 Mo). Preuve 161.
+
 ### Lot 13.5 : tâches longues et génération
 
 **Fichiers :** créer `backend/services/jobs.py`, `backend/services/generation.py`, `backend/routers/jobs.py`, `workflows/generation_graph.py`, `tests/test_api_jobs.py`, `tests/test_generation_graph.py`.

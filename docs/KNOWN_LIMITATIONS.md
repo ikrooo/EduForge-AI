@@ -71,6 +71,11 @@
   pendant cinq minutes, même envoyés par un autre que son
   titulaire. L'API n'écoute que sur la machine locale, ce qui
   limite ce risque ; aucun déblocage par un administrateur.
+- Une variante numérique ou une reformulation dont l'équivalence
+  n'est pas démontrée n'a pas de rapport de vérification propre :
+  son approbation est toujours forcée et tracée.
+- Les vérifications ne sont pas limitées par utilisateur (deux à la
+  fois pour tout le serveur, une seule par contenu).
 - Aucun quota d'import : un utilisateur connecté peut remplir
   le volume des dépôts avec des fichiers distincts de 20 Mo.
 - Les PDF numérisés (images sans texte) sont refusés :
