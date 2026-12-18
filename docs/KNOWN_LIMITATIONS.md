@@ -89,6 +89,13 @@
 - L'avis du critique enregistré n'est pas invalidé par une
   modification du contenu, contrairement au rapport scientifique.
 - L'historique des tâches n'est jamais purgé.
+- Les limites de calcul (deux variantes numériques à la fois) et
+  d'assistant (une question à la fois) valent pour un processus :
+  le serveur est lancé avec un seul processus uvicorn.
+- Deux graines peuvent produire la même permutation d'un QCM : la
+  seconde demande renvoie alors la variante existante.
+- L'assistant pédagogique répond sans vérification : sa réponse
+  doit être relue (« validation humaine requise »).
 - La documentation interactive (/docs) reste accessible sans
   connexion : elle ne décrit que les routes, sans données.
 - Le programme DSPy a été optimisé et mesuré avec

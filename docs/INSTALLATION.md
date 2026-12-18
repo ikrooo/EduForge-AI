@@ -35,7 +35,7 @@ docker compose build backend
 docker compose run --rm backend python -m pytest tests/ -q
 ```
 
-Résultat attendu : 1202 tests réussis (les 985 du socle
+Résultat attendu : 1235 tests réussis (les 985 du socle
 et 179 pour l'API).
 
 Initialiser la banque SQLite :
@@ -208,7 +208,7 @@ Résultat de référence :
 
 python -m pytest tests/ -q --tb=short
 
-Résultat attendu : 1202 tests réussis.
+Résultat attendu : 1235 tests réussis.
 
 Les tests de sandbox nécessitent un environnement
 Linux compatible avec Bubblewrap.

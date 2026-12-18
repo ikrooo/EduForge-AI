@@ -13,9 +13,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import APP_NAME
 
 from backend.errors import REPONSES_ERREUR, installer_erreurs
-from backend.routers import auth, contents, documents, health, jobs
+from backend.routers import (
+    auth, contents, documents, health, jobs, variants
+)
 from backend.security import LimiteCorps, VerificationOrigine
 from backend.services import generation
+from backend.services import variants as service_variantes
 from backend.services.jobs import JobRunner
 from backend.settings import Settings, load_settings
 from backend.store import Store
@@ -35,6 +38,10 @@ def create_app(settings: Settings) -> FastAPI:
         ),
         "generation": partial(
             generation.executer_generation, db_path=settings.db_path
+        ),
+        "reformulation": partial(
+            service_variantes.executer_reformulation,
+            db_path=settings.db_path
         )
     })
 
@@ -58,6 +65,7 @@ def create_app(settings: Settings) -> FastAPI:
     app.include_router(documents.router)
     app.include_router(contents.router)
     app.include_router(jobs.router)
+    app.include_router(variants.router)
 
     return app
 

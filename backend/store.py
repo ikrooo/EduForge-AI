@@ -87,14 +87,48 @@ def vers_document(ligne):
 
 
 def migrer(connexion):
-    """Colonnes ajoutees apres la creation d'une base existante."""
+    """Met la table jobs d'une base existante au schema courant.
 
-    colonnes = {
+    SQLite ne modifie pas une contrainte CHECK en place : la table est
+    reconstruite (colonnes communes copiees) si une colonne manque ou
+    si un type de tache recent n'est pas admis.
+    """
+
+    actuel = connexion.execute(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' "
+        "AND name = 'jobs'"
+    ).fetchone()[0]
+    colonnes = [
         ligne[1] for ligne in connexion.execute("PRAGMA table_info(jobs)")
-    }
+    ]
 
-    if "runner_id" not in colonnes:
-        connexion.execute("ALTER TABLE jobs ADD COLUMN runner_id TEXT")
+    if "'reformulation'" in actuel and "runner_id" in colonnes:
+        return
+
+    schema = SCHEMA_API.read_text(encoding="utf-8")
+    debut = schema.index("CREATE TABLE IF NOT EXISTS jobs (")
+    creation = schema[debut:schema.index(");", debut) + 2].replace(
+        "CREATE TABLE IF NOT EXISTS jobs (", "CREATE TABLE jobs_migration ("
+    )
+    communes = ", ".join(c for c in colonnes if c in creation)
+
+    connexion.commit()
+    connexion.execute("PRAGMA foreign_keys = OFF")
+    try:
+        connexion.execute("BEGIN IMMEDIATE")
+        connexion.execute(creation)
+        connexion.execute(
+            f"INSERT INTO jobs_migration ({communes}) "
+            f"SELECT {communes} FROM jobs"
+        )
+        connexion.execute("DROP TABLE jobs")
+        connexion.execute("ALTER TABLE jobs_migration RENAME TO jobs")
+        connexion.commit()
+    finally:
+        connexion.execute("PRAGMA foreign_keys = ON")
+
+    # Index supprimes avec l'ancienne table.
+    connexion.executescript(schema)
 
 
 class Store:
