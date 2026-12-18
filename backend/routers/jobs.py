@@ -13,6 +13,7 @@ from backend.security import current_user
 from backend.services import generation
 from backend.services.jobs import introuvable
 from backend.store import User
+from database.repository import QuestionBank
 
 
 router = APIRouter(prefix="/api", tags=["taches"])
@@ -108,6 +109,20 @@ def generer(
     )
 
     return file(request).detail(job_id)
+
+
+@router.get("/contents/{content_id}/critiques")
+def avis_du_critique(
+    content_id: str, request: Request, user: User = Depends(current_user)
+):
+    """Avis du critique enregistres a la generation."""
+
+    db_path = request.app.state.settings.db_path
+
+    if QuestionBank(db_path).get_content(content_id) is None:
+        raise ErreurAPI(404, "contenu_introuvable", "Contenu introuvable.")
+
+    return generation.critiques(db_path, content_id)
 
 
 @router.get("/jobs", response_model=list[TacheResume])

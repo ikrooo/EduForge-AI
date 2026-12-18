@@ -691,3 +691,16 @@ def test_base_anterieure_migree(tmp_path):
         colonnes = {c[1] for c in brute.execute("PRAGMA table_info(jobs)")}
 
     assert "runner_id" in colonnes
+
+
+def test_avis_du_critique_par_l_api(mocked_agents, auteur):
+
+    fin = attendre(auteur, generer(auteur, importer(auteur)))
+    content_id = fin["resultat"]["content_id"]
+
+    r = auteur.get(f"/api/contents/{content_id}/critiques")
+
+    assert r.status_code == 200
+    assert len(r.json()) == 1
+    assert r.json()[0]["decision"]
+    assert auteur.get("/api/contents/QCM-absent/critiques").status_code == 404
