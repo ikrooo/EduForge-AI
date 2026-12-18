@@ -144,7 +144,7 @@ class ErreurTache(BaseModel):
 class TacheResume(BaseModel):
 
     job_id: str
-    type: Literal["analyse", "generation"]
+    type: Literal["analyse", "generation", "reformulation"]
     statut: Literal[
         "queued", "running", "succeeded", "failed", "cancelled",
         "interrupted"

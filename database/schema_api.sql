@@ -72,7 +72,9 @@ CREATE TABLE IF NOT EXISTS objectives (
 -- Taches longues, traitees une a la fois.
 CREATE TABLE IF NOT EXISTS jobs (
     job_id TEXT PRIMARY KEY,
-    kind TEXT NOT NULL CHECK (kind IN ('analyse', 'generation')),
+    kind TEXT NOT NULL CHECK (
+        kind IN ('analyse', 'generation', 'reformulation')
+    ),
     user_id TEXT NOT NULL REFERENCES users(user_id),
     params_json TEXT NOT NULL,
     status TEXT NOT NULL CHECK (status IN (
