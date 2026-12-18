@@ -302,6 +302,8 @@ Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modific
 
 Chaque page gère quatre états : chargement, vide, erreur, données. Une fonction sans backend affiche « Indisponible » et non des données fictives. Le studio montre les étapes du workflow en direct. La fiche d'un contenu montre côte à côte l'énoncé, le passage source, l'avis du critique et le rapport scientifique, avec le bouton de validation réservé aux enseignants.
 
+Réalisé (lot 13.7) : 13.7a, 13.7b et la page Variantes de 13.7c ; Exports et Analytics affichent « Indisponible ». Écart : les types sont écrits à la main d'après `backend/schemas.py` au lieu d'être générés par `openapi-typescript` (voir `docs/KNOWN_LIMITATIONS.md`).
+
 Contrôles : captures à 1440, 768 et 390 px, navigation au clavier, contraste AA (`#F97316` sur blanc n'atteint que 2,8:1, donc jamais pour du texte ; `#EA580C` atteint 3,6:1, réservé aux grands titres ; texte `#0F172A` sur fond orange : 6,4:1), mouvement réduit respecté.
 
 ### Lot 13.8 : validation de l'étape

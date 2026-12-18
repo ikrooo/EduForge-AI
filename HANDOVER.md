@@ -21,9 +21,11 @@ des contenus pédagogiques à partir de supports de cours.
 12 étapes sur 18 terminées.
 
 Dernière suite globale exécutée :
-1235 tests réussis en 239,58 secondes, le 18 décembre 2026,
-dans l'environnement Docker commun (preuve 166) :
-les 985 du socle et 250 pour l'API (lots 13.1 à 13.6).
+1236 tests réussis en 225,29 secondes, le 18 décembre 2026,
+dans l'environnement Docker commun (preuve 167) :
+les 985 du socle et 251 pour l'API (lots 13.1 à 13.7).
+L'interface React (lot 13.7) a ses propres tests :
+8 réussis avec `npm test` dans `frontend/`.
 
 Suites précédentes, 985 tests :
 

@@ -89,6 +89,28 @@ Réglages facultatifs dans `.env` :
 Vérifié sous Windows avec Docker Desktop. macOS et Linux
 n'ont pas encore été testés par le groupe.
 
+### Interface React
+
+L'interface tourne hors de Docker. Elle demande Node.js 22
+ou plus récent. Depuis le dossier `frontend/` :
+
+```bash
+npm install
+npm run dev
+```
+
+Ouvrir ensuite http://localhost:5173. Le serveur de
+développement relaie `/api` vers l'API (port 8010 par
+défaut) : navigateur et API partagent ainsi la même
+origine. Pour une API sur un autre port :
+`EDUFORGE_API=http://127.0.0.1:8011 npm run dev`.
+
+Autres commandes :
+
+- `npm test` : tests de l'interface (Vitest).
+- `npm run typecheck` : vérification des types.
+- `npm run build` : version de production dans `frontend/dist/`.
+
 ### Particularités de Linux
 
 1. Ubuntu 23.10 et suivants bloquent les espaces de noms
