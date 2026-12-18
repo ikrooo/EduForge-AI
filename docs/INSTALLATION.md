@@ -35,8 +35,8 @@ docker compose build backend
 docker compose run --rm backend python -m pytest tests/ -q
 ```
 
-Résultat attendu : 1037 tests réussis (les 985 du socle
-et 52 pour l'API).
+Résultat attendu : 1080 tests réussis (les 985 du socle
+et 95 pour l'API).
 
 Initialiser la banque SQLite :
 
@@ -64,6 +64,16 @@ ne serait pas transmise depuis le frontend.
 
 Après une modification du code, relancer l'API avec
 `docker compose restart backend`.
+
+Aucun compte n'existe par défaut. En créer un ; le mot
+de passe, d'au moins 12 caractères, est demandé au clavier :
+
+```bash
+docker compose run --rm backend python -m backend.create_user prof --role enseignant --nom "Mme Prof"
+```
+
+Rôles : `auteur` (importe et génère), `enseignant`
+(valide les contenus) et `admin`.
 
 La banque et les fichiers importés sont conservés dans
 deux volumes Docker. `docker compose down` les garde ;
@@ -198,7 +208,7 @@ Résultat de référence :
 
 python -m pytest tests/ -q --tb=short
 
-Résultat attendu : 1037 tests réussis.
+Résultat attendu : 1080 tests réussis.
 
 Les tests de sandbox nécessitent un environnement
 Linux compatible avec Bubblewrap.

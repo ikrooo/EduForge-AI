@@ -81,6 +81,8 @@ Exemple :
 - Socle de l'API, 1016 tests : 101,59 secondes (preuve 156).
 - Socle de l'API après relecture, 1037 tests :
   94,57 secondes (preuve 158).
+- Comptes, sessions et rôles, 1080 tests :
+  112,31 secondes (preuve 159).
 - Réponse de /api/health sur le serveur réel, Ollama
   démarré, le 16 décembre 2026 (preuve 157).
 - 6 contenus originaux.

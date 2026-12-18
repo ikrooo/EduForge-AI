@@ -203,8 +203,9 @@ Tables : `users`, `sessions` (empreinte SHA-256 du jeton, expiration), `audit_lo
 | `test_origine_exigee` | `POST` avec `Origin` étrangère : 403 |
 | `test_mot_de_passe_non_stocke` | la base ne contient que `$argon2id$` |
 
-- [ ] Tests, échec constaté, implémentation, tests verts, commit.
-- [ ] Les mots de passe sont saisis au clavier par `python -m backend.create_user` ; aucun compte par défaut.
+- [x] Tests, échec constaté, implémentation, tests verts, commit.
+- [x] Les mots de passe sont saisis au clavier par `python -m backend.create_user` ; aucun compte par défaut.
+- [x] Relecture : tentatives simultanées comptées sous verrou, identifiants tentés gardés en empreinte HMAC, hôte vérifié contre le rebinding DNS (`EDUFORGE_ALLOWED_HOSTS`), cookie `Secure` réglable (`EDUFORGE_COOKIE_SECURE`), base en mode WAL. Preuve 159.
 
 ### Lot 13.3 : import et analyse des supports
 
