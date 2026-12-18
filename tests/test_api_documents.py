@@ -13,6 +13,7 @@ from pptx import Presentation
 from pptx.util import Inches
 
 from config import COURSES_DIR
+from database.repository import QuestionBank
 from tools.chunker import chunk_document
 from tools.document_loader import load_document
 
@@ -297,11 +298,18 @@ def test_droits_non_confirmes(auteur):
     assert fichiers_deposes(auteur) == []
 
 
-def test_meme_fichier_deux_fois(auteur):
+def test_meme_fichier_deux_fois(auteur, monkeypatch):
+
+    import backend.services.extraction as extraction
 
     contenu = pdf(TEXTE)
 
     premier = envoyer(auteur, contenu, "a.pdf")
+
+    def interdit(*args, **kwargs):
+        raise AssertionError("deja importe : pas de nouvelle extraction")
+
+    monkeypatch.setattr(extraction, "extraire", interdit)
     second = envoyer(auteur, contenu, "b.pdf")
 
     assert premier.status_code == 201
@@ -393,3 +401,138 @@ def test_sortie_par_defaut_inchangee(nom):
     assert (
         empreinte(document), empreinte(chunk_document(document))
     ) == EMPREINTES_ACTUELLES[nom]
+
+
+# --- Relecture du lot 13.3 ---
+
+def pdf_endommage():
+    """Page 1 au flux compresse illisible, page 2 normale."""
+
+    document = pymupdf.open()
+    document.new_page().insert_text((72, 72), "Page abimee")
+    document.new_page().insert_text((72, 72), TEXTE)
+
+    xref = document[0].get_contents()[0]
+    document.update_stream(xref, b"pas du zlib" * 8, compress=False)
+    document.xref_set_key(xref, "Filter", "/FlateDecode")
+
+    tampon = io.BytesIO()
+    document.save(tampon)
+
+    return tampon.getvalue()
+
+
+def test_pdf_avec_un_flux_endommage(auteur):
+    """MuPDF ecrit ses erreurs sur la sortie : le resultat doit rester lisible."""
+
+    r = envoyer(auteur, pdf_endommage())
+
+    assert r.status_code == 201, r.text
+
+    detail = auteur.get(f"/api/documents/{r.json()['document_id']}")
+
+    assert TEXTE in str(detail.json()["contenu"])
+
+
+@pytest.mark.parametrize("code, statut, erreur", [
+    ("import sys; sys.stderr.write('boom'); sys.exit(3)",
+     422, "fichier_illisible"),
+    ("raise MemoryError", 413, "document_trop_volumineux"),
+    ("print('pas du JSON')", 422, "fichier_illisible"),
+    ("import sys; sys.stderr.write('prlimit: echec'); sys.exit(1)",
+     503, "isolation_indisponible"),
+])
+def test_echec_du_processus_d_extraction(
+    auteur, monkeypatch, code, statut, erreur
+):
+
+    import sys
+
+    import backend.services.extraction as extraction
+
+    monkeypatch.setattr(extraction, "PROGRAMME", [sys.executable, "-c", code])
+
+    r = envoyer(auteur, pdf(TEXTE))
+
+    assert r.status_code == statut
+    assert r.json()["code"] == erreur
+    assert fichiers_deposes(auteur) == []
+
+
+def test_document_sans_texte_enregistre_reextrait(auteur):
+    """Document present sans son texte (import interrompu) : repris."""
+
+    contenu = pdf(TEXTE)
+    document_id = "DOC-" + hashlib.sha256(contenu).hexdigest()[:16]
+
+    QuestionBank(auteur.app.state.settings.db_path).add_document(
+        document_id, "ancien.pdf", "pdf"
+    )
+
+    r = envoyer(auteur, contenu)
+
+    assert r.status_code == 201
+    assert auteur.get(
+        f"/api/documents/{document_id}"
+    ).json()["contenu"][0]["texte"] == TEXTE
+
+
+def test_echec_d_enregistrement_ne_laisse_rien(auteur, monkeypatch):
+
+    from backend.store import Store
+
+    def panne(*args, **kwargs):
+        raise RuntimeError("panne simulee")
+
+    monkeypatch.setattr(Store, "enregistrer_document", panne)
+
+    r = envoyer(auteur, pdf(TEXTE))
+
+    assert r.status_code == 500
+    assert fichiers_deposes(auteur) == []
+    assert auteur.get("/api/documents").json() == []
+
+
+def test_envoi_trop_lent(tmp_path):
+
+    import anyio
+
+    from backend.errors import ErreurAPI
+    from backend.services.extraction import recevoir_async
+
+    async def flux_lent():
+        yield b"%PDF-1.7"
+        await anyio.sleep(1)
+        yield b"suite"
+
+    async def essai():
+        with pytest.raises(ErreurAPI) as erreur:
+            await recevoir_async(
+                flux_lent(), tmp_path, ".pdf", 1024, delai=0.1
+            )
+        return erreur.value
+
+    erreur = anyio.run(essai)
+
+    assert erreur.statut == 408
+    assert erreur.code == "envoi_trop_lent"
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_import_asynchrone():
+    """Un envoi lent n'occupe pas un des fils d'execution de l'API."""
+
+    import inspect
+
+    from backend.routers.documents import importer
+
+    assert inspect.iscoroutinefunction(importer)
+
+
+def test_nom_tres_long(auteur):
+
+    r = envoyer(auteur, pdf(TEXTE), "a" * 300 + ".pdf")
+
+    assert r.status_code == 201
+    assert r.json()["nom"].endswith(".pdf")
+    assert len(r.json()["nom"]) <= 200

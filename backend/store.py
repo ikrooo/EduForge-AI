@@ -300,7 +300,51 @@ class Store:
 
         return [vers_document(ligne) for ligne in lignes]
 
-    def get_document(self, document_id, avec_contenu=False):
+    def enregistrer_document(
+        self, document_id, nom, format, metadonnees, sections, user_id
+    ):
+        """Document, texte et journal en une seule transaction.
+
+        Retourne faux si le document existait deja avec son texte.
+        """
+
+        with connect(self.db_path) as connexion:
+
+            connexion.execute("BEGIN IMMEDIATE")
+
+            if connexion.execute(
+                "SELECT 1 FROM document_extractions WHERE document_id = ?",
+                (document_id,)
+            ).fetchone():
+                return False
+
+            connexion.execute(
+                "INSERT OR IGNORE INTO documents "
+                "(document_id, filename, format, metadata_json) "
+                "VALUES (?, ?, ?, ?)",
+                (
+                    document_id, nom, format,
+                    json.dumps(metadonnees, ensure_ascii=False)
+                )
+            )
+            connexion.execute(
+                "INSERT INTO document_extractions VALUES (?, ?)",
+                (document_id, json.dumps(sections, ensure_ascii=False))
+            )
+            connexion.execute(
+                "INSERT INTO audit_log "
+                "(at, user_id, action, target, details_json) "
+                "VALUES (?, ?, 'document_importe', ?, ?)",
+                (
+                    time.time(), user_id, document_id,
+                    json.dumps({"nom": nom}, ensure_ascii=False)
+                )
+            )
+
+        return True
+
+    def get_document(self, document_id, avec_contenu=False,
+                     exige_texte=False):
 
         with connect(self.db_path) as connexion:
             ligne = connexion.execute(
@@ -313,7 +357,7 @@ class Store:
                 (document_id,)
             ).fetchone()
 
-        if ligne is None:
+        if ligne is None or (exige_texte and extraction is None):
             return None
 
         document = vers_document(ligne)

@@ -228,6 +228,9 @@ Tables : `users`, `sessions` (empreinte SHA-256 du jeton, expiration), `audit_lo
 | `test_pptx_formes_groupees` | texte du groupe extrait |
 | `test_indentation_conservee` | avec `preserve_layout=True`, `"\n    print("` présent ; par défaut, sortie identique à l'actuelle |
 
+- [x] Tests, échec constaté, implémentation, tests verts, commit. Le fichier est envoyé brut dans le corps de `POST /api/documents?nom=…&droits_confirmes=true`, sans formulaire multipart : sa taille est contrôlée pendant la réception.
+- [x] Relecture : erreurs de MuPDF écrites sur la sortie standard (un PDF à une page abîmée renvoyait 500), causes d'échec de l'extraction distinguées, réception asynchrone avec délai de 120 s, document et texte enregistrés en une transaction. Preuve 160.
+
 ### Lot 13.4 : banque, vérification, validation
 
 **Fichiers :** créer `backend/services/bank.py`, `backend/routers/contents.py`, `backend/schemas.py`, `tests/test_api_contents.py`.

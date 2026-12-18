@@ -1,13 +1,13 @@
 """Import et consultation des supports de cours."""
 
 from fastapi import APIRouter, Depends, Query, Request, Response
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel
 
 from backend.errors import ErreurAPI
 from backend.security import current_user
-from backend.services.extraction import ingest
+from backend.services.extraction import preparer, recevoir_async, traiter
 from backend.store import User
-from database.repository import QuestionBank
 
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
@@ -42,22 +42,6 @@ class DocumentDetaille(Document):
     contenu: list[Section]
 
 
-def flux_synchrone(request: Request):
-    """Lit le corps de la requete morceau par morceau, sans le garder."""
-
-    import anyio.from_thread
-
-    flux = request.stream().__aiter__()
-
-    while True:
-        try:
-            morceau = anyio.from_thread.run(flux.__anext__)
-        except StopAsyncIteration:
-            return
-        if morceau:
-            yield morceau
-
-
 @router.post(
     "",
     response_model=Import,
@@ -69,7 +53,7 @@ def flux_synchrone(request: Request):
         }}
     }}
 )
-def importer(
+async def importer(
     request: Request,
     response: Response,
     nom: str = Query(max_length=500, description="nom du fichier"),
@@ -81,12 +65,26 @@ def importer(
     """Importe un PDF ou un PPTX envoyé tel quel dans le corps."""
 
     store = request.app.state.store
+    settings = request.app.state.settings
+    limite = settings.max_upload_mb * 1024 * 1024
 
-    document_id, deja = ingest(
-        flux_synchrone(request), nom, user, droits_confirmes,
-        settings=request.app.state.settings,
-        bank=QuestionBank(request.app.state.settings.db_path),
-        store=store
+    nom_garde, extension = preparer(nom, droits_confirmes)
+
+    annonce = request.headers.get("content-length", "")
+    if annonce.isdigit() and int(annonce) > limite:
+        raise ErreurAPI(
+            413, "fichier_trop_gros",
+            f"Fichier trop gros : au plus {settings.max_upload_mb} Mo."
+        )
+
+    # Reception sans fil d'execution ; le reste, bloquant, a part.
+    temporaire, empreinte, taille = await recevoir_async(
+        request.stream(), settings.upload_dir, extension, limite
+    )
+
+    document_id, deja = await run_in_threadpool(
+        traiter, temporaire, empreinte, taille, nom_garde, extension,
+        user, settings=settings, store=store
     )
 
     if deja:

@@ -83,6 +83,8 @@ Exemple :
   94,57 secondes (preuve 158).
 - Comptes, sessions et rôles, 1080 tests :
   112,31 secondes (preuve 159).
+- Import des supports, 1120 tests :
+  136,11 secondes (preuve 160).
 - Réponse de /api/health sur le serveur réel, Ollama
   démarré, le 16 décembre 2026 (preuve 157).
 - 6 contenus originaux.
