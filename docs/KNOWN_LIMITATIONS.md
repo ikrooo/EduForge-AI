@@ -71,6 +71,10 @@
   pendant cinq minutes, même envoyés par un autre que son
   titulaire. L'API n'écoute que sur la machine locale, ce qui
   limite ce risque ; aucun déblocage par un administrateur.
+- Aucun quota d'import : un utilisateur connecté peut remplir
+  le volume des dépôts avec des fichiers distincts de 20 Mo.
+- Les PDF numérisés (images sans texte) sont refusés :
+  l'OCR n'est pas pris en charge.
 - La documentation interactive (/docs) reste accessible sans
   connexion : elle ne décrit que les routes, sans données.
 - Le programme DSPy a été optimisé et mesuré avec
