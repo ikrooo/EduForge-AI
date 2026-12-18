@@ -249,7 +249,47 @@ export async function telechargerExport(
   return { fichier: await reponse.blob(), nom };
 }
 
+export interface SessionResume {
+  session_id: string;
+  titre: string;
+  cree_le: number;
+  synthetique: boolean;
+  participants: number;
+  items: number;
+}
+
+export interface IndicateursItem {
+  item: string;
+  notion: string | null;
+  reponses: number;
+  p: number | null;
+  d: number | null;
+  point_biserial: number | null;
+  niveau_observe: string | null;
+  diagnostic: string | null;
+  score_estime: number | null;
+}
+
+export interface SessionDetail extends Omit<SessionResume, "items"> {
+  items: IndicateursItem[];
+  distribution: { score: number; effectif: number }[];
+  comparaison: { effectif: number; spearman: number | null };
+  rejets: { ligne: number; raison: string }[];
+  nombre_rejets: number;
+  avertissements: string[];
+}
+
 export const api = {
+  sessions: () => appel<SessionResume[]>("/api/analytics/sessions"),
+  session: (id: string) =>
+    appel<SessionDetail>(`/api/analytics/sessions/${encodeURIComponent(id)}`),
+  importerSession: (titre: string, fichier: File, synthetique: boolean) =>
+    appel<SessionDetail>(
+      `/api/analytics/sessions?${new URLSearchParams({ titre, synthetique: String(synthetique) })}`,
+      { method: "POST", body: fichier, headers: { "Content-Type": "text/csv" } },
+    ),
+  demonstration: () =>
+    appel<SessionDetail>("/api/analytics/demonstration", { method: "POST" }),
   sante: () => appel<Sante>("/api/health"),
   moi: () => appel<Utilisateur>("/api/auth/me"),
   connexion: (username: string, password: string) =>
