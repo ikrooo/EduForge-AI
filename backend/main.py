@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import APP_NAME
 
 from backend.errors import REPONSES_ERREUR, installer_erreurs
-from backend.routers import auth, documents, health
+from backend.routers import auth, contents, documents, health
 from backend.security import VerificationOrigine
 from backend.settings import Settings, load_settings
 from backend.store import Store
@@ -43,6 +43,7 @@ def create_app(settings: Settings) -> FastAPI:
     app.include_router(health.router)
     app.include_router(auth.router)
     app.include_router(documents.router)
+    app.include_router(contents.router)
 
     return app
 
