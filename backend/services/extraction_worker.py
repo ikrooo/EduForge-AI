@@ -12,6 +12,10 @@ from pathlib import Path
 
 MAX_PAGES = 200
 
+# Le resultat suit ce repere : MuPDF peut ecrire ses propres messages
+# sur la sortie standard avant lui.
+REPERE = "\n@@EDUFORGE-RESULTAT@@\n"
+
 
 def refus(code, message):
 
@@ -62,7 +66,12 @@ def extraire(chemin):
 
     try:
         document = load_document(chemin)
-    except ValueError:
+    except ValueError as erreur:
+        if "Aucun texte" not in str(erreur):
+            return refus(
+                "fichier_illisible",
+                "Fichier illisible : il est peut-être endommagé."
+            )
         return refus(
             "aucun_texte",
             "Aucun texte extractible : le document est peut-être "
@@ -79,8 +88,16 @@ def extraire(chemin):
 
 def main():
 
+    import pymupdf
+
+    # Une page endommagee ne doit pas faire echouer tout le document.
+    pymupdf.TOOLS.mupdf_display_errors(False)
+    pymupdf.TOOLS.mupdf_display_warnings(False)
+
     chemin = Path(sys.stdin.read().strip())
-    sys.stdout.write(json.dumps(extraire(chemin), ensure_ascii=False))
+    resultat = json.dumps(extraire(chemin), ensure_ascii=False)
+
+    sys.stdout.write(REPERE + resultat)
 
 
 if __name__ == "__main__":

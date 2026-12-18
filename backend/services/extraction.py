@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import logging
 import os
 import re
 import secrets
@@ -16,7 +17,10 @@ import zipfile
 
 from pathlib import Path
 
+import anyio
+
 from backend.errors import ErreurAPI
+from backend.services.extraction_worker import REPERE
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +32,13 @@ SORTIE_MAX = 32 * 1024 * 1024
 DECOMPRESSE_MAX = 200 * 1024 * 1024
 ENTREES_ZIP_MAX = 10_000
 EXTRACTIONS_SIMULTANEES = 2
+DELAI_ENVOI = 120
+
+PROGRAMME = [
+    sys.executable, "-B", "-m", "backend.services.extraction_worker"
+]
+
+journal = logging.getLogger("eduforge.extraction")
 
 FORMATS = {".pdf": "pdf", ".pptx": "pptx"}
 
@@ -39,6 +50,11 @@ def nom_affiche(nom):
 
     nom = re.split(r"[\\/]", nom or "")[-1]
     nom = "".join(c for c in nom if c.isprintable()).strip()
+
+    # Raccourcir le nom sans perdre l'extension.
+    base, point, extension = nom.rpartition(".")
+    if point and len(extension) <= 10 and len(nom) > 200:
+        return base[:200 - len(extension) - 1] + "." + extension
 
     return nom[:200]
 
@@ -97,6 +113,14 @@ def verifier_contenu(chemin, extension):
         raise trop_volumineux()
 
 
+def illisible():
+
+    return ErreurAPI(
+        422, "fichier_illisible",
+        "Fichier illisible : il est peut-être endommagé."
+    )
+
+
 def extraire(chemin):
     """Extraction dans un processus limite a 60 s et 1 Go."""
 
@@ -115,7 +139,7 @@ def extraire(chemin):
         "--nofile=64:64",
         "--core=0:0",
         "--",
-        sys.executable, "-B", "-m", "backend.services.extraction_worker"
+        *PROGRAMME
     ]
 
     environnement = {
@@ -148,11 +172,41 @@ def extraire(chemin):
 
         sortie.seek(0)
         brut = sortie.read(SORTIE_MAX + 1)
+        erreurs.seek(0)
+        diagnostic = erreurs.read(4096).decode("utf-8", "replace")
 
     if processus.returncode != 0 or len(brut) > SORTIE_MAX:
-        raise trop_volumineux()
 
-    resultat = json.loads(brut.decode("utf-8"))
+        journal.warning(
+            "Extraction en echec (code %s) : %s",
+            processus.returncode, diagnostic[:500]
+        )
+
+        if diagnostic.startswith("prlimit:"):
+            raise ErreurAPI(
+                503, "isolation_indisponible",
+                "Extraction impossible : les limites de ressources "
+                "n'ont pas pu être appliquées."
+            )
+
+        if (
+            processus.returncode < 0
+            or len(brut) > SORTIE_MAX
+            or "MemoryError" in diagnostic
+            or "File too large" in diagnostic
+        ):
+            raise trop_volumineux()
+
+        raise illisible()
+
+    texte = brut.decode("utf-8", "replace")
+
+    try:
+        resultat = json.loads(texte.rpartition(REPERE)[2])
+        resultat["ok"]
+    except (ValueError, KeyError, TypeError):
+        journal.warning("Sortie d'extraction illisible : %s", texte[:200])
+        raise illisible() from None
 
     if not resultat["ok"]:
         statut = 413 if resultat["code"] == "trop_de_pages" else 422
@@ -161,14 +215,29 @@ def extraire(chemin):
     return resultat["document"]
 
 
-def recevoir(flux, dossier, extension, limite):
-    """Ecrit le flux dans un fichier temporaire du dossier des depots.
+def trop_gros(limite):
 
-    Retourne (chemin, empreinte). Au-dela de la limite, rien ne reste.
-    """
+    return ErreurAPI(
+        413, "fichier_trop_gros",
+        f"Fichier trop gros : au plus {limite // (1024 * 1024)} Mo."
+    )
+
+
+def nouveau_temporaire(dossier, extension):
 
     dossier.mkdir(parents=True, exist_ok=True)
-    chemin = dossier / f".depot-{secrets.token_hex(8)}{extension}"
+
+    return dossier / f".depot-{secrets.token_hex(8)}{extension}"
+
+
+def recevoir(flux, dossier, extension, limite):
+    """Ecrit un flux synchrone dans un fichier temporaire du depot.
+
+    Retourne (chemin, empreinte, taille). Au-dela de la limite, rien
+    ne reste sur le disque.
+    """
+
+    chemin = nouveau_temporaire(dossier, extension)
     empreinte = hashlib.sha256()
     taille = 0
 
@@ -176,14 +245,8 @@ def recevoir(flux, dossier, extension, limite):
         with open(chemin, "xb") as fichier:
             for morceau in flux:
                 taille += len(morceau)
-
                 if taille > limite:
-                    raise ErreurAPI(
-                        413, "fichier_trop_gros",
-                        f"Fichier trop gros : au plus "
-                        f"{limite // (1024 * 1024)} Mo."
-                    )
-
+                    raise trop_gros(limite)
                 empreinte.update(morceau)
                 fichier.write(morceau)
     except BaseException:
@@ -193,8 +256,40 @@ def recevoir(flux, dossier, extension, limite):
     return chemin, empreinte.hexdigest(), taille
 
 
-def ingest(flux, filename, user, droits_confirmes, *, settings, bank, store):
-    """Importe un support ; retourne (document_id, deja_importe)."""
+async def recevoir_async(flux, dossier, extension, limite, delai=DELAI_ENVOI):
+    """Comme recevoir, pour le corps d'une requete, avec un delai total.
+
+    Un envoi lent n'occupe aucun fil d'execution de l'API.
+    """
+
+    chemin = nouveau_temporaire(dossier, extension)
+    empreinte = hashlib.sha256()
+    taille = 0
+
+    try:
+        with anyio.fail_after(delai):
+            with open(chemin, "xb") as fichier:
+                async for morceau in flux:
+                    taille += len(morceau)
+                    if taille > limite:
+                        raise trop_gros(limite)
+                    empreinte.update(morceau)
+                    fichier.write(morceau)
+    except TimeoutError:
+        chemin.unlink(missing_ok=True)
+        raise ErreurAPI(
+            408, "envoi_trop_lent",
+            "Envoi interrompu : le fichier arrivait trop lentement."
+        ) from None
+    except BaseException:
+        chemin.unlink(missing_ok=True)
+        raise
+
+    return chemin, empreinte.hexdigest(), taille
+
+
+def preparer(filename, droits_confirmes):
+    """Controles faits avant de lire le moindre octet."""
 
     if not droits_confirmes:
         raise ErreurAPI(
@@ -208,15 +303,26 @@ def ingest(flux, filename, user, droits_confirmes, *, settings, bank, store):
     if extension not in FORMATS:
         raise refus_format()
 
-    temporaire, empreinte, taille = recevoir(
-        flux, settings.upload_dir, extension,
-        settings.max_upload_mb * 1024 * 1024
-    )
+    return nom, extension
+
+
+def traiter(temporaire, empreinte, taille, nom, extension, user, *,
+            settings, store):
+    """Controle, extraction et enregistrement d'un fichier recu.
+
+    Retourne (document_id, deja_importe). Le fichier temporaire est
+    toujours supprime.
+    """
+
+    definitif = settings.upload_dir / f"{empreinte}{extension}"
+    deplace = False
 
     try:
         document_id = "DOC-" + empreinte[:16]
 
-        if store.get_document(document_id):
+        # Deja importe avec son texte : rien a refaire.
+        if store.get_document(document_id, exige_texte=True):
+            store.audit(user.user_id, "document_reimporte", document_id)
             return document_id, True
 
         verifier_contenu(temporaire, extension)
@@ -232,29 +338,44 @@ def ingest(flux, filename, user, droits_confirmes, *, settings, bank, store):
         finally:
             extractions.release()
 
-        definitif = settings.upload_dir / f"{empreinte}{extension}"
+        existait = definitif.exists()
         os.replace(temporaire, definitif)
+        deplace = not existait
 
         try:
-            bank.add_document(document_id, nom, FORMATS[extension], {
-                "sha256": empreinte,
-                "taille_octets": taille,
-                "sections": document["section_count"],
-                "mots": document["word_count"],
-                "importe_par": user.user_id,
-                "importe_le": time.time(),
-                "droits_confirmes": True
-            })
-        except sqlite3.IntegrityError:
-            # Meme fichier importe au meme instant par un autre envoi.
-            return document_id, True
+            cree = store.enregistrer_document(
+                document_id, nom, FORMATS[extension],
+                {
+                    "sha256": empreinte,
+                    "taille_octets": taille,
+                    "sections": document["section_count"],
+                    "mots": document["word_count"],
+                    "importe_par": user.user_id,
+                    "droits_confirmes": True
+                },
+                document["sections"], user.user_id
+            )
+        except BaseException:
+            if deplace:
+                definitif.unlink(missing_ok=True)
+            raise
 
-        store.save_extraction(document_id, document["sections"])
-        store.audit(user.user_id, "document_importe", document_id, {
-            "nom": nom, "sha256": empreinte
-        })
-
-        return document_id, False
+        return document_id, not cree
 
     finally:
         temporaire.unlink(missing_ok=True)
+
+
+def ingest(flux, filename, user, droits_confirmes, *, settings, store):
+    """Importe un support lu dans un flux synchrone (hors API)."""
+
+    nom, extension = preparer(filename, droits_confirmes)
+    temporaire, empreinte, taille = recevoir(
+        flux, settings.upload_dir, extension,
+        settings.max_upload_mb * 1024 * 1024
+    )
+
+    return traiter(
+        temporaire, empreinte, taille, nom, extension, user,
+        settings=settings, store=store
+    )
