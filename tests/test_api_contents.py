@@ -463,3 +463,280 @@ def test_vue_etudiant_d_une_variante(enseignant):
         for cle in ("correct_answer", "expected_answer", "explanation",
                     "solution_code", "evidence", "answer"):
             assert f"'{cle}'" not in str(vue.json()), (variante, cle)
+
+
+# --- Relecture du lot 13.4 ---
+
+def une_variante(client, type_, original=None):
+
+    params = {"type": type_}
+    if original:
+        params["original_id"] = original
+
+    variantes = client.get("/api/variants", params=params).json()
+    assert variantes, (type_, original)
+
+    return variantes[0]
+
+
+def valider_variante(client, variante, **options):
+
+    return client.post(f"/api/variants/{variante}/review", json={
+        "statut": "approved",
+        "commentaire": options.pop("commentaire", "Conforme."),
+        **options
+    })
+
+
+def approbations_forcees(client, cible):
+
+    return [
+        entree for entree in client.app.state.store.audit_entries()
+        if entree["action"] == "approbation_forcee"
+        and entree["target"] == cible
+    ]
+
+
+def test_variante_numerique_exige_une_approbation_forcee(enseignant):
+
+    variante = une_variante(enseignant, "numeric")["variant_id"]
+
+    r = valider_variante(enseignant, variante)
+
+    assert r.status_code == 409
+    assert r.json()["code"] == "validation_forcee_requise"
+
+    r = valider_variante(
+        enseignant, variante, forcer=True, commentaire=COMMENTAIRE_LONG
+    )
+
+    assert r.status_code == 200
+    assert approbations_forcees(enseignant, variante)
+
+
+def test_variante_semantique_sans_equivalence_demontree(
+    enseignant, monkeypatch
+):
+
+    variante = une_variante(enseignant, "semantic")
+    assert variante["equivalence_demontree"] is False
+
+    simuler_verification(monkeypatch, "verified")
+    verifier(enseignant, variante["original_id"])
+    assert valider(enseignant, variante["original_id"]).status_code == 200
+
+    r = valider_variante(enseignant, variante["variant_id"])
+
+    assert r.status_code == 409
+    assert r.json()["code"] == "validation_forcee_requise"
+
+    r = valider_variante(
+        enseignant, variante["variant_id"],
+        forcer=True, commentaire=COMMENTAIRE_LONG
+    )
+
+    assert r.status_code == 200, r.text
+    assert approbations_forcees(enseignant, variante["variant_id"])
+
+
+def test_variante_d_un_original_approuve_de_force(enseignant, monkeypatch):
+
+    simuler_verification(monkeypatch, "not_verifiable")
+    verifier(enseignant, QCM_SAIN)
+    assert valider(
+        enseignant, QCM_SAIN, forcer=True, commentaire=COMMENTAIRE_LONG
+    ).status_code == 200
+
+    variante = une_variante(enseignant, "option_shuffle", QCM_SAIN)
+
+    r = valider_variante(enseignant, variante["variant_id"])
+
+    assert r.status_code == 409
+    assert r.json()["code"] == "validation_forcee_requise"
+
+    r = valider_variante(
+        enseignant, variante["variant_id"],
+        forcer=True, commentaire=COMMENTAIRE_LONG
+    )
+
+    assert r.status_code == 200
+    assert approbations_forcees(enseignant, variante["variant_id"])
+
+
+def test_variante_dont_l_original_n_a_plus_de_rapport_valable(
+    enseignant, monkeypatch
+):
+
+    simuler_verification(monkeypatch, "verified")
+    verifier(enseignant, QCM_SAIN)
+    valider(enseignant, QCM_SAIN)
+
+    # Nouvelle verification de l'original, cette fois fausse.
+    simuler_verification(monkeypatch, "incorrect")
+    verifier(enseignant, QCM_SAIN)
+
+    variante = une_variante(enseignant, "option_shuffle", QCM_SAIN)
+    r = valider_variante(enseignant, variante["variant_id"])
+
+    assert r.status_code == 409
+    assert r.json()["code"] == "verification_echouee"
+
+
+def test_reverification_defavorable(enseignant, monkeypatch):
+
+    simuler_verification(monkeypatch, "verified")
+    verifier(enseignant, QCM_SAIN)
+    simuler_verification(monkeypatch, "incorrect")
+    verifier(enseignant, QCM_SAIN)
+
+    r = valider(enseignant, QCM_SAIN)
+
+    assert r.status_code == 409
+    assert r.json()["code"] == "verification_echouee"
+
+
+def test_statut_de_rapport_inconnu_refuse(enseignant, monkeypatch):
+
+    simuler_verification(monkeypatch, "inconnu")
+    verifier(enseignant, QCM_SAIN)
+
+    r = valider(enseignant, QCM_SAIN)
+
+    assert r.status_code == 409
+    assert statut_sql(enseignant, QCM_SAIN) == "pending_review"
+
+
+def test_modification_pendant_l_approbation(enseignant, monkeypatch):
+    """Une modification concurrente ne passe pas entre controle et ecriture."""
+
+    import threading
+
+    import backend.services.bank as service
+    from database.management import BankManagement
+
+    simuler_verification(monkeypatch, "verified")
+    verifier(enseignant, FICHE)
+
+    contenu = enseignant.get(f"/api/contents/{FICHE}").json()["contenu"]
+    contenu["content"]["title"] += " (modifié)"
+    banque = QuestionBank(enseignant.app.state.settings.db_path)
+    resultats = {}
+
+    def modification():
+        try:
+            service.modifier(FICHE, contenu, banque)
+            resultats["modification"] = 200
+        except service.ErreurAPI as erreur:
+            resultats["modification"] = erreur.statut
+
+    revue = BankManagement.review
+
+    def revue_ralentie(self, *args, **kwargs):
+        fil = threading.Thread(target=modification)
+        fil.start()
+        fil.join(0.5)
+        return revue(self, *args, **kwargs)
+
+    monkeypatch.setattr(BankManagement, "review", revue_ralentie)
+
+    r = valider(enseignant, FICHE)
+    monkeypatch.setattr(BankManagement, "review", revue)
+
+    import time
+    for _ in range(100):
+        if "modification" in resultats:
+            break
+        time.sleep(0.05)
+
+    assert r.status_code == 200
+    assert resultats["modification"] == 409
+    detail = enseignant.get(f"/api/contents/{FICHE}").json()
+    assert detail["statut"] == "approved"
+    assert detail["rapport"] is not None and detail["rapport"]["a_jour"]
+
+
+def test_statut_imbrique_d_une_variante_masque(enseignant):
+
+    variante = une_variante(enseignant, "option_shuffle", QCM_SAIN)
+    contenu = enseignant.get(
+        f"/api/variants/{variante['variant_id']}"
+    ).json()["contenu"]
+
+    assert "status" not in contenu
+    assert "status" not in contenu["content"]
+
+
+def test_verifications_simultanees_limitees(enseignant, monkeypatch):
+
+    import threading
+
+    import backend.services.bank as service
+
+    entree = threading.Semaphore(0)
+    relache = threading.Event()
+    verification_reelle = service.verify_content
+
+    def verification_lente(item, limits=None):
+        entree.release()
+        relache.wait(10)
+        return verification_reelle(item)
+
+    monkeypatch.setattr(service, "verify_content", verification_lente)
+    reponses = {}
+
+    def lancer(identifiant):
+        reponses[identifiant] = verifier(enseignant, identifiant)
+
+    fils = [
+        threading.Thread(target=lancer, args=(identifiant,))
+        for identifiant in (QCM_SAIN, PRATIQUE)
+    ]
+    for fil in fils:
+        fil.start()
+    assert entree.acquire(timeout=10) and entree.acquire(timeout=10)
+
+    meme = verifier(enseignant, QCM_SAIN)
+    autre = verifier(enseignant, FICHE)
+
+    relache.set()
+    for fil in fils:
+        fil.join(30)
+
+    assert meme.status_code == 409
+    assert meme.json()["code"] == "verification_en_cours"
+    assert autre.status_code == 503
+    assert autre.json()["code"] == "serveur_occupe"
+    assert {r.status_code for r in reponses.values()} == {200}
+
+
+def test_source_non_modifiable(enseignant):
+
+    contenu = enseignant.get(f"/api/contents/{FICHE}").json()["contenu"]
+    contenu["evidence"] = "Citation inventée."
+
+    r = enseignant.put(f"/api/contents/{FICHE}", json=contenu)
+
+    assert r.status_code == 422
+    assert r.json()["code"] == "source_non_modifiable"
+
+
+def test_champ_trop_long(enseignant):
+
+    contenu = enseignant.get(f"/api/contents/{FICHE}").json()["contenu"]
+    contenu["concept"] = "x" * 300
+
+    r = enseignant.put(f"/api/contents/{FICHE}", json=contenu)
+
+    assert r.status_code == 422
+    assert r.json()["code"] == "contenu_invalide"
+
+
+def test_corps_trop_volumineux(enseignant):
+
+    contenu = enseignant.get(f"/api/contents/{FICHE}").json()["contenu"]
+    contenu["learning_objective"] = "x" * (2 * 1024 * 1024)
+
+    r = enseignant.put(f"/api/contents/{FICHE}", json=contenu)
+
+    assert r.status_code == 413
+    assert r.json()["code"] == "corps_trop_volumineux"

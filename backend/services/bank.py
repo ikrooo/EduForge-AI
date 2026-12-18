@@ -6,6 +6,7 @@ verify_content, estimate_content_difficulty et check_content.
 
 import json
 import sqlite3
+import threading
 
 from pydantic import ValidationError
 
@@ -27,6 +28,26 @@ FORCABLES = {"not_verifiable", "requires_human_review"}
 BLOQUANTS = {"incorrect", "ambiguous"}
 GRAVITES_BLOQUANTES = {"majeure", "critique"}
 COMMENTAIRE_FORCE_MIN = 20
+
+# Champs de tete sans limite dans les schemas de generation.
+LONGUEURS_MAX = {
+    "concept": 200, "bloom_level": 40, "learning_objective": 500
+}
+LONGUEUR_MAX = 20000
+
+# La source garantit la tracabilite : elle ne se modifie pas.
+SOURCE = (
+    "source_id", "source_file", "source_type", "source_number",
+    "evidence"
+)
+
+# Controle et ecriture d'un meme contenu ne s'entrelacent pas.
+VERROUS = [threading.Lock() for _ in range(64)]
+
+# Verifications : 2 a la fois, une seule par contenu.
+VERIFICATIONS_SIMULTANEES = threading.BoundedSemaphore(2)
+verifications_en_cours = set()
+verrou_en_cours = threading.Lock()
 
 # Cles d'un enonce montrables a un etudiant (liste blanche).
 ENONCE = (
@@ -59,6 +80,29 @@ MESSAGES_MODIFICATION = {
     "Modification du type interdite.":
         "Le type d'un contenu ne peut pas changer."
 }
+
+
+class Verrous:
+    """Verrous des identifiants, pris dans un ordre fixe."""
+
+    def __init__(self, *identifiants):
+
+        self.verrous = [
+            VERROUS[indice] for indice in sorted({
+                hash(identifiant) % len(VERROUS)
+                for identifiant in identifiants if identifiant
+            })
+        ]
+
+    def __enter__(self):
+
+        for verrou in self.verrous:
+            verrou.acquire()
+
+    def __exit__(self, *erreur):
+
+        for verrou in reversed(self.verrous):
+            verrou.release()
 
 
 def introuvable():
@@ -111,6 +155,33 @@ def vers_rapport(ligne, empreinte):
         "a_jour": details.get("empreinte_contenu") == empreinte,
         "details": details
     }
+
+
+def verifier_une_fois(content_id, bank):
+    """verify_and_store, borne : 2 en parallele, 1 par contenu."""
+
+    with verrou_en_cours:
+        if content_id in verifications_en_cours:
+            raise ErreurAPI(
+                409, "verification_en_cours",
+                "Une vérification de ce contenu est déjà en cours."
+            )
+        verifications_en_cours.add(content_id)
+
+    try:
+        if not VERIFICATIONS_SIMULTANEES.acquire(blocking=False):
+            raise ErreurAPI(
+                503, "serveur_occupe",
+                "Deux vérifications sont déjà en cours. "
+                "Réessayez dans un instant."
+            )
+        try:
+            return verify_and_store(content_id, bank)
+        finally:
+            VERIFICATIONS_SIMULTANEES.release()
+    finally:
+        with verrou_en_cours:
+            verifications_en_cours.discard(content_id)
 
 
 def verify_and_store(content_id, bank):
@@ -241,27 +312,100 @@ def controler_approbation(ligne, commentaire, force, bank):
             "avant d'approuver."
         )
 
-    if rapport["statut"] in BLOQUANTS:
-        raise ErreurAPI(
-            409, "verification_echouee",
-            "Approbation impossible : la vérification a conclu "
-            f"« {rapport['statut']} »."
-        )
+    if rapport["statut"] in PERMIS:
+        return False
 
     if rapport["statut"] in FORCABLES:
-
-        if not force or len(commentaire) < COMMENTAIRE_FORCE_MIN:
-            raise ErreurAPI(
-                409, "validation_forcee_requise",
-                "La vérification automatique n'a pas pu conclure. "
-                "Pour approuver quand même, cochez « forcer » et "
-                f"justifiez en {COMMENTAIRE_FORCE_MIN} caractères "
-                "au moins."
-            )
-
+        exiger_force(
+            force, commentaire,
+            "La vérification automatique n'a pas pu conclure."
+        )
         return True
 
-    return False
+    # Echec ou statut inconnu : refus.
+    raise ErreurAPI(
+        409, "verification_echouee",
+        "Approbation impossible : la vérification a conclu "
+        f"« {rapport['statut']} »."
+    )
+
+
+def exiger_force(force, commentaire, raison):
+
+    if not force or len(commentaire) < COMMENTAIRE_FORCE_MIN:
+        raise ErreurAPI(
+            409, "validation_forcee_requise",
+            f"{raison} Pour approuver quand même, cochez « forcer » "
+            f"et justifiez en {COMMENTAIRE_FORCE_MIN} caractères "
+            "au moins."
+        )
+
+
+def item_variante(variante):
+    """Contenu d'une permutation ou d'une reformulation."""
+
+    contenu = {
+        cle: valeur for cle, valeur in variante["payload"]["content"].items()
+        if cle != "status"
+    }
+    type_ = contenu.get("question_type", "fiche_revision")
+
+    return MODELES[type_].model_validate(contenu)
+
+
+def controler_variante(variante, commentaire, force, bank):
+    """Regle d'approbation d'une variante ; vrai si forcee.
+
+    Une permutation ou une reformulation herite du rapport de son
+    original ; une reformulation sans equivalence demontree et une
+    variante numerique, sans rapport possible, exigent une
+    approbation forcee.
+    """
+
+    if variante["variant_type"] == "numeric":
+        exiger_force(
+            force, commentaire,
+            "Variante numérique sans rapport de vérification."
+        )
+        return True
+
+    try:
+        item = item_variante(variante)
+    except (KeyError, ValidationError):
+        raise ErreurAPI(
+            409, "anomalie_bloquante",
+            "Approbation impossible : le contenu de la variante "
+            "est illisible."
+        ) from None
+
+    if anomalies_bloquantes(item):
+        raise ErreurAPI(
+            409, "anomalie_bloquante",
+            "Approbation impossible : le contrôle de la variante "
+            "signale une anomalie majeure ou critique à corriger."
+        )
+
+    original = charger(bank, variante["original_id"])
+
+    if original["status"] != "approved":
+        raise ErreurAPI(
+            409, "transition_interdite",
+            MESSAGES_TRANSITION["Le contenu original doit etre approuve."]
+        )
+
+    forcee = controler_approbation(original, commentaire, force, bank)
+
+    if (
+        variante["variant_type"] == "semantic"
+        and not variante["payload"].get("semantic_equivalence_verified")
+    ):
+        exiger_force(
+            force, commentaire,
+            "Équivalence de la reformulation non démontrée."
+        )
+        forcee = True
+
+    return forcee
 
 
 def review_content(
@@ -269,6 +413,24 @@ def review_content(
     *, bank, store
 ):
     """Change le statut ; le validateur est l'utilisateur connecte."""
+
+    if target == "content":
+        verrous = Verrous(identifier)
+    else:
+        variante = charger_variante(bank, identifier)
+        verrous = Verrous(identifier, variante["original_id"])
+
+    # Controle et ecriture sous le meme verrou que la modification.
+    with verrous:
+        return reviser(
+            identifier, target, new_status, comment, user, force,
+            bank=bank, store=store
+        )
+
+
+def reviser(
+    identifier, target, new_status, comment, user, force, *, bank, store
+):
 
     forcee = False
 
@@ -278,6 +440,12 @@ def review_content(
 
         if new_status == "approved":
             forcee = controler_approbation(ligne, comment, force, bank)
+
+    elif new_status == "approved":
+
+        forcee = controler_variante(
+            charger_variante(bank, identifier), comment, force, bank
+        )
 
     try:
         resultat = BankManagement(bank).review(
@@ -305,7 +473,48 @@ def review_content(
 
 def modifier(content_id, donnees, bank):
 
+    with Verrous(content_id):
+        return modifier_sous_verrou(content_id, donnees, bank)
+
+
+def controler_longueurs(donnees):
+
+    for cle, valeur in donnees.items():
+        limite = LONGUEURS_MAX.get(cle, LONGUEUR_MAX)
+        if isinstance(valeur, str) and len(valeur) > limite:
+            raise ErreurAPI(
+                422, "contenu_invalide",
+                f"Contenu invalide : « {cle[:40]} » dépasse "
+                f"{limite} caractères."
+            )
+
+
+def modifier_sous_verrou(content_id, donnees, bank):
+
     ligne = charger(bank, content_id)
+
+    if not isinstance(donnees, dict):
+        raise ErreurAPI(
+            422, "contenu_invalide", "Contenu invalide : objet attendu."
+        )
+
+    controler_longueurs(donnees)
+
+    stocke = ligne["payload"]
+    changees = [
+        cle for cle in SOURCE
+        if cle in donnees and donnees[cle] != stocke.get(cle)
+    ]
+    if changees:
+        raise ErreurAPI(
+            422, "source_non_modifiable",
+            "La source d'un contenu ne peut pas être modifiée : "
+            + ", ".join(changees) + "."
+        )
+    donnees = {
+        **donnees,
+        **{cle: stocke[cle] for cle in SOURCE if cle in stocke}
+    }
 
     try:
         item = MODELES[ligne["content_type"]].model_validate(donnees)

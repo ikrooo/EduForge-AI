@@ -12,7 +12,7 @@ from config import APP_NAME
 
 from backend.errors import REPONSES_ERREUR, installer_erreurs
 from backend.routers import auth, contents, documents, health
-from backend.security import VerificationOrigine
+from backend.security import LimiteCorps, VerificationOrigine
 from backend.settings import Settings, load_settings
 from backend.store import Store
 
@@ -27,6 +27,7 @@ def create_app(settings: Settings) -> FastAPI:
     app.state.horloge = time.time
 
     installer_erreurs(app)
+    app.add_middleware(LimiteCorps)
     app.add_middleware(
         VerificationOrigine, frontend_origin=settings.frontend_origin,
         allowed_hosts=settings.allowed_hosts

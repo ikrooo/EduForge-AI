@@ -108,7 +108,7 @@ def verifier(
 ):
     """Verification scientifique (sandbox ou SymPy) et difficulte."""
 
-    rapport = service.verify_and_store(content_id, banque(request))
+    rapport = service.verifier_une_fois(content_id, banque(request))
     request.app.state.store.audit(
         user.user_id, "verification", content_id,
         {"statut": rapport["statut"]}
@@ -157,12 +157,20 @@ def consulter_variante(
     bank = banque(request)
     ligne = service.charger_variante(bank, variant_id)
 
+    contenu = {
+        cle: valeur for cle, valeur in ligne["payload"].items()
+        if cle != "status"
+    }
+    # Le statut imbrique de la permutation ne fait pas foi non plus.
+    if isinstance(contenu.get("content"), dict):
+        contenu["content"] = {
+            cle: valeur for cle, valeur in contenu["content"].items()
+            if cle != "status"
+        }
+
     return {
         **service.variante_resume(ligne),
-        "contenu": {
-            cle: valeur for cle, valeur in ligne["payload"].items()
-            if cle != "status"
-        },
+        "contenu": contenu,
         "historique": service.historique(bank, variant_id, "variant")
     }
 
