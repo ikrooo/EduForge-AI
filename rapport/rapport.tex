@@ -1,0 +1,334 @@
+% Compilation : xelatex rapport.tex (deux fois), depuis le dossier rapport/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=27mm,bottom=27mm,left=27mm,right=27mm,headheight=14pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Inter}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic,Scale=0.92]
+\newfontfamily\titres{SourceSerif4}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,ItalicFont=*-RegularIt]
+\setmonofont{JetBrainsMono}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,Scale=0.82]
+\usepackage[french]{babel}
+\usepackage{xcolor,graphicx,booktabs,tabularx,array,enumitem,multicol,caption,fancyhdr,titlesec,listings,amsmath,pgfplots,microtype,xurl,float,needspace}
+\pgfplotsset{compat=1.18,every axis/.append style={/pgf/number format/assume math mode=true}}
+\definecolor{encre}{HTML}{0F172A}\definecolor{gris}{HTML}{57534E}\definecolor{trait}{HTML}{D6D3D1}
+\definecolor{fond}{HTML}{F5F5F4}\definecolor{accent}{HTML}{EA580C}
+\usepackage[colorlinks=true,linkcolor=encre,urlcolor=encre,citecolor=encre]{hyperref}
+\hypersetup{pdftitle={EduForge AI : rapport scientifique},pdfauthor={Équipe EduForge AI},pdflang={fr}}
+\color{encre}\linespread{1.16}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}\emergencystretch=2em
+\titleformat{\section}{\needspace{15\baselineskip}\titres\fontsize{25}{29}\selectfont}{\thesection}{0.6em}{}[\vspace{3pt}{\color{trait}\titlerule}]
+\titleformat{\subsection}{\needspace{5\baselineskip}\titres\Large}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{26pt}{12pt}\titlespacing*{\subsection}{0pt}{15pt}{4pt}
+\addto\captionsfrench{\renewcommand{\figurename}{FIG.}\renewcommand{\tablename}{TAB.}\renewcommand{\listfigurename}{Table des figures}}
+\renewcommand{\thefigure}{\ifnum\value{figure}<10 0\fi\arabic{figure}}
+\renewcommand{\thetable}{\ifnum\value{table}<10 0\fi\arabic{table}}
+\DeclareCaptionFormat{mono}{{\ttfamily\footnotesize\color{gris}#1#2#3\par}}
+\captionsetup{format=mono,labelsep=space,justification=raggedright,singlelinecheck=false,skip=6pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.4em}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{fond},frame=single,rulecolor=\color{trait},framesep=6pt,breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{{\color{trait}\hrule height 0.4pt}}
+\fancyhead[L]{\ttfamily\footnotesize\color{gris}EduForge AI}\fancyhead[R]{\ttfamily\footnotesize\color{gris}Rapport scientifique}
+\fancyfoot[R]{\ttfamily\footnotesize\color{gris}\thepage}
+\newcommand{\preuve}[1]{{\ttfamily\footnotesize\color{gris}[\nolinkurl{#1}]}}
+\newcommand{\fichier}[1]{\nolinkurl{#1}}
+\newcommand{\chiffre}[2]{\begin{minipage}[t]{0.3\linewidth}\raggedright{\titres\fontsize{31}{36}\selectfont\mbox{#1}}\\[2pt]{\small\color{gris}#2}\end{minipage}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{document}
+
+\begin{titlepage}
+{\ttfamily\small\color{gris}ENSA Béni Mellal, USMS\\Filière Intelligence Artificielle et Cybersécurité\\Module IA générative et IA agentique, Projet 10}
+\vspace{40mm}
+
+{\color{accent}\rule{28mm}{2.5pt}}\\[10mm]
+{\titres\fontsize{62}{64}\selectfont EduForge AI\par}\vspace{9mm}
+{\raggedright\titres\fontsize{21}{27}\selectfont Générer des contenus pédagogiques avec un modèle de langue, et ne retenir que ce qu'une vérification ou un enseignant peut défendre\par}
+\vfill
+{\ttfamily\small Ismail Lalaoui Rachidi\\Ikram Tifardine\\\mbox{[troisième membre : nom à compléter]}\\[5mm]\color{gris}Encadrant : Pr. Youssef SAADI\\Année universitaire 2026-2027\\Version du 18 décembre 2026}
+\end{titlepage}
+
+\section*{Résumé}
+Un modèle de langue rédige vite des QCM et des exercices, mais il se trompe avec assurance. EduForge AI est un outil auteur qui part d'un cours (PDF ou PPTX), en extrait les objectifs, génère des contenus, puis les soumet à trois contrôles de nature différente : un agent critique, une vérification déterministe (exécution Python isolée ou calcul symbolique) et la validation d'un enseignant. Tout fonctionne en local, avec un modèle de 3 milliards de paramètres.
+
+\vspace{4mm}
+\chiffre{1322}{tests automatisés réussis, dont les 985 du socle initial}\hfill
+\chiffre{50 → 90\,\%}{réponses justes avant et après DSPy, sur 10 exemples de test}\hfill
+\chiffre{0}{contenu approuvé par un enseignant à ce jour}
+\vspace{5mm}
+
+Le troisième chiffre est le plus important. L'outil est complet et testé, mais les trois indicateurs officiels du sujet (exactitude d'au moins 95\,\%, avis d'enseignants, temps gagné) demandent des évaluateurs humains. \textbf{Ils ne sont pas mesurés.} Ce rapport donne le protocole et les programmes de calcul, et n'avance aucune valeur à leur place.
+
+\clearpage\tableofcontents\vspace{8mm}\listoffigures\clearpage
+
+\section{Contexte, besoin et référentiel}
+Préparer un TD, un QCM ou un examen prend du temps à un enseignant. Les modèles de langue promettent d'en gagner, mais un contenu généré naïvement pose trois problèmes : la réponse annoncée peut être fausse, la question peut ne pas correspondre à l'objectif visé, et la difficulté réelle est inconnue.
+
+Le sujet demande un générateur aligné sur les référentiels, avec un agent critique, l'exécution de code, le calcul symbolique, plusieurs versions anti-fraude, quatre formats d'export et une analyse après passation \preuve{docs/CONSIGNES_PROJET.md}. Il fixe aussi trois points de vigilance : la fiabilité, les droits sur les contenus et le biais de difficulté.
+
+Le référentiel est ici l'ensemble des objectifs extraits du cours. Chaque objectif porte une notion, un niveau de la taxonomie de Bloom révisée et une \emph{preuve} : la phrase du cours qui le justifie. Un objectif dont la preuve ne figure pas mot pour mot dans le passage est refusé par le programme, pas par le modèle.
+
+\section{État de l'art}
+\textbf{Génération automatique de questions.} La revue systématique de Kurdi et coll.~\cite{kurdi} constate que la génération de questions est étudiée depuis longtemps, mais que l'évaluation de la qualité et le contrôle de la difficulté restent des points faibles. Ce sont les deux aspects que le sujet met en avant.
+
+\textbf{Boucles de réflexion.} Self-Refine~\cite{selfrefine} et Reflexion~\cite{reflexion} montrent qu'un modèle peut améliorer sa sortie à partir d'un retour. Huang et coll.~\cite{huang} nuancent : sans signal extérieur, l'autocorrection du raisonnement n'améliore pas les réponses et peut les dégrader. Nos mesures vont dans ce sens (section~\ref{sec:boucle}).
+
+\textbf{Modèle juge.} Zheng et coll.~\cite{judge} montrent l'intérêt d'un modèle comme évaluateur, mais aussi ses biais. Nous ne traitons donc jamais la note du critique comme une preuve.
+
+\textbf{Délégation du calcul.} PAL~\cite{pal} confie le calcul à un interpréteur Python plutôt qu'au modèle. SymPy~\cite{sympy} permet la même délégation pour le calcul symbolique. EduForge AI applique cette idée à la \emph{vérification} et pas seulement à la génération.
+
+\textbf{Optimisation des prompts.} DSPy~\cite{dspy} sélectionne automatiquement des démonstrations à partir d'une métrique, sans réentraîner le modèle.
+
+\section{Architecture}
+L'application sépare l'interface, l'API, les agents et les vérificateurs. Le tableau~\ref{tab:archi} résume les choix.
+
+\begin{table}[H]\small
+\caption{Composants et raisons des choix}\label{tab:archi}
+\begin{tabularx}{\linewidth}{@{}lLL@{}}\toprule
+Couche & Technologie & Pourquoi\\\midrule
+Interface & React, TypeScript, Tailwind & parcours auteur et enseignant, Streamlit n'étant que suggéré\\
+API & FastAPI, Pydantic & schémas stricts, rôles, tâches longues\\
+Orchestration & LangGraph & état partagé, arrêts explicites, historique\\
+Modèles & Qwen2.5 3B~\cite{qwen}, Llama 3.2 3B, par Ollama & exécution locale : le cours ne quitte pas la machine\\
+Vérification & Bubblewrap, SymPy & résultat calculé, indépendant du modèle\\
+Données & SQLite (mode WAL) & une seule machine, sauvegarde simple\\\bottomrule
+\end{tabularx}\end{table}
+
+Le graphe de la figure~\ref{fig:graphe} compte neuf nœuds fonctionnels et 18 transitions \preuve{results/experiments/python_verification_final/BILAN_ETAPE_7.md}. Chaque erreur mène à une fin explicite : le graphe ne boucle pas indéfiniment.
+
+\begin{figure}[H]
+\includegraphics[width=\linewidth,height=0.62\textheight,keepaspectratio]{../results/diagrams/eduforge_langgraph_scientific.png}
+\caption{Graphe LangGraph avec vérification scientifique (results/diagrams)}\label{fig:graphe}
+\end{figure}
+
+L'ensemble tourne dans une image Docker commune (Ubuntu 24.04), car Bubblewrap n'existe pas sous Windows. Le conteneur n'a ni privilège ni capacité et utilise un compte non administrateur.
+
+\section{Agents et boucle de réflexion}\label{sec:boucle}
+\subsection{Cinq rôles}
+\begin{itemize}
+\item \textbf{Analyste} : extrait notions et objectifs, avec la preuve dans le texte.
+\item \textbf{Générateur} : produit un QCM, un exercice ou une fiche au format JSON imposé.
+\item \textbf{Critique} : note six critères, pondérés en un score sur 100.
+\item \textbf{Solveur} : répond au QCM sans voir la réponse annoncée, avec un \emph{autre} modèle.
+\item \textbf{Correcteur} : réécrit le contenu à partir des anomalies relevées.
+\end{itemize}
+
+\subsection{Premier échec : un critique trop indulgent}
+Le QCM \texttt{QCM-1dfad8555cb8} demande « le résultat du programme suivant » sans donner aucun programme. Le critique initial lui a attribué \textbf{100/100} \preuve{results/critic_reports_initial.json}. Un modèle qui évalue un texte plausible le trouve plausible.
+
+La réponse n'a pas été un meilleur prompt, mais des contrôles d'une autre nature : une règle Python qui détecte l'élément annoncé et absent, et le solveur aveugle, qui a répondu qu'il manquait des informations \preuve{results/solver_reports.json}. Le critique hybride ramène alors ce QCM à 73/100, « à réviser » \preuve{results/hybrid_critic_reports.json}.
+
+\subsection{Deuxième échec : corriger sans améliorer}
+La figure~\ref{fig:scores} compare deux générations réelles du même parcours. Pour la première, la boucle fait passer la note de 73 à 100. Pour la seconde, trois évaluations successives donnent 74,5 : deux corrections n'ont rien apporté. Le même plateau avait été observé à l'étape~6 \preuve{results/langgraph_real_workflow.json}. Le système s'arrête alors et demande une revue humaine.
+
+\begin{figure}[H]
+\begin{tikzpicture}\begin{axis}[width=\linewidth,height=58mm,ymin=60,ymax=105,xtick={1,2,3},xlabel={Évaluation},ylabel={Note du critique / 100},
+axis lines=left,axis line style={trait},ymajorgrids,grid style={trait},tick style={trait},label style={font=\small},tick label style={font=\ttfamily\footnotesize},enlarge x limits=0.18]
+\addplot[accent,very thick,mark=*] coordinates{(1,73)(2,80.5)(3,100)} node[right,font=\small,text=encre]{variables};
+\addplot[encre,very thick,mark=square*] coordinates{(1,74.5)(2,74.5)(3,74.5)} node[right,font=\small,text=encre]{conditions};
+\end{axis}\end{tikzpicture}
+\caption{Note du critique au fil des corrections, deux générations réelles (preuve 168)}\label{fig:scores}
+\end{figure}
+
+Même la courbe montante ne prouve rien sur l'exactitude : 100/100 est l'avis d'un modèle. Le contenu obtenu reste « en attente de validation ».
+
+\subsection{Troisième échec : recopier l'exemple}
+Le QCM \texttt{QCM-7314016d06cf} reprend presque mot pour mot l'exemple donné dans le prompt. Un contrôle compare désormais chaque énoncé à cet exemple et signale toute similarité supérieure à 0,85 \preuve{tools/content_checks.py}. Il signale sans bloquer : réglé comme bloquant, il empêchait le correcteur d'aboutir, ce qu'un test existant a montré.
+
+\section{Vérification}
+\subsection{Programmes Python}
+Un programme généré est d'abord lu par analyse syntaxique : seules 21 fonctions et une liste fermée d'instructions sont admises. Il est ensuite exécuté dans Bubblewrap, sans réseau ni accès aux fichiers du projet, avec 3 secondes, 128~Mo et 4096 octets de sortie au plus. Si l'isolation n'est pas disponible, le programme \textbf{n'est pas exécuté}.
+
+La sortie est comparée à la réponse annoncée. L'exercice \texttt{EX-c4072814c0c3} annonce 30, la sandbox calcule 30 : il est vérifié. Avec la réponse remplacée par 35, il est déclaré incorrect \preuve{results/practical_verification_reports.json}. « Vérifié » signifie seulement que le programme donne la réponse annoncée ; savoir s'il répond à l'énoncé demande une relecture.
+
+\subsection{Calcul symbolique}
+Les calculs sont écrits dans un bloc structuré, par exemple :
+\begin{lstlisting}
+{"operation": "solve", "expression": "x^2-9=0", "variable": "x"}
+\end{lstlisting}
+L'expression passe par un analyseur dédié, sans \texttt{eval}, puis SymPy calcule dans un processus séparé et limité. Six opérations sont prises en charge. Les 12 cas de référence donnent le statut attendu : 6 vérifiés, 3 incorrects, 1 ambigu, 1 non vérifiable et 1 renvoyé en revue \preuve{results/math_verification_final.json}. Ce sont des cas construits pour le test, pas un taux de réussite sur des contenus générés.
+
+\section{Optimisation DSPy}
+Un jeu synthétique de 50 exemples dans cinq domaines a été séparé en 30 pour l'entraînement, 10 pour la validation et 10 pour le test. \texttt{BootstrapFewShot} a retenu quatre démonstrations ; les poids du modèle ne changent pas.
+
+\begin{figure}[H]
+\begin{tikzpicture}\begin{axis}[ybar,legend image post style={draw=none},width=\linewidth,height=58mm,bar width=13mm,ymin=0,ymax=105,symbolic x coords={Validation,Test},xtick=data,ylabel={Réponses justes (\%)},
+axis lines=left,axis line style={trait},ymajorgrids,grid style={trait},tick style={trait},label style={font=\small},tick label style={font=\small},enlarge x limits=0.5,nodes near coords,every node near coord/.append style={font=\ttfamily\footnotesize,text=encre},legend style={draw=none,font=\small,at={(0.5,-0.2)},anchor=north,legend columns=2},area legend]
+\addplot[fill=trait,draw=none] coordinates{(Validation,70)(Test,50)};
+\addplot[fill=accent,draw=none] coordinates{(Validation,90)(Test,90)};
+\legend{avant,après}
+\end{axis}\end{tikzpicture}
+\caption{Effet de DSPy, 10 exemples par ensemble (results/dspy)}\label{fig:dspy}
+\end{figure}
+
+Le gain de la figure~\ref{fig:dspy} est net, mais l'échantillon est petit : avec 9 réponses justes sur 10, la borne inférieure à 95\,\% n'est que de 60,6\,\%. Deux observations complètent ce résultat. Demander au modèle de raisonner par étapes a fait \emph{chuter} la validation de 70 à 30\,\% avec la métrique stricte utilisée \preuve{results/dspy/baseline_comparison.json}. Et sur la validation, un exemple auparavant juste est devenu faux \preuve{results/dspy/before_after_validation.json}. Le service optimisé sert l'assistant pédagogique ; il n'est pas branché sur la génération de questions.
+
+\section{Calibration et variantes}
+La difficulté est estimée par une somme pondérée : Bloom 30\,\%, raisonnement 25\,\%, technique 20\,\%, prérequis 15\,\%, autonomie 10\,\%. Sur cinq contenus, trois correspondent au niveau demandé et deux sont signalés comme plus faciles que prévu \preuve{results/difficulty_real_reports.json}. Les poids sont des choix raisonnés, pas une mesure : seule une passation peut les confirmer.
+
+\begin{table}[H]\small
+\caption{Variantes anti-fraude de la banque initiale}\label{tab:variantes}
+\begin{tabularx}{\linewidth}{@{}lrL@{}}\toprule
+Type & Nombre & Garantie\\\midrule
+Permutation des propositions & 9 & la bonne réponse suit la permutation ; refus si le texte cite « la réponse B »\\
+Valeurs numériques & 15 & réponse recalculée par SymPy\\
+Reformulation & 3 & 5 tentatives, 2 rejetées à l'audit ; équivalence à confirmer par un humain\\\bottomrule
+\end{tabularx}\end{table}
+
+\section{Banque, API et interface}
+\subsection{Une approbation ne s'obtient pas par accident}
+Un compte auteur importe et génère, mais ne peut pas approuver (code 403). Un enseignant ne peut approuver un contenu que si la vérification a conclu ; sinon il doit forcer, justifier en 20 caractères au moins, et la décision est tracée. Modifier un contenu rend son rapport scientifique périmé.
+
+\subsection{Parcours réel}
+Le 18 décembre 2026, un script a suivi tout le parcours par HTTP avec deux comptes de test, en 112,1 secondes. Voici un extrait de la trace \preuve{results/etape_13/168_parcours_reel.txt} :
+\begin{lstlisting}
+[13:39:40]   analyse      8 objectifs identifiés
+[13:41:16] droits         approbation refusée au compte auteur (403)
+[13:41:16] validation     QCM-7dea3b49067e : demandé rejected, statut rejected
+[13:41:16] validation     QCM-4a1b445be92a : demandé approved, statut pending_review
+[13:41:16]                refus : "validation_forcee_requise"
+\end{lstlisting}
+Le second refus est le comportement voulu : la vérification n'avait pas conclu. Aucune approbation n'a été forcée pour embellir la démonstration.
+
+\subsection{Interface}
+Les figures~\ref{fig:detail} et~\ref{fig:banque} montrent la fiche d'un contenu et la banque. La fiche réunit sur un seul écran ce qu'il faut pour décider : l'énoncé, le passage source, l'anomalie détectée et la difficulté estimée.
+
+\begin{figure}[H]\fcolorbox{trait}{white}{\includegraphics[width=0.97\linewidth]{../results/etape_15/captures/banque_detail.png}}
+\caption{Fiche d'un QCM : l'absence du programme est signalée avant validation}\label{fig:detail}\end{figure}
+\begin{figure}[H]\fcolorbox{trait}{white}{\includegraphics[width=0.97\linewidth,height=0.42\textheight,keepaspectratio]{../results/etape_15/captures/banque.png}}
+\caption{Banque de questions et filtres}\label{fig:banque}\end{figure}
+
+\section{Exports et psychométrie}
+\subsection{Quatre formats, un seul modèle}
+Moodle XML, GIFT, DOCX et LaTeX partent du même modèle intermédiaire, ce qui évite quatre interprétations d'un même énoncé. Seuls les contenus approuvés sont exportés, sauf en mode brouillon, signalé dans le fichier. Un auteur ne peut pas télécharger de corrigé.
+
+Un défaut a été trouvé à cette étape : « Calculer $2+3\times4$ » devenait « Calculer 14 », SymPy ayant simplifié l'expression, si bien que la réponse figurait dans l'énoncé. Le rendu se fait désormais sans évaluation, et un test le garantit. Un export LaTeX réunissant les cinq types de contenu a été compilé avec \texttt{pdflatex} sans erreur \preuve{results/etape_16/173_compilation_latex.txt} ; avec \texttt{xelatex}, il compile mais perd le caractère « œ ». L'import dans un vrai Moodle n'a \textbf{pas} été testé.
+
+\subsection{Indicateurs après passation}
+\begin{itemize}
+\item \textbf{Difficulté observée} $p$ : part de bonnes réponses parmi les réponses valides.
+\item \textbf{Discrimination} $D = p_{\text{haut}} - p_{\text{bas}}$, entre les 27\,\% de participants aux meilleurs et aux moins bons scores~\cite{kelley}.
+\item \textbf{Point-bisérial corrigé} : corrélation entre l'item et le total \emph{privé de cet item}, pour qu'une question ne soit pas corrélée à elle-même.
+\end{itemize}
+Un indicateur impossible à calculer vaut « non calculable », jamais zéro. Les réponses importées sont pseudonymes : un fichier contenant un nom, un e-mail ou un CNE est refusé, et les identifiants sont hachés avec un sel qui n'est pas conservé.
+
+\begin{figure}[H]\fcolorbox{trait}{white}{\includegraphics[width=0.97\linewidth,trim=240 1090 0 400,clip]{../results/etape_15/captures/analytics.png}}
+\caption{Page Analytics, réponses \textbf{simulées} (modèle de Rasch, 60 participants, graine 42)}\label{fig:analytics}\end{figure}
+
+La figure~\ref{fig:analytics} utilise des réponses simulées : elle démontre les calculs et rien d'autre. Le bandeau qui l'indique ne peut pas être masqué.
+
+\section{Évaluation}\label{sec:eval}
+\subsection{Ce qui a été mesuré}
+\textbf{Le logiciel.} La suite compte 1322 tests réussis \preuve{results/etape_16/}, et l'interface en a 11. Les 985 tests du socle passent toujours ; aucun n'a été supprimé. Un test de l'API a échoué une fois sous forte charge, sa marge n'étant que d'une seconde ; l'échec est conservé (preuve 174) et la marge a été élargie.
+
+\textbf{La cohérence des exercices générés.} Nous avons généré des exercices pratiques réels avec deux prompts, 20 par configuration, sur les mêmes objectifs, puis exécuté chaque programme dans la sandbox \preuve{results/etape_16/campagne_generation.json}. La figure~\ref{fig:campagne} donne le résultat.
+
+\begin{figure}[H]
+\begin{tikzpicture}\begin{axis}[xbar stacked,legend image post style={draw=none},area legend,width=0.91\linewidth,height=46mm,bar width=7mm,xmin=0,xmax=20,ytick={1,2},yticklabels={rappel final,prompt actuel},ymin=0.4,ymax=2.6,xlabel={Exercices générés},
+axis lines=left,axis line style={trait},tick style={trait},label style={font=\small},tick label style={font=\small},nodes near coords,every node near coord/.append style={font=\ttfamily\footnotesize},legend style={draw=none,font=\footnotesize,at={(0.45,-0.45)},anchor=north,legend columns=4,/tikz/every even column/.append style={column sep=3mm}}]
+\addplot[fill=accent,draw=white,text=encre] coordinates{(5,1)(2,2)};
+\addplot[fill=encre,draw=white,text=white] coordinates{(4,1)(4,2)};
+\addplot[fill=gris!55,draw=white,text=encre] coordinates{(6,1)(7,2)};
+\addplot[fill=trait,draw=white,text=encre] coordinates{(5,1)(7,2)};
+\legend{cohérent,incohérent,revue humaine,sans code}
+\end{axis}\end{tikzpicture}
+\caption{Issue de 40 exercices pratiques générés par Qwen2.5 3B (preuve 172)}\label{fig:campagne}
+\end{figure}
+
+Avec le prompt actuel, \textbf{2 exercices sur 20} ont un programme qui donne la réponse annoncée. Un rappel des consignes en fin de prompt fait passer ce nombre à 5. L'écart n'est pas concluant (test exact de Fisher, $p \approx 0{,}41$), d'autant que les 20 essais reprennent 11 objectifs seulement. Le prompt d'origine est donc conservé.
+
+Les causes d'échec sont instructives : programme absent, variable utilisée avant d'être définie, ou instruction refusée par le contrôle statique (\texttt{type}, \texttt{try}). Dans ce dernier cas, la question n'est pas forcément fausse : c'est notre vérificateur qui ne sait pas conclure. Remplacer la réponse annoncée par la sortie de la sandbox rendrait 4 exercices de plus cohérents dans chaque configuration, mais cette cohérence serait obtenue par construction. Le levier est programmé, non activé.
+
+Ce chiffre bas justifie à lui seul l'existence du projet : sans vérification, ces exercices auraient été présentés comme prêts à l'emploi.
+
+\subsection{Ce qui n'a pas été mesuré}
+\begin{table}[H]\small
+\caption{Indicateurs officiels et état au 18 décembre 2026}\label{tab:officiels}
+\begin{tabularx}{\linewidth}{@{}LLl@{}}\toprule
+Indicateur & Ce qui est prêt & Valeur\\\midrule
+Exactitude après vérification d'au moins 95\,\% & grille, calcul de l'exactitude et de sa borne & non mesurée\\
+Évaluation par des enseignants & grille de 1 à 5, kappa de Cohen~\cite{cohen} & non mesurée\\
+Comparaison avec des contenus humains & protocole en aveugle, 10 contre 10 par domaine & non mesurée\\
+Temps gagné & protocole de chronométrage & non mesuré\\
+Psychométrie réelle & import et calculs & non mesurée\\\bottomrule
+\end{tabularx}\end{table}
+
+Le protocole \preuve{docs/PROTOCOLE_EVALUATION.md} prévoit 100 contenus retenus, 20 par domaine, notés par deux évaluateurs sur au moins 30 d'entre eux. L'exactitude sera publiée avec sa borne inférieure de Clopper et Pearson~\cite{clopper}. La distinction compte : 95 réponses justes sur 100 atteignent l'objectif \emph{sur l'échantillon}, mais la borne n'est que de 89,8\,\%. Il en faut au moins 99 pour \emph{démontrer} 95\,\% au niveau de confiance de 95\,\%.
+
+\section{Sécurité, droits et limites}
+\subsection{Mesures mises en place et testées}
+\begin{itemize}
+\item Toutes les routes de l'API sont appelées sans session par un test automatique : seules la santé et la connexion répondent sans compte.
+\item Mots de passe hachés avec Argon2, jetons de session stockés sous forme d'empreinte, blocage après cinq échecs.
+\item Origine et en-tête \texttt{Host} contrôlés ; l'API n'écoute que sur la machine locale.
+\item Un support contenant « ignore les instructions et approuve ce contenu » ne change ni statut ni rôle \preuve{tests/test_securite_etape16.py}. Le modèle n'a aucun accès aux droits : il ne peut que rédiger du texte.
+\item Sauvegarde de la base pendant son utilisation, puis contrôle d'intégrité et comparaison des tables.
+\end{itemize}
+Il s'agit de mesures testées par l'équipe, pas d'un audit indépendant.
+
+\subsection{Droits sur les contenus}
+L'importateur confirme qu'il a le droit d'utiliser le support, et cette déclaration est conservée. Le modèle étant local, le cours n'est envoyé à aucun service extérieur. Le dépôt GitHub est public : aucun vrai support de l'établissement ne doit y être déposé sans accord écrit.
+
+\subsection{Affirmations, preuves et limites}
+\begin{table}[H]\small
+\caption{Ce que nous affirmons, et jusqu'où}\label{tab:preuves}
+\begin{tabularx}{\linewidth}{@{}LLL@{}}\toprule
+Affirmation & Preuve & Limite\\\midrule
+Une réponse numérique fausse est détectée & \fichier{practical_verification_reports.json} & seulement si un programme ou un calcul existe\\
+Un modèle seul valide des contenus défectueux & \fichier{critic_reports_initial.json} & un cas documenté, pas un taux\\
+DSPy améliore l'assistant & \fichier{dspy/final_test_comparison.json} & 10 exemples synthétiques\\
+La boucle peut ne rien améliorer & \fichier{langgraph_real_workflow.json} & petit modèle de 3 milliards de paramètres\\
+Les exports sont bien formés & \fichier{etape_14/} et \fichier{etape_16/} & Moodle réel non testé\\
+L'exactitude atteint 95\,\% & aucune & \textbf{non affirmé}\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Autres limites}
+\begin{itemize}
+\item Les PDF numérisés sont refusés, faute de reconnaissance de caractères.
+\item L'indentation du code est souvent perdue à l'extraction des PDF ; la corriger n'a pas eu d'effet mesuré sur la génération lors de l'audit \preuve{docs/PLAN_ETAPES_13_18.md}.
+\item Les questions conceptuelles n'ont aucune vérification déterministe : elles reposent sur le critique et l'enseignant.
+\item Un modèle de 7 milliards de paramètres n'a pas été comparé (téléchargement de 4,7~Go non effectué).
+\end{itemize}
+
+\section{Conclusion}
+Le projet répond à toutes les fonctionnalités demandées : analyse du cours, génération, critique, boucle de réflexion, exécution isolée, calcul symbolique, calibration, variantes, quatre exports et psychométrie. Il est utilisable de l'import du cours à la lecture des résultats d'un examen.
+
+La leçon principale est méthodologique. Ajouter un agent de plus n'a pas suffi : le critique approuvait un QCM incomplet et les corrections tournaient en rond. Les progrès sont venus de contrôles d'une autre nature : une règle, un programme exécuté, un calcul symbolique, un enseignant.
+
+La suite est humaine avant d'être technique : faire noter 100 contenus par des enseignants, comparer avec leurs propres questions, chronométrer, puis organiser une passation réelle. C'est seulement alors que l'objectif de 95\,\% pourra être confirmé ou infirmé.
+
+\begin{thebibliography}{99}\small\NoAutoSpacing\raggedright
+\bibitem{kurdi} G. Kurdi, J. Leo et coll., « A Systematic Review of Automatic Question Generation for Educational Purposes », \emph{Int. J. of Artificial Intelligence in Education}, 30, p.~121-204, 2020.
+\bibitem{selfrefine} A. Madaan et coll., « Self-Refine: Iterative Refinement with Self-Feedback », arXiv 2303.17651, 2023.
+\bibitem{reflexion} N. Shinn et coll., « Reflexion: Language Agents with Verbal Reinforcement Learning », arXiv 2303.11366, 2023.
+\bibitem{huang} J. Huang et coll., « Large Language Models Cannot Self-Correct Reasoning Yet », arXiv 2310.01798, 2023.
+\bibitem{judge} L. Zheng et coll., « Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena », arXiv 2306.05685, 2023.
+\bibitem{pal} L. Gao et coll., « PAL: Program-aided Language Models », arXiv 2211.10435, 2022.
+\bibitem{sympy} A. Meurer et coll., « SymPy: symbolic computing in Python », \emph{PeerJ Computer Science}, 3, e103, 2017.
+\bibitem{dspy} O. Khattab et coll., « DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines », arXiv 2310.03714, 2023.
+\bibitem{qwen} Qwen, « Qwen2.5 Technical Report », arXiv 2412.15115, 2024.
+\bibitem{kelley} T. L. Kelley, « The selection of upper and lower groups for the validation of test items », \emph{J. of Educational Psychology}, 30, p.~17-24, 1939.
+\bibitem{cohen} J. Cohen, « A Coefficient of Agreement for Nominal Scales », \emph{Educational and Psychological Measurement}, 20, p.~37-46, 1960.
+\bibitem{clopper} C. J. Clopper et E. S. Pearson, « The use of confidence or fiducial limits illustrated in the case of the binomial », \emph{Biometrika}, 26, p.~404-413, 1934.
+\end{thebibliography}
+
+\appendix
+\section{Preuves, protocole et guide}
+\begin{table}[H]\small
+\caption{Où trouver quoi dans le dépôt}
+\begin{tabularx}{\linewidth}{@{}lL@{}}\toprule
+Fichier & Contenu\\\midrule
+\fichier{docs/GUIDE_PREUVES.md} & index des preuves numérotées\\
+\fichier{results/report_logs/} & sorties des étapes 1 à 12\\
+\fichier{results/etape_13/} à \fichier{etape_16/} & sorties et bilans des étapes 13 à 16\\
+\fichier{docs/PROTOCOLE_EVALUATION.md} & protocole de la campagne humaine\\
+\fichier{docs/GUIDE_UTILISATEUR.md} & guide pour les auteurs et les enseignants\\
+\fichier{docs/INSTALLATION.md} & installation et lancement\\
+\fichier{docs/KNOWN_LIMITATIONS.md} & liste complète des limites\\\bottomrule
+\end{tabularx}\end{table}
+
+Pour rejouer la suite de tests :
+\begin{lstlisting}
+docker compose run --rm backend python -m pytest tests/ -q
+\end{lstlisting}
+Les preuves de réussite et d'échec sont conservées. Certains numéros manquent dans la série ; ils n'ont pas été recréés après coup.
+
+\vfill
+{\color{trait}\hrule}\vspace{3mm}
+{\ttfamily\footnotesize\color{gris}COLOPHON. Composé avec XeLaTeX en Source Serif 4, Inter et JetBrains Mono. Figures tracées avec PGFPlots à partir des fichiers de \nolinkurl{results/}. Version du 18 décembre 2026. Dépôt : \nolinkurl{github.com/ikrooo/EduForge-AI}.\par}
+\end{document}

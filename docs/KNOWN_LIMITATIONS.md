@@ -102,11 +102,14 @@
   sont écrits à la main d'après `backend/schemas.py`, pas
   générés depuis OpenAPI : un champ modifié côté serveur doit
   l'être aussi dans ce fichier.
-- La page Analytics affiche « Indisponible » : sa route arrive
-  à l'étape 15.
-- Exports : l'import réel dans un Moodle n'a pas été testé, ni la
-  compilation des fichiers LaTeX (aucune distribution TeX dans
-  l'environnement Docker, faute de place disque).
+- Analytics : aucune passation réelle ; les réponses simulées ne
+  prouvent rien sur les questions.
+- 2 exercices pratiques générés sur 20 sont cohérents avec le prompt
+  actuel ; le contrôle statique refuse `type`, `try` et les méthodes.
+- Le test d'injection couvre les statuts et les droits, pas
+  l'influence du texte piégé sur la rédaction du modèle.
+- Exports : l'import réel dans un Moodle n'a pas été testé. L'export
+  LaTeX se compile avec `pdflatex` ; `xelatex` perd le « œ ».
 - Exports DOCX : la formule est écrite en OMML sous forme linéaire
   (`x^2 - 9 = 0`), pas en équation structurée.
 - Exports GIFT : le corrigé des questions ouvertes est omis, GIFT

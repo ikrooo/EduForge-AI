@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Cadre } from "./components/Cadre";
-import { Indisponible, MessageErreur } from "./components/ui";
+import { MessageErreur } from "./components/ui";
+import { Analytics } from "./pages/Analytics";
 import { Assistant } from "./pages/Assistant";
 import { Banque } from "./pages/Banque";
 import { Connexion } from "./pages/Connexion";
@@ -36,15 +37,7 @@ export function Routes_() {
         <Route path="variantes" element={<Variantes />} />
         <Route path="assistant" element={<Assistant />} />
         <Route path="exports" element={<Exports />} />
-        <Route
-          path="analytics"
-          element={
-            <Indisponible
-              titre="Analytics"
-              raison="L'analyse psychométrique (difficulté et discrimination observées) arrive à l'étape 15 : elle exige des réponses réelles d'étudiants, qui ne sont pas encore importées."
-            />
-          }
-        />
+        <Route path="analytics" element={<Analytics />} />
         <Route path="*" element={<p>Page introuvable.</p>} />
       </Route>
     </Routes>

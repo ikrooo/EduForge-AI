@@ -1,6 +1,6 @@
 # Bilan de l'étape 14 : exports pédagogiques
 
-Date : 18 décembre 2026. Statut : **code livré et testé ; import Moodle et compilation LaTeX non testés**.
+Date : 18 décembre 2026. Statut : **code livré et testé ; import Moodle réel non testé ; compilation LaTeX testée à l'étape 16 (preuve 173)**.
 
 ## Livré
 
@@ -26,4 +26,4 @@ Règles appliquées : sans brouillon, seuls les contenus approuvés sont export�
 ## Non fait
 
 - Import réel dans un Moodle (instance de l'école ou conteneur local) : **non testé**.
-- Compilation réelle des fichiers LaTeX : **non testée**.
+- Compilation des fichiers LaTeX : faite depuis, à l'étape 16 (preuve 173).

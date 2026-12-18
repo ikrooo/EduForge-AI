@@ -1,0 +1,30 @@
+................................F....................................... [ 29%]
+........................................................................ [ 58%]
+........................................................................ [ 88%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+_________________________ test_fenetre_de_cinq_minutes _________________________
+
+client = <starlette.testclient.TestClient object at 0x72f2ca73ffb0>
+
+    def test_fenetre_de_cinq_minutes(client):
+    
+        creer_compte(client, "prof", "enseignant")
+    
+        for _ in range(5):
+            connecter(client, "prof", "faux")
+    
+        attente = int(connecter(client, "prof").headers["retry-after"])
+        assert 295 <= attente <= 301
+    
+        avancer(client, 299)
+        r = connecter(client, "prof")
+    
+>       assert r.status_code == 429
+E       assert 200 == 429
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_api_auth.py:436: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_api_auth.py::test_fenetre_de_cinq_minutes - assert 200 == 429
+1 failed, 244 passed in 147.49s (0:02:27)

@@ -22,7 +22,7 @@ Conserver les preuves des réussites ainsi que les
 ### results/etape_13/ à results/etape_16/
 
 Résultats terminaux des étapes 13 à 16, numérotés
-à partir de 155. Seul `etape_13/` existe à ce jour.
+à partir de 155.
 
 ### results/experiments/
 
@@ -99,6 +99,14 @@ Exemple :
   239,58 secondes (preuve 166).
 - Interface React (route de l'avis du critique), 1236 tests :
   225,29 secondes (preuve 167).
+- Parcours réel par l'API : 112,1 secondes (preuve 168).
+- Exports, première exécution interrompue (preuve 169), puis
+  1280 tests réussis (preuve 170).
+- Campagne de 40 générations réelles (preuve 172).
+- Compilation d'un export LaTeX (preuve 173).
+- Suite complète, 1 échec dû à une marge de temps (preuve 174,
+  conservée), puis 1322 tests réussis (preuve 175).
+- Le numéro 171 n'a pas été attribué.
 - Réponse de /api/health sur le serveur réel, Ollama
   démarré, le 16 décembre 2026 (preuve 157).
 - 6 contenus originaux.

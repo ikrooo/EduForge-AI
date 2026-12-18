@@ -107,11 +107,32 @@ describe("fiche d'un contenu", () => {
   });
 });
 
-describe("fonctions sans backend", () => {
-  it("signale l'analyse psychométrique comme indisponible", async () => {
+describe("analyse psychométrique", () => {
+  const SESSION = {
+    session_id: "PAS-1", titre: "Démonstration", cree_le: 1797600000, synthetique: true, participants: 60,
+  };
+  const DETAIL = {
+    ...SESSION,
+    items: [{ item: "QCM-1", notion: "Boucles", reponses: 60, p: 0.25, d: -0.1, point_biserial: null,
+      niveau_observe: "Difficile", diagnostic: "à examiner en priorité", score_estime: 33.5 }],
+    distribution: [{ score: 0, effectif: 45 }, { score: 1, effectif: 15 }],
+    comparaison: { effectif: 1, spearman: null },
+    rejets: [], nombre_rejets: 0, avertissements: [],
+  };
+
+  it("affiche le bandeau des données synthétiques", async () => {
+    serveur({ "/api/auth/me": enseignant, "/api/health": SANTE,
+      "/api/analytics/sessions": [{ ...SESSION, items: 1 }], "/api/analytics/sessions/PAS-1": DETAIL });
+    afficher("/analytics");
+    expect(await screen.findByRole("note")).toHaveTextContent("Données synthétiques");
+    expect(screen.getByText("à examiner en priorité")).toBeInTheDocument();
+    expect(screen.getAllByText("non calculable").length).toBeGreaterThan(0);
+  });
+
+  it("est réservée aux enseignants", async () => {
     serveur({ "/api/auth/me": auteur, "/api/health": SANTE });
     afficher("/analytics");
-    expect(await screen.findByText("Indisponible.")).toBeInTheDocument();
+    expect(await screen.findByText(/Réservée aux comptes enseignant/)).toBeInTheDocument();
   });
 });
 

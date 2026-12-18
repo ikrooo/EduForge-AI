@@ -97,3 +97,10 @@ __pycache__/
 .taste-skill/
 graphify-out/
 *.tsbuildinfo
+
+# Compilation LaTeX
+rapport/*.aux
+rapport/*.log
+rapport/*.toc
+rapport/*.lof
+rapport/*.out

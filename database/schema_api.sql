@@ -113,3 +113,23 @@ CREATE TABLE IF NOT EXISTS critic_reviews (
     payload_json TEXT NOT NULL,
     created_at REAL NOT NULL
 );
+
+-- Passation : reponses anonymes d'un groupe d'etudiants (etape 15).
+CREATE TABLE IF NOT EXISTS sessions_passation (
+    session_id TEXT PRIMARY KEY,
+    titre TEXT NOT NULL,
+    cree_par TEXT REFERENCES users(user_id),
+    cree_le REAL NOT NULL,
+    synthetique INTEGER NOT NULL CHECK (synthetique IN (0, 1)),
+    import_json TEXT NOT NULL
+);
+
+-- participant : empreinte salee ; le sel n'est pas conserve.
+CREATE TABLE IF NOT EXISTS reponses (
+    session_id TEXT NOT NULL
+        REFERENCES sessions_passation(session_id) ON DELETE CASCADE,
+    participant TEXT NOT NULL,
+    item TEXT NOT NULL,
+    correct INTEGER CHECK (correct IN (0, 1)),
+    PRIMARY KEY (session_id, participant, item)
+);

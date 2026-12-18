@@ -14,7 +14,7 @@ from config import APP_NAME
 
 from backend.errors import REPONSES_ERREUR, installer_erreurs
 from backend.routers import (
-    auth, contents, documents, exports, health, jobs, variants
+    analytics, auth, contents, documents, exports, health, jobs, variants
 )
 from backend.security import LimiteCorps, VerificationOrigine
 from backend.services import generation
@@ -67,6 +67,7 @@ def create_app(settings: Settings) -> FastAPI:
     app.include_router(jobs.router)
     app.include_router(variants.router)
     app.include_router(exports.router)
+    app.include_router(analytics.router)
 
     return app
 
