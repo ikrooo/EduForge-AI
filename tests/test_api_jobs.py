@@ -672,3 +672,22 @@ def test_runner_mort_interrompu(tmp_path):
 
     assert second.detail("JOB-mort")["statut"] == "interrupted"
     assert not (dossier / "RUN-mort.lock").exists()
+
+
+def test_base_anterieure_migree(tmp_path):
+
+    import sqlite3
+
+    from backend.store import Store
+
+    chemin = tmp_path / "ancienne.db"
+    Store(chemin)
+    with sqlite3.connect(chemin) as brute:
+        brute.execute("ALTER TABLE jobs DROP COLUMN runner_id")
+
+    Store(chemin)
+
+    with sqlite3.connect(chemin) as brute:
+        colonnes = {c[1] for c in brute.execute("PRAGMA table_info(jobs)")}
+
+    assert "runner_id" in colonnes

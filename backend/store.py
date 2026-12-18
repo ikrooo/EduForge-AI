@@ -86,6 +86,17 @@ def vers_document(ligne):
     }
 
 
+def migrer(connexion):
+    """Colonnes ajoutees apres la creation d'une base existante."""
+
+    colonnes = {
+        ligne[1] for ligne in connexion.execute("PRAGMA table_info(jobs)")
+    }
+
+    if "runner_id" not in colonnes:
+        connexion.execute("ALTER TABLE jobs ADD COLUMN runner_id TEXT")
+
+
 class Store:
 
     def __init__(self, db_path):
@@ -98,6 +109,7 @@ class Store:
             connexion.executescript(
                 SCHEMA_API.read_text(encoding="utf-8")
             )
+            migrer(connexion)
             connexion.execute(
                 "INSERT OR IGNORE INTO cles VALUES ('tentatives', ?)",
                 (secrets.token_hex(32),)
