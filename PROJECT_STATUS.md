@@ -18,7 +18,7 @@
 | 10 | Calibration | Terminé |
 | 11 | Variantes | Terminé |
 | 12 | SQLite | Terminé |
-| 13 | React et FastAPI | En cours (API : socle, comptes) |
+| 13 | React et FastAPI | En cours (API : socle, comptes, import) |
 | 14 | Exports pédagogiques | À réaliser |
 | 15 | Psychométrie | À réaliser |
 | 16 | Évaluation et intégration finale | À réaliser |
@@ -27,12 +27,13 @@
 
 ## Résultats techniques confirmés
 
-- Tests automatisés : 1080/1080, dont les 985 du socle.
+- Tests automatisés : 1120/1120, dont les 985 du socle.
 - Durée à la fin de l'étape 12 : 107,78 s (preuve 152).
 - Durée avant publication sur GitHub : 102,52 s (preuve 154).
 - Durée dans l'environnement Docker commun : 75,31 s (preuve 155).
 - Durée avec le socle de l'API : 94,57 s (preuve 158).
 - Durée avec les comptes et sessions : 112,31 s (preuve 159).
+- Durée avec l'import des supports : 136,11 s (preuve 160).
 - Contenus originaux : 6.
 - QCM originaux : 3.
 - Exercices originaux : 2.
