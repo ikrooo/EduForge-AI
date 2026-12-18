@@ -35,13 +35,35 @@ docker compose build backend
 docker compose run --rm backend python -m pytest tests/ -q
 ```
 
-Résultat attendu : 985 tests réussis.
+Résultat attendu : 1037 tests réussis (les 985 du socle
+et 52 pour l'API).
 
 Initialiser la banque SQLite :
 
 ```bash
 docker compose run --rm backend python -c "from database.repository import QuestionBank; from database.importer import import_existing_results; print(import_existing_results(QuestionBank()))"
 ```
+
+Démarrer l'API :
+
+```bash
+docker compose up backend
+```
+
+Vérifier son état sur <http://localhost:8010/api/health> :
+
+- `ollama` : Ollama répond ;
+- `modeles_manquants` : modèles à télécharger avec `ollama pull` ;
+- `sandbox` : Bubblewrap exécute réellement du code isolé.
+
+La documentation interactive est sur <http://localhost:8010/docs>.
+
+Utiliser `localhost`, pas 127.0.0.1 : le navigateur les
+traite comme deux sites différents, et la session
+ne serait pas transmise depuis le frontend.
+
+Après une modification du code, relancer l'API avec
+`docker compose restart backend`.
 
 La banque et les fichiers importés sont conservés dans
 deux volumes Docker. `docker compose down` les garde ;
@@ -51,6 +73,8 @@ Réglages facultatifs dans `.env` :
 
 - `EDUFORGE_PORT` : port local de l'API (8010 par défaut).
 - `OLLAMA_URL_DOCKER` : adresse d'Ollama vue du conteneur.
+- `EDUFORGE_FRONTEND_ORIGIN` : adresse du frontend autorisée
+  à appeler l'API (`http://localhost:5173` par défaut).
 
 Vérifié sous Windows avec Docker Desktop. macOS et Linux
 n'ont pas encore été testés par le groupe.
@@ -174,13 +198,14 @@ Résultat de référence :
 
 python -m pytest tests/ -q --tb=short
 
-Dernier résultat confirmé sur la machine initiale :
-985 tests réussis.
-
-Ce résultat doit être reproduit sur la nouvelle machine.
+Résultat attendu : 1037 tests réussis.
 
 Les tests de sandbox nécessitent un environnement
 Linux compatible avec Bubblewrap.
+
+Démarrer l'API sans Docker :
+
+uvicorn backend.main:application --factory --port 8010
 
 ## 8. Reprendre le développement
 
@@ -197,7 +222,8 @@ Créer une branche dédiée aux développements restants.
 
 Ne pas reconstruire les agents ou la banque SQLite.
 
-L'interface React et FastAPI reste à développer.
+L'API FastAPI est commencée dans `backend/` ;
+l'interface React reste à développer.
 
 ## 9. Preuves scientifiques
 

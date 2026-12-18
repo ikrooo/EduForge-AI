@@ -1,6 +1,8 @@
 # Environnement commun EduForge AI : Python 3.12, Bubblewrap et dependances verrouillees.
 # Le code n'est pas copie dans l'image : compose.yaml monte le depot dans /app.
-FROM ubuntu:24.04
+# Miroir public de l'image officielle (meme empreinte) : Docker Hub limite les
+# telechargements anonymes, ce qui bloquait la CI (erreur 429).
+FROM mirror.gcr.io/library/ubuntu:24.04
 
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \

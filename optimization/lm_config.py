@@ -1,14 +1,11 @@
-import os
-
 import dspy
 
+import config
 
-MODEL_NAME = "qwen2.5:3b"
 
-OLLAMA_BASE_URL = os.environ.get(
-    "OLLAMA_BASE_URL",
-    "http://127.0.0.1:11434"
-).rstrip("/")
+MODEL_NAME = config.OLLAMA_MODEL
+
+OLLAMA_BASE_URL = config.OLLAMA_BASE_URL.rstrip("/")
 
 
 def create_lm(

@@ -16,6 +16,11 @@ OLLAMA_BASE_URL = os.getenv(
 
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:3b")
 
+# Modele different du generateur, pour une reponse independante.
+OLLAMA_SOLVER_MODEL = os.getenv(
+    "OLLAMA_SOLVER_MODEL", "llama3.2:3b"
+)
+
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.1"))
 LLM_TIMEOUT = int(os.getenv("LLM_TIMEOUT", "180"))
 LLM_CONTEXT_SIZE = int(os.getenv("LLM_CONTEXT_SIZE", "4096"))

@@ -5,7 +5,11 @@ from langchain_core.messages import (
     HumanMessage
 )
 
-from config import BASE_DIR, MAX_RETRIES
+from config import (
+    BASE_DIR,
+    MAX_RETRIES,
+    OLLAMA_SOLVER_MODEL
+)
 from tools.llm import get_llm
 
 from agents.critic_schemas import SolverResult
@@ -16,7 +20,7 @@ SOLVER_PROMPT_PATH = (
     BASE_DIR / "prompts" / "solver.txt"
 )
 
-SOLVER_MODEL = "llama3.2:3b"
+SOLVER_MODEL = OLLAMA_SOLVER_MODEL
 
 
 def solve_qcm(item: GeneratedQCM, llm=None):

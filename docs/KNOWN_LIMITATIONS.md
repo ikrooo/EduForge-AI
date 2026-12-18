@@ -67,6 +67,9 @@
 ## Évaluation
 
 - Les 985 tests ne prouvent pas une exactitude de 95 %.
+- Le programme DSPy a été optimisé et mesuré avec
+  `qwen2.5:3b`. Si `OLLAMA_MODEL` change, son score
+  de test ne s'applique plus.
 - L'évaluation humaine reste à réaliser.
 - La comparaison IA/humains reste à réaliser.
 - Le temps gagné reste à mesurer.

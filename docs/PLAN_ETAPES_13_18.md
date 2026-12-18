@@ -160,7 +160,7 @@ Chaque lot est une branche `feature/<lot>` et une pull request relue par un autr
 **Fichiers :** créer `backend/main.py`, `backend/settings.py`, `backend/routers/health.py`, `tests/conftest.py` (fixtures `client` sur base temporaire et `client_sans_ollama` sur un port fermé), `tests/test_api_health.py` ; modifier `optimization/lm_config.py`, `agents/solver.py`.
 **Produit :** `create_app(settings: Settings) -> FastAPI` ; `Settings(db_path: Path, upload_dir: Path, frontend_origin: str, session_hours: int = 8, max_upload_mb: int = 20)` ; `load_settings() -> Settings`.
 
-- [ ] Écrire les tests, les voir échouer :
+- [x] Écrire les tests, les voir échouer :
 
 ```python
 def test_sante_sans_ollama(client_sans_ollama):
@@ -181,10 +181,10 @@ def test_dspy_lit_la_meme_url_que_les_agents():
     assert sortie.stdout.strip() == "http://exemple.test:1"
 ```
 
-- [ ] `lm_config.py` importe `OLLAMA_BASE_URL` et `OLLAMA_MODEL` depuis `config` ; `solver.py` lit `OLLAMA_SOLVER_MODEL`, défaut `llama3.2:3b`.
-- [ ] `GET /api/health` renvoie `api`, `ollama`, `modeles_manquants`, `sandbox` (exécution réelle de `print(1)` par `execute_python`, résultat mis en cache 60 s).
-- [ ] Erreurs uniformes : `{"code": str, "message": str}`, sans trace ni chemin interne.
-- [ ] Suite complète verte. Commit.
+- [x] `lm_config.py` importe `OLLAMA_BASE_URL` et `OLLAMA_MODEL` depuis `config` ; `solver.py` lit `OLLAMA_SOLVER_MODEL`, défaut `llama3.2:3b`.
+- [x] `GET /api/health` renvoie `api`, `ollama`, `modeles_manquants`, `sandbox` (exécution réelle de `print(1)` par `execute_python`, résultat mis en cache 60 s).
+- [x] Erreurs uniformes : `{"code": str, "message": str}`, sans trace ni chemin interne. Les lots suivants lèvent `ErreurAPI(statut, code, message, headers=None)`, jamais `HTTPException`, dont le texte n'est pas transmis.
+- [x] Suite complète verte. Commit.
 
 ### Lot 13.2 : comptes, sessions, rôles
 
@@ -195,7 +195,7 @@ Tables : `users`, `sessions` (empreinte SHA-256 du jeton, expiration), `audit_lo
 
 | Test | Attendu |
 |---|---|
-| `test_route_protegee_sans_session` | 401 sur toute route sauf `/api/health` et `/api/auth/login` (parcours automatique de `app.routes`) |
+| `test_route_protegee_sans_session` | 401 sur toute route sauf `/api/health` et `/api/auth/login` (parcours de `app.openapi()["paths"]`, en vérifiant que la liste contient une route connue : `app.routes` ne montre pas les routes des routeurs inclus) |
 | `test_auteur_ne_peut_pas_valider` | 403 sur `POST /api/contents/{id}/review` |
 | `test_cookie_session` | `HttpOnly`, `SameSite=Strict` |
 | `test_session_expiree` | 401 après 8 h (horloge injectée) |
@@ -243,7 +243,7 @@ Règle d'approbation, appliquée par le service avant `BankManagement.review` :
 | absent ou périmé | refusée (409), « lancer la vérification » |
 | tout statut, avec anomalie majeure ou critique de `check_content` | refusée (409) ; c'est le cas de `QCM-1dfad8555cb8` |
 
-Autres règles : le validateur enregistré est toujours l'utilisateur connecté ; l'API n'expose que le statut SQL ; un doublon renvoie 409 avec l'identifiant existant ; une variante hérite du rapport de son original sauf si elle a le sien.
+Autres règles : le validateur enregistré est toujours l'utilisateur connecté ; l'API n'expose que le statut SQL ; un doublon renvoie 409 avec l'identifiant existant dans le message ; une variante hérite du rapport de son original sauf si elle a le sien.
 
 Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modification`, `test_relecteur_impose_par_session`, `test_statut_unique_expose`, `test_vue_etudiant_sans_corrige` (clés `correct_answer`, `expected_answer`, `explanation`, `solution_code`, `evidence` absentes de `student_view(item)`).
 
