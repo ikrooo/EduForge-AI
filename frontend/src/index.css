@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Palette d'AGENTS.md. L'orange #F97316 n'atteint que 2,8:1 sur blanc :
+   jamais pour du texte. #EA580C (3,6:1) est reserve aux grands titres ;
+   le texte sur fond orange est bleu nuit (6,4:1). */
+@theme {
+  --color-orange: #f97316;
+  --color-orange-fonce: #ea580c;
+  --color-nuit: #0f172a;
+  --color-creme: #fff7ed;
+  --color-casse: #fafaf9;
+  --color-valide: #16a34a;
+  --color-erreur: #dc2626;
+  --color-trait: #e7e5e4;
+  --color-gris: #57534e;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace;
+}
+
+body {
+  background: var(--color-casse);
+  color: var(--color-nuit);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-nuit);
+  outline-offset: 2px;
+}
+
+.chiffres {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

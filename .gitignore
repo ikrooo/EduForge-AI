@@ -90,3 +90,10 @@ Thumbs.db
 *.key
 *.bak
 __pycache__/
+
+# Captures et outils de design
+.design-check/
+.playwright-cli/
+.taste-skill/
+graphify-out/
+*.tsbuildinfo
