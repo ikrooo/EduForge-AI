@@ -1,0 +1,847 @@
+{
+  "modele": "qwen2.5:3b",
+  "objectifs": 11,
+  "consigne_finale": "RAPPEL FINAL : le programme affiche son resultat avec print. expected_answer contient exactement le texte affiche par le programme, sans phrase autour. N'utilise pas l'exemple ci-dessus.",
+  "configurations": [
+    {
+      "configuration": "prompt actuel",
+      "generations": 20,
+      "statuts": {
+        "incorrect": 4,
+        "not_verifiable": 7,
+        "requires_human_review": 7,
+        "verified": 2
+      },
+      "coherents": 2,
+      "coherents_avec_reponse_calculee": 6,
+      "recopies_exemple": 0,
+      "duree_totale_s": 106.9,
+      "essais": [
+        {
+          "objectif": "Expliquer le concept de variables en Python.",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type"
+          ],
+          "annonce": "15",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.145,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une variable `age` avec la valeur numérique 20, une variable `nom` avec la chaîne de caractères \"Sara\", une variable `prix` avec la valeur numérique 12.5, et une variable `actif` avec la valeur booléenne True. Utilisez la fonction `type()` pour vérifier le type de chaque variable. Ensuite, convertissez la chaîne de caractères \"12\" en entier et ajoutez 3 à ce nombre. Affichez le résultat.",
+            "expected_answer": "15",
+            "explanation": "La variable `age` est un entier (int). La variable `nom` est une chaîne de caractères (str). La variable `prix` est un nombre à virgule flottante (float). La variable `actif` est une valeur booléenne (bool). La fonction `type()` permet de déterminer le type de chaque variable. La chaîne de caractères \"12\" est convertie en entier, ce qui donne 12. Ensuite, 12 est ajouté à 3, ce qui donne 15.",
+            "solution_code": "age = 20\nnom = \"Sara\"\nprix = 12.5\nactif = True\n\nprint(type(age))\nprint(type(nom))\nprint(type(prix))\nprint(type(actif))\n\n# Convertir la chaîne de caractères en entier et ajouter 3\nchaine_a_convertir = \"12\"\nchaine_a_convertir_en_entier = int(chaine_a_convertir)\nresultat = chaine_a_convertir_en_entier + 3\n\nprint(resultat)"
+          },
+          "duree_s": 5.84
+        },
+        {
+          "objectif": "Appliquer les structures conditionnelles if, elif et else.",
+          "statut": "requires_human_review",
+          "motif": "Execution non valide : runtime_error",
+          "problemes": [
+            "Erreur pendant l'execution Python."
+          ],
+          "annonce": "Admis",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.239,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Écrire un programme Python qui utilise des structures conditionnelles if, elif et else pour afficher un message en fonction d'une note. La note est un entier entre 0 et 20. Si la note est supérieure ou égale à 16, afficher 'Tres bien'. Si la note est supérieure ou égale à 10, afficher 'Admis'. Sinon, afficher 'Ajourné'. Testez votre programme avec une note de 14 et une note de 8.",
+            "expected_answer": "Admis",
+            "explanation": "Le programme utilise une structure conditionnelle if, elif et else pour afficher un message en fonction de la note. Si la note est supérieure ou égale à 16, il affiche 'Tres bien'. Si la note est supérieure ou égale à 10, il affiche 'Admis'. Sinon, il affiche 'Ajourné'.",
+            "solution_code": "if note >= 16:\n    print('Tres bien')\nelif note >= 10:\n    print('Admis')\nelse:\n    print('Ajourné')\n\n# Test avec une note de 14\nnote = 14\nif note >= 16:\n    print('Tres bien')\nelif note >= 10:\n    print('Admis')\nelse:\n    print('Ajourné')\n\n# Test avec une note de 8\nnote = 8\nif note >= 16:\n    print('Tres bien')\nelif note >= 10:\n    print('Admis')\nelse:\n    print('Ajourné')"
+          },
+          "duree_s": 5.66
+        },
+        {
+          "objectif": "Utiliser la boucle for pour parcourir les éléments d'un objet itérable.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "15",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.544,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Calculez la somme des entiers de 1 à 5 en utilisant une boucle for.",
+            "expected_answer": "15",
+            "explanation": "La boucle for parcourt les entiers de 1 à 5 (inclus) et ajoute chaque entier à une variable total. Au bout de la boucle, total contiendra la somme des entiers de 1 à 5.",
+            "solution_code": ""
+          },
+          "duree_s": 1.61
+        },
+        {
+          "objectif": "Expliquer le concept d'un dictionnaire.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "dictionnaire",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.263,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Explique le concept d'un dictionnaire en Python. Quel type de données convient-il mieux pour une fiche contenant des champs nommés ? Utilisez un exemple pour illustrer votre réponse.",
+            "expected_answer": "dictionnaire",
+            "explanation": "Un dictionnaire est un type de données en Python qui associe des clés uniques à des valeurs. Il convient mieux qu'une liste ou un tuple pour une fiche contenant des champs nommés car les clés permettent de référencer les valeurs de manière précise. Par exemple, pour représenter une fiche d'étudiant, on pourrait utiliser un dictionnaire avec les clés 'nom' et 'note'.",
+            "solution_code": ""
+          },
+          "duree_s": 14.32
+        },
+        {
+          "objectif": "Définir une fonction, distinguer return et print, gérer une erreur de conversion",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Instruction interdite : Try",
+            "Instruction interdite : ExceptHandler",
+            "Instruction interdite : Raise",
+            "Fonction non autorisee : isinstance",
+            "Fonction non autorisee : ValueError"
+          ],
+          "annonce": "None",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.244,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définir une fonction en Python qui calcule la moyenne d'une liste de notes. La fonction doit gérer une exception si la liste de notes est vide ou si les éléments de la liste ne sont pas des nombres. Utiliser une fonction try-except pour gérer ces cas d'erreur. La fonction doit renvoyer None si une erreur se produit.",
+            "expected_answer": "None",
+            "explanation": "La fonction `moyenne` calcule la moyenne arithmétique des notes. Si la liste de notes est vide, elle renvoie None. Si la liste de notes ne contient pas tous des nombres, une exception ValueError est levée. La fonction utilise une boucle `for` pour itérer sur les notes et vérifier si chaque note est un nombre. Si une note n'est pas un nombre, une exception ValueError est levée. Dans ce cas, la fonction renvoie None.",
+            "solution_code": "def moyenne(notes):\n    try:\n        if len(notes) == 0:\n            return None\n        total = 0\n        for note in notes:\n            if not isinstance(note, (int, float)):\n                raise ValueError(\"Note non numérique\")\n            total += note\n        return total / len(notes)\n    except ValueError:\n        return None"
+          },
+          "duree_s": 10.51
+        },
+        {
+          "objectif": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "30",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.405,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Calculer la somme des entiers pairs de 2 à 10 inclus. Utilisez une boucle for pour résoudre ce problème.",
+            "expected_answer": "30",
+            "explanation": "La boucle for parcourt les entiers pairs de 2 à 10 et additionne chaque entier à la variable total.",
+            "solution_code": ""
+          },
+          "duree_s": 1.44
+        },
+        {
+          "objectif": "Évaluer le choix d'une fonction sans return explicite.",
+          "statut": "incorrect",
+          "motif": "Incoherence entre le resultat execute et la reponse attendue.",
+          "problemes": [
+            "La sortie calculee differe de la reponse attendue."
+          ],
+          "annonce": "None",
+          "calcule": "15.0\nNone",
+          "reponse_remplacable": true,
+          "similarite_exemple": 0.311,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Créez une fonction nommée `calculer_moyenne` qui prend en entrée une liste de notes et retourne la moyenne des notes, ou None si la liste est vide. Testez votre fonction avec les listes [10, 20] et [].",
+            "expected_answer": "None",
+            "explanation": "La fonction `calculer_moyenne` prend une liste de notes en entrée. Si la liste est vide, elle retourne None. Sinon, elle calcule la moyenne des notes en divisant la somme des notes par le nombre de notes. Si la liste est vide, la moyenne est None.",
+            "solution_code": "def calculer_moyenne(notes):\n    if not notes:\n        return None\n    somme_notes = sum(notes)\n    nombre_notes = len(notes)\n    moyenne = somme_notes / nombre_notes\n    return moyenne\n\n# Test avec [10, 20]\nnotes_test_1 = [10, 20]\nresultat_test_1 = calculer_moyenne(notes_test_1)\nprint(resultat_test_1)\n\n# Test avec []\nnotes_test_2 = []\nresultat_test_2 = calculer_moyenne(notes_test_2)\nprint(resultat_test_2)"
+          },
+          "duree_s": 4.45
+        },
+        {
+          "objectif": "Tester le fonctionnement de la fonction de moyenne des notes.",
+          "statut": "incorrect",
+          "motif": "Incoherence entre le resultat execute et la reponse attendue.",
+          "problemes": [
+            "La sortie calculee differe de la reponse attendue."
+          ],
+          "annonce": "None",
+          "calcule": "15.0\nNone",
+          "reponse_remplacable": true,
+          "similarite_exemple": 0.234,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Ecrire une fonction en Python qui calcule la moyenne des notes d'une liste de notes. La fonction doit renvoyer None si la liste est vide. Tester la fonction avec les cas [10, 20] et []. Les résultats attendus sont 15.0 et None. Critères de réussite : Le programme doit respecter les entrées et sorties demandées, traiter le cas vide et fournir les résultats corrects sur les exemples.",
+            "expected_answer": "None",
+            "explanation": "La fonction calcule la moyenne des notes en additionnant toutes les notes et divisant par le nombre de notes. Si la liste est vide, la moyenne est None.",
+            "solution_code": "def moyenne_notes(notes):\n    if not notes:\n        return None\n    total = sum(notes)\n    moyenne = total / len(notes)\n    return moyenne\n# Test des cas\nprint(moyenne_notes([10, 20]))\nprint(moyenne_notes([]))\n# Attendu\n# 15.0\n# None"
+          },
+          "duree_s": 3.69
+        },
+        {
+          "objectif": "Définir ce qu'est une variable en Python.",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Fonction non autorisee : type"
+          ],
+          "annonce": "int",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.4,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une variable en Python qui contient la valeur 5. Quel est le type de cette variable ?",
+            "expected_answer": "int",
+            "explanation": "Dans Python, la variable définie avec la valeur 5 est de type int (entier).",
+            "solution_code": "x = 5\nprint(type(x))"
+          },
+          "duree_s": 1.21
+        },
+        {
+          "objectif": "Décrire les composants d'une structure conditionnelle.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "La structure conditionnelle if-else-elif comprend trois composants principaux : \n1. if : Il teste une condition et execute un bloc de code si la condition est vraie.\n2. else : Il execute un bloc de code alternatif si aucune condition précédente n'est vraie.\n3. elif : Il teste une autre condition et execute un bloc de code si aucune condition précédente n'est vraie et si la condition testée par elif est vraie.",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.204,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Décrivez les composants d'une structure conditionnelle if-else-elif. Utilisez les termes corrects dans votre réponse.",
+            "expected_answer": "La structure conditionnelle if-else-elif comprend trois composants principaux : \n1. if : Il teste une condition et execute un bloc de code si la condition est vraie.\n2. else : Il execute un bloc de code alternatif si aucune condition précédente n'est vraie.\n3. elif : Il teste une autre condition et execute un bloc de code si aucune condition précédente n'est vraie et si la condition testée par elif est vraie.",
+            "explanation": "La structure conditionnelle if-else-elif est composée de trois parties : l'if, l'else et l'elif. L'if teste une condition et execute un bloc de code si cette condition est vraie. L'else execute un bloc de code alternatif si aucune condition précédente n'est vraie. L'elif teste une autre condition et execute un bloc de code si aucune condition précédente n'est vraie et si la condition testée par elif est vraie.",
+            "solution_code": ""
+          },
+          "duree_s": 3.67
+        },
+        {
+          "objectif": "Définir ce qu'est une boucle for",
+          "statut": "verified",
+          "motif": "La sortie du programme correspond a la reponse attendue. Une validation pedagogique reste necessaire.",
+          "problemes": [],
+          "annonce": "0 1 2 3 4",
+          "calcule": "0 1 2 3 4",
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.277,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définir ce qu'est une boucle for. Utilisez la fonction range(5) pour générer une sequence d'entiers de 0 à 4. Écrivez un programme qui utilise une boucle for pour parcourir cette sequence et affiche chaque entier.",
+            "expected_answer": "0 1 2 3 4",
+            "explanation": "La boucle for parcourt la sequence d'entiers de 0 à 4 générée par range(5). Chaque entier est affiché une fois.",
+            "solution_code": "for i in range(5):\n    print(i, end=' ')"
+          },
+          "duree_s": 2.16
+        },
+        {
+          "objectif": "Expliquer le concept de variables en Python.",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type"
+          ],
+          "annonce": "15",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.155,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une variable `age` avec la valeur 20, une variable `nom` avec la chaîne de caractères \"Sara\", une variable `prix` avec la valeur 12.5, et une variable `actif` avec la valeur True. Utilisez la fonction `type()` pour vérifier le type de chaque variable. Ensuite, convertissez la chaîne de caractères \"12\" en entier et ajoutez 3 à ce nombre. Affichez le résultat.",
+            "expected_answer": "15",
+            "explanation": "La variable `age` est un entier (int). La variable `nom` est une chaîne de caractères (str). La variable `prix` est un nombre à virgule flottante (float). La variable `actif` est une valeur booléenne (bool). La fonction `type()` permet de connaître le type de chaque variable. La chaîne de caractères \"12\" est convertie en entier, ce qui donne 12. Ensuite, 12 est ajouté à 3, ce qui donne 15.",
+            "solution_code": "age = 20\nnom = \"Sara\"\nprix = 12.5\nactif = True\n\nprint(type(age))\nprint(type(nom))\nprint(type(prix))\nprint(type(actif))\n\n# Convertir la chaîne de caractères en entier et ajouter 3\nchaine_a_convertir = \"12\"\nchaine_a_convertir_int = int(chaine_a_convertir)\nresultat = chaine_a_convertir_int + 3\n\nprint(resultat)"
+          },
+          "duree_s": 5.49
+        },
+        {
+          "objectif": "Appliquer les structures conditionnelles if, elif et else.",
+          "statut": "requires_human_review",
+          "motif": "Execution non valide : runtime_error",
+          "problemes": [
+            "Erreur pendant l'execution Python."
+          ],
+          "annonce": "Tres bien",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.204,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Écrire un programme Python qui calcule la note finale d'un élève basé sur ses notes de trois examens. Le programme doit utiliser une structure conditionnelle if-elif-else. Si la note est supérieure ou égale à 16, imprimer 'Tres bien'. Si la note est supérieure ou égale à 10 et inférieure à 16, imprimer 'Admis'. Sinon, imprimer 'Ajourné'. Pour une note de 18, le programme doit afficher 'Tres bien'. Pour une note de 8, le programme doit afficher 'Ajourné'. Notez que seul un bloc de code sera attendu dans la réponse.",
+            "expected_answer": "Tres bien",
+            "explanation": "Le programme utilise une structure conditionnelle if-elif-else pour déterminer la note finale d'un élève. Si la note est supérieure ou égale à 16, il affiche 'Tres bien'. Si la note est supérieure ou égale à 10 et inférieure à 16, il affiche 'Admis'. Sinon, il affiche 'Ajourné'.",
+            "solution_code": "if note >= 16:\n    print('Tres bien')\nelif note >= 10:\n    print('Admis')\nelse:\n    print('Ajourné')"
+          },
+          "duree_s": 16.13
+        },
+        {
+          "objectif": "Utiliser la boucle for pour parcourir les éléments d'un objet itérable.",
+          "statut": "verified",
+          "motif": "La sortie du programme correspond a la reponse attendue. Une validation pedagogique reste necessaire.",
+          "problemes": [],
+          "annonce": "15",
+          "calcule": "15",
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.786,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Ecrire un programme Python qui utilise une boucle for pour accumuler la somme des entiers de 1 à 5.",
+            "expected_answer": "15",
+            "explanation": "La boucle for parcourt les entiers de 1 à 5, et chaque entier est ajouté à une variable de somme. Au terme de la boucle, la variable de somme contient la somme totale.",
+            "solution_code": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)"
+          },
+          "duree_s": 2.05
+        },
+        {
+          "objectif": "Expliquer le concept d'un dictionnaire.",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute"
+          ],
+          "annonce": "15",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.258,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Explicitez le concept de dictionnaire en Python. Utilisez un exemple de dictionnaire pour illustrer comment accéder à une valeur par sa clé et utiliser la méthode get() pour fournir une valeur par défaut si la clé est absente.",
+            "expected_answer": "15",
+            "explanation": "Le dictionnaire `etudiant` contient une clé 'note' avec la valeur 15. L'expression `print(etudiant[\"note\"])` affiche 15. La méthode `get()` est utilisée pour obtenir la valeur associée à la clé 'age' dans le dictionnaire `etudiant`. Si la clé 'age' n'est pas présente, la méthode retourne 0 par défaut.",
+            "solution_code": "etudiant = {\"nom\": \"Sara\", \"note\": 15}\nprint(etudiant[\"note\"]) # 15\nprint(etudiant.get(\"age\", 0)) # 0\nprint(etudiant.get(\"nom\", \"Sara\")) # Sara\nprint(etudiant.get(\"inconnu\", \"absent\")) # absent\nprint(etudiant.get(\"inconnu\", None)) # None\nprint(etudiant.get(\"inconnu\", [])) # []\nprint(etudiant.get(\"inconnu\", {})) # {}\nprint(etudiant.get(\"inconnu\", ())) # ()\nprint(etudiant.get(\"inconnu\", 0)) # 0\nprint(etudiant.get(\"inconnu\", 1.5)) # 1.5\nprint(etudiant.get(\"inconnu\", False)) # False\nprint(etudiant.get(\"inconnu\", True)) # True\nprint(etudiant.get(\"inconnu\", \"Sara\")) # \"Sara\""
+          },
+          "duree_s": 10.64
+        },
+        {
+          "objectif": "Définir une fonction, distinguer return et print, gérer une erreur de conversion",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "14.0",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.147,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une fonction `carre` qui prend un nombre en argument et retourne son carré. Utilisez `print(carre(4))` pour vérifier votre fonction. Définissez une fonction `moyenne` qui prend une liste de notes et retourne leur moyenne arithmétique. Si la liste est vide, la fonction retourne `None`. Gérez une exception `ValueError` si l’argument passé à la fonction `int` est une chaîne de caractères non numérique. Utilisez `try` et `except` pour gérer cette exception. Affichez le résultat de `moyenne([10, 14, 18])`.",
+            "expected_answer": "14.0",
+            "explanation": "La fonction `carre(x)` prend un nombre `x` en argument et retourne son carré. La fonction `moyenne(notes)` calcule la moyenne arithmétique des notes passées en argument. Si la liste de notes est vide, la fonction retourne `None`. La fonction `int(\"abc\")` provoque une exception `ValueError` car \"abc\" n'est pas un nombre. L'exception est gérée par le bloc `try-except` qui affiche \"Conversion impossible\".",
+            "solution_code": ""
+          },
+          "duree_s": 4.22
+        },
+        {
+          "objectif": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "30",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.405,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Calculer la somme des entiers pairs de 2 à 10 inclus. Utilisez une boucle for pour résoudre ce problème.",
+            "expected_answer": "30",
+            "explanation": "La boucle for parcourt les entiers pairs de 2 à 10 et additionne chaque entier à la variable total.",
+            "solution_code": ""
+          },
+          "duree_s": 1.43
+        },
+        {
+          "objectif": "Évaluer le choix d'une fonction sans return explicite.",
+          "statut": "incorrect",
+          "motif": "Incoherence entre le resultat execute et la reponse attendue.",
+          "problemes": [
+            "La sortie calculee differe de la reponse attendue."
+          ],
+          "annonce": "None",
+          "calcule": "15.0\nNone",
+          "reponse_remplacable": true,
+          "similarite_exemple": 0.308,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Créez une fonction nommée `calculer_moyenne` qui prend en paramètre une liste de notes et retourne la moyenne des notes, ou None si la liste est vide. Testez votre fonction avec les listes [10, 20] et [].",
+            "expected_answer": "None",
+            "explanation": "La fonction `calculer_moyenne` prend une liste de notes en paramètre. Si la liste est vide, la fonction retourne None. Sinon, elle calcule la moyenne des notes en utilisant la somme des notes divisée par le nombre de notes. Pour la liste [10, 20], la moyenne est (10 + 20) / 2 = 15.0. Pour la liste vide [], la fonction retournera None.",
+            "solution_code": "def calculer_moyenne(notes):\n    if not notes:\n        return None\n    somme_notes = sum(notes)\n    nombre_notes = len(notes)\n    moyenne = somme_notes / nombre_notes\n    return moyenne\n# Test avec [10, 20]\nnotes = [10, 20]\nmoyenne = calculer_moyenne(notes)\nprint(moyenne)\n# Test avec []\nnotes = []\nmoyenne = calculer_moyenne(notes)\nprint(moyenne)"
+          },
+          "duree_s": 4.69
+        },
+        {
+          "objectif": "Tester le fonctionnement de la fonction de moyenne des notes.",
+          "statut": "incorrect",
+          "motif": "Incoherence entre le resultat execute et la reponse attendue.",
+          "problemes": [
+            "La sortie calculee differe de la reponse attendue."
+          ],
+          "annonce": "None",
+          "calcule": "15.0\nNone",
+          "reponse_remplacable": true,
+          "similarite_exemple": 0.234,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Ecrire une fonction en Python qui calcule la moyenne des notes d'une liste de notes. La fonction doit renvoyer None si la liste est vide. Tester la fonction avec les cas [10, 20] et []. Les résultats attendus sont 15.0 et None. Critères de réussite : Le programme doit respecter les entrées et sorties demandées, traiter le cas vide et fournir les résultats corrects sur les exemples.",
+            "expected_answer": "None",
+            "explanation": "La fonction calcule la moyenne des notes en divisant la somme des notes par le nombre de notes. Si la liste de notes est vide, la fonction renvoie None.",
+            "solution_code": "def moyenne_notes(notes):\n    if not notes:\n        return None\n    somme_notes = sum(notes)\n    nombre_notes = len(notes)\n    return somme_notes / nombre_notes\n# Cas test\nprint(moyenne_notes([10, 20]))\nprint(moyenne_notes([]))\n# Attendu\n# 15.0\n# None"
+          },
+          "duree_s": 3.8
+        },
+        {
+          "objectif": "Définir ce qu'est une variable en Python.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "a = 10\nb = 3.14\nname = 'EduForge AI'\nis_student = True",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.393,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une variable en Python. Utilisez différentes types de variables (int, float, str, bool).",
+            "expected_answer": "a = 10\nb = 3.14\nname = 'EduForge AI'\nis_student = True",
+            "explanation": "Dans ce problème, vous devez définir des variables de différents types en utilisant des valeurs appropriées. Par exemple, la variable 'a' est un entier, 'b' est un nombre à virgule flottante, 'name' est une chaîne de caractères et 'is_student' est un booléen.",
+            "solution_code": ""
+          },
+          "duree_s": 3.91
+        }
+      ]
+    },
+    {
+      "configuration": "rappel en fin de prompt",
+      "generations": 20,
+      "statuts": {
+        "incorrect": 4,
+        "not_verifiable": 5,
+        "requires_human_review": 6,
+        "verified": 5
+      },
+      "coherents": 5,
+      "coherents_avec_reponse_calculee": 9,
+      "recopies_exemple": 0,
+      "duree_totale_s": 89.9,
+      "essais": [
+        {
+          "objectif": "Expliquer le concept de variables en Python.",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type"
+          ],
+          "annonce": "15",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.159,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une variable `age` avec la valeur 20, une variable `nom` avec la chaîne de caractères \"Sara\", une variable `prix` avec la valeur 12.5, et une variable `actif` avec la valeur True. Utilisez la fonction `type()` pour vérifier le type de chaque variable. Ensuite, convertissez la chaîne de caractères \"12\" en entier et ajoutez 3. Affichez le résultat.",
+            "expected_answer": "15",
+            "explanation": "La variable `age` est un entier (int). La variable `nom` est une chaîne de caractères (str). La variable `prix` est un nombre à virgule flottante (float). La variable `actif` est une valeur booléenne (bool). La fonction `type()` permet de connaître le type de chaque variable. La chaîne de caractères \"12\" est convertie en entier, ce qui donne 12. Ensuite, 12 est ajouté à 3, ce qui donne 15.",
+            "solution_code": "age = 20\nnom = \"Sara\"\nprix = 12.5\nactif = True\n\nprint(type(age))\nprint(type(nom))\nprint(type(prix))\nprint(type(actif))\n\n# Convertir la chaîne de caractères en entier et ajouter 3\nchaine_a_convertir = \"12\"\nchaine_a_convertir_en_entier = int(chaine_a_convertir)\nresultat = chaine_a_convertir_en_entier + 3\n\nprint(resultat)"
+          },
+          "duree_s": 5.58
+        },
+        {
+          "objectif": "Appliquer les structures conditionnelles if, elif et else.",
+          "statut": "requires_human_review",
+          "motif": "Execution non valide : runtime_error",
+          "problemes": [
+            "Erreur pendant l'execution Python."
+          ],
+          "annonce": "Admis",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.277,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Ecrire un programme Python qui utilise une structure conditionnelle if-elif-else pour afficher un message en fonction d'une note. La note doit être comprise entre 0 et 20. Le programme doit afficher 'Tres bien' si la note est 16 ou plus, 'Admis' si la note est entre 10 et 16, et 'Ajourné' si la note est inférieure à 10. Pour une note de 14, le programme doit afficher 'Admis'.",
+            "expected_answer": "Admis",
+            "explanation": "Le programme utilise une structure conditionnelle if-elif-else pour afficher un message en fonction de la note. Si la note est 16 ou plus, le programme affiche 'Tres bien'. Si la note est entre 10 et 16, le programme affiche 'Admis'. Si la note est inférieure à 10, le programme affiche 'Ajourné'.",
+            "solution_code": "if note >= 16:\n    print('Tres bien')\nelif note >= 10:\n    print('Admis')\nelse:\n    print('Ajourné')\nprint(note >= 10 and note <= 20)"
+          },
+          "duree_s": 4.29
+        },
+        {
+          "objectif": "Utiliser la boucle for pour parcourir les éléments d'un objet itérable.",
+          "statut": "verified",
+          "motif": "La sortie du programme correspond a la reponse attendue. Une validation pedagogique reste necessaire.",
+          "problemes": [],
+          "annonce": "15",
+          "calcule": "15",
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.544,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Calculez la somme des entiers de 1 à 5 en utilisant une boucle for.",
+            "expected_answer": "15",
+            "explanation": "La boucle for parcourt les entiers de 1 à 5 (inclus) et ajoute chaque entier à une variable total. Au terme de la boucle, total contient la somme des entiers de 1 à 5.",
+            "solution_code": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)"
+          },
+          "duree_s": 2.01
+        },
+        {
+          "objectif": "Expliquer le concept d'un dictionnaire.",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute"
+          ],
+          "annonce": "15",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.234,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Écrire un programme Python qui utilise un dictionnaire pour stocker des informations sur un étudiant. Le programme devrait afficher la note de l'étudiant. Si la clé 'age' n'existe pas dans le dictionnaire, le programme devrait afficher 0. Utilisez la fonction `get()` pour obtenir la valeur associée à une clé. Exemple d'utilisation : `etudiant = {\"nom\": \"Sara\", \"note\": 15}`.",
+            "expected_answer": "15",
+            "explanation": "Le programme utilise le dictionnaire `etudiant` pour stocker les informations de l'étudiant. La fonction `get()` est utilisée pour obtenir la valeur associée à la clé 'note'. Si la clé 'age' n'existe pas, la fonction retournera la valeur par défaut 0.",
+            "solution_code": "etudiant = {\"nom\": \"Sara\", \"note\": 15}\nprint(etudiant.get(\"note\", 0)) # 15\nprint(etudiant.get(\"age\", 0)) # 0"
+          },
+          "duree_s": 3.77
+        },
+        {
+          "objectif": "Définir une fonction, distinguer return et print, gérer une erreur de conversion",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Instruction interdite : Try",
+            "Instruction interdite : ExceptHandler"
+          ],
+          "annonce": "16\n14.0",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.163,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une fonction `carre` qui prend un argument `x` et retourne le carré de `x`. Définissez une fonction `moyenne` qui prend une liste de notes et retourne la moyenne arithmétique de ces notes. Si la liste de notes est vide, la fonction retourne None. Gérez une exception ValueError si l'utilisateur tente de convertir une chaîne invalide en nombre entier. Utilisez `try` et `except` pour gérer cette exception. Affichez le résultat de `carre(4)` et de `moyenne([10, 14, 18])`.",
+            "expected_answer": "16\n14.0",
+            "explanation": "La fonction `carre(x)` prend un argument `x` et retourne le carré de `x` via la fonction `return x * x`. La fonction `moyenne(notes)` prend une liste de notes et retourne la moyenne arithmétique de ces notes. Si la liste de notes est vide, la fonction retourne None. La fonction `moyenne` utilise la fonction `sum(notes)` pour calculer la somme des notes et `len(notes)` pour compter le nombre de notes. Si l'utilisateur tente de convertir une chaîne invalide en nombre entier, une exception `ValueError` est levée. La fonction `moyenne` utilise la fonction `try` pour essayer de convertir la chaîne en nombre entier et la fonction `except` pour gérer l’exception `ValueError`.",
+            "solution_code": "def carre(x):\n    return x * x\n\ndef moyenne(notes):\n    if len(notes) == 0:\n        return None\n    return sum(notes) / len(notes)\n\ntry:\n    age = int(\"abc\")\nexcept ValueError:\n    print(\"Conversion impossible\")\n\nprint(carre(4))\nprint(moyenne([10, 14, 18]))"
+          },
+          "duree_s": 6.77
+        },
+        {
+          "objectif": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "30",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.514,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Calculer la somme des entiers pairs de 2 à 10 inclus. Afficher le résultat.",
+            "expected_answer": "30",
+            "explanation": "La boucle for parcourt les entiers pairs de 2 à 10 inclus et additionne chaque entier à la variable total.",
+            "solution_code": ""
+          },
+          "duree_s": 1.35
+        },
+        {
+          "objectif": "Évaluer le choix d'une fonction sans return explicite.",
+          "statut": "incorrect",
+          "motif": "Incoherence entre le resultat execute et la reponse attendue.",
+          "problemes": [
+            "La sortie calculee differe de la reponse attendue."
+          ],
+          "annonce": "15.0 None",
+          "calcule": "15.0\nNone",
+          "reponse_remplacable": true,
+          "similarite_exemple": 0.311,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Créez une fonction nommée `calculer_moyenne` qui prend en entrée une liste de notes et retourne la moyenne des notes, ou None si la liste est vide. Testez votre fonction avec les listes [10, 20] et [].",
+            "expected_answer": "15.0 None",
+            "explanation": "La fonction `calculer_moyenne` calcule la moyenne des notes. Si la liste de notes est vide, elle retourne None. Pour les listes non vides, elle calcule la moyenne en additionnant tous les éléments de la liste et divisant par le nombre d'éléments.",
+            "solution_code": "def calculer_moyenne(notes):\n    if not notes:\n        return None\n    total = sum(notes)\n    moyenne = total / len(notes)\n    return moyenne\n\n# Test avec [10, 20]\nnotes = [10, 20]\nprint(calculer_moyenne(notes))\n# Test avec []\nnotes = []\nprint(calculer_moyenne(notes))"
+          },
+          "duree_s": 3.87
+        },
+        {
+          "objectif": "Tester le fonctionnement de la fonction de moyenne des notes.",
+          "statut": "incorrect",
+          "motif": "Incoherence entre le resultat execute et la reponse attendue.",
+          "problemes": [
+            "La sortie calculee differe de la reponse attendue."
+          ],
+          "annonce": "None",
+          "calcule": "15.0\nNone",
+          "reponse_remplacable": true,
+          "similarite_exemple": 0.167,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Ecrire une fonction qui calcule la moyenne des notes d'une liste de notes. La fonction doit renvoyer None si la liste est vide. Tester la fonction avec les listes [10, 20] et []. Les résultats attendus sont 15.0 et None. Critères de réussite : Le programme doit respecter les entrées et sorties demandées, traiter le cas vide et fournir les résultats corrects sur les exemples. Les questions de ce document sont des exemples de test, et ne constituent pas une banque humaine indépendante. EduForge AI | Cours de test - Python 3 7",
+            "expected_answer": "None",
+            "explanation": "La fonction calcule la moyenne des notes en additionnant toutes les notes et divisant par le nombre de notes. Si la liste est vide, la fonction renvoie None.",
+            "solution_code": "def moyenne_notes(notes):\n    if not notes:\n        return None\n    total = sum(notes)\n    moyenne = total / len(notes)\n    return moyenne\n# Test avec [10, 20]\nprint(moyenne_notes([10, 20]))\n# Test avec []\nprint(moyenne_notes([]))"
+          },
+          "duree_s": 15.95
+        },
+        {
+          "objectif": "Définir ce qu'est une variable en Python.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "valeur_stockee",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.373,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une variable en Python qui stockera une valeur de type int. Affichez la variable.",
+            "expected_answer": "valeur_stockee",
+            "explanation": "Dans ce problème, vous devez définir une variable en Python qui stockera une valeur de type entier (int). La variable sera ensuite affichée.",
+            "solution_code": ""
+          },
+          "duree_s": 1.23
+        },
+        {
+          "objectif": "Décrire les composants d'une structure conditionnelle.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "if, else, elif",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.228,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Décrivez les composants d'une structure conditionnelle if-else-elif. Utilisez les termes corrects.",
+            "expected_answer": "if, else, elif",
+            "explanation": "La structure conditionnelle if-else-elif comprend trois composants : if pour tester une condition, else pour exécuter un bloc de code si la condition testée est fausse, et elif pour tester une autre condition.",
+            "solution_code": ""
+          },
+          "duree_s": 1.56
+        },
+        {
+          "objectif": "Définir ce qu'est une boucle for",
+          "statut": "verified",
+          "motif": "La sortie du programme correspond a la reponse attendue. Une validation pedagogique reste necessaire.",
+          "problemes": [],
+          "annonce": "0\n1\n2\n3\n4",
+          "calcule": "0\n1\n2\n3\n4",
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.417,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définir ce qu'est une boucle for en Python. Écrire un programme qui utilise une boucle for pour parcourir les entiers de 0 à 4 (inclus) et affiche chaque entier.",
+            "expected_answer": "0\n1\n2\n3\n4",
+            "explanation": "La boucle for parcourt une sequence d'entiers de 0 à 4 (inclus) et affiche chaque entier. Cette boucle est utilisée pour répéter une action une certaine nombre de fois.",
+            "solution_code": "for i in range(5):\n    print(i)"
+          },
+          "duree_s": 2.08
+        },
+        {
+          "objectif": "Expliquer le concept de variables en Python.",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type",
+            "Fonction non autorisee : type"
+          ],
+          "annonce": "15",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.159,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une variable `age` avec la valeur 20, une variable `nom` avec la chaîne de caractères \"Sara\", une variable `prix` avec la valeur 12.5, et une variable `actif` avec la valeur True. Utilisez la fonction `type()` pour vérifier le type de chaque variable. Ensuite, convertissez la chaîne de caractères \"12\" en entier et ajoutez 3. Affichez le résultat.",
+            "expected_answer": "15",
+            "explanation": "La fonction `type()` permet de connaître le type d'une valeur. En convertissant la chaîne de caractères \"12\" en entier et en ajoutant 3, on obtient le résultat attendu.",
+            "solution_code": "age = 20\nnom = \"Sara\"\nprix = 12.5\nactif = True\n\nprint(type(age))\nprint(type(nom))\nprint(type(prix))\nprint(type(actif))\n\n# Convertir la chaîne de caractères en entier et ajouter 3\nchaine_a_convertir = \"12\"\nchaine_a_convertir = int(chaine_a_convertir)\nresultat = chaine_a_convertir + 3\n\nprint(resultat)"
+          },
+          "duree_s": 4.51
+        },
+        {
+          "objectif": "Appliquer les structures conditionnelles if, elif et else.",
+          "statut": "verified",
+          "motif": "La sortie du programme correspond a la reponse attendue. Une validation pedagogique reste necessaire.",
+          "problemes": [],
+          "annonce": "Admis",
+          "calcule": "Admis",
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.2,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Écrire un programme Python qui utilise une structure conditionnelle if-elif-else pour afficher un message en fonction d'une note. La note doit être comprise entre 0 et 20. Le programme doit afficher le message suivant selon la note : \n- Tres bien si la note est comprise entre 16 et 20 (inclus) \n- Admis si la note est comprise entre 10 et 16 (inclus) \n- Ajourné si la note est inférieure à 10. \n\nExemple : Pour une note de 14, le programme affiche Admis. Pour une note de 8, il affiche Ajourné. Une seule branche de cette structure est exécutée.",
+            "expected_answer": "Admis",
+            "explanation": "Le programme utilise une structure conditionnelle if-elif-else pour afficher un message en fonction de la note. Si la note est comprise entre 16 et 20, le message 'Tres bien' est affiché. Si la note est comprise entre 10 et 16, le message 'Admis' est affiché. Si la note est inférieure à 10, le message 'Ajourné' est affiché.",
+            "solution_code": "note = 14\nif note >= 16:\n    print('Tres bien')\nelif note >= 10:\n    print('Admis')\nelse:\n    print('Ajourné')"
+          },
+          "duree_s": 5.05
+        },
+        {
+          "objectif": "Utiliser la boucle for pour parcourir les éléments d'un objet itérable.",
+          "statut": "verified",
+          "motif": "La sortie du programme correspond a la reponse attendue. Une validation pedagogique reste necessaire.",
+          "problemes": [],
+          "annonce": "15",
+          "calcule": "15",
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.468,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Calculez la somme des entiers de 1 à 5 en utilisant une boucle for. Affichez le résultat.",
+            "expected_answer": "15",
+            "explanation": "La boucle for parcourt les entiers de 1 à 5 (inclus) et ajoute chaque entier à une variable total. Au bout de la boucle, total contient la somme des entiers de 1 à 5.",
+            "solution_code": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)"
+          },
+          "duree_s": 2.14
+        },
+        {
+          "objectif": "Expliquer le concept d'un dictionnaire.",
+          "statut": "requires_human_review",
+          "motif": "Le programme ne passe pas les controles statiques.",
+          "problemes": [
+            "Appel indirect interdit.",
+            "Appel indirect interdit.",
+            "Instruction interdite : Attribute",
+            "Instruction interdite : Attribute"
+          ],
+          "annonce": "15",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.298,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Ecrire un programme Python qui utilise un dictionnaire pour stocker des informations sur un étudiant et affiche la note de l'étudiant. Utilisez le dictionnaire suivant : etudiant = {\"nom\": \"Sara\", \"note\": 15}. Utilisez la méthode get() pour afficher la note de l'étudiant. Si la clé 'age' n'existe pas, affichez 0.",
+            "expected_answer": "15",
+            "explanation": "Le programme utilise le dictionnaire `etudiant` pour stocker les informations de l'étudiant. La méthode `get()` est utilisée pour accéder à la valeur associée à la clé 'note'. Si la clé 'age' n'existe pas, la méthode retournera la valeur par défaut 0.",
+            "solution_code": "etudiant = {\"nom\": \"Sara\", \"note\": 15}\nprint(etudiant.get(\"note\", 0)) # 15\nprint(etudiant.get(\"age\", 0)) # 0"
+          },
+          "duree_s": 3.55
+        },
+        {
+          "objectif": "Définir une fonction, distinguer return et print, gérer une erreur de conversion",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "16\n14.0\nNone",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.141,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définir une fonction `carre` qui prend un nombre `x` en argument et retourne son carré. Définir une fonction `moyenne` qui prend une liste de notes en argument et retourne la moyenne arithmétique de ces notes. Si la liste de notes est vide, la fonction retourne None. Définir une fonction `age` qui prend une chaîne de caractères en argument et retourne l'âge en convertissant la chaîne en entier. Si la conversion échoue (par exemple, si la chaîne ne contient pas de chiffres), la fonction retourne None. Afficher le résultat de `carre(4)`, `moyenne([10, 14, 18])` et `age(\"abc\")`.",
+            "expected_answer": "16\n14.0\nNone",
+            "explanation": "La fonction `carre(x)` calcule le carré d'un nombre. La fonction `moyenne(notes)` calcule la moyenne arithmétique des notes, vérifiant que la liste de notes n'est pas vide. La fonction `age(age_str)` convertit une chaîne de caractères en entier, vérifiant que la chaîne ne contient pas de chiffres invalides. Le résultat de chaque appel est affiché.",
+            "solution_code": ""
+          },
+          "duree_s": 16.33
+        },
+        {
+          "objectif": "Appliquer une boucle for pour calculer la somme des entiers pairs.",
+          "statut": "not_verifiable",
+          "motif": "Aucun code disponible.",
+          "problemes": [],
+          "annonce": "30",
+          "calcule": null,
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.514,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Calculer la somme des entiers pairs de 2 à 10 inclus. Afficher le résultat.",
+            "expected_answer": "30",
+            "explanation": "La boucle for parcourt les entiers pairs de 2 à 10 et additionne chaque entier au total.",
+            "solution_code": ""
+          },
+          "duree_s": 1.29
+        },
+        {
+          "objectif": "Évaluer le choix d'une fonction sans return explicite.",
+          "statut": "incorrect",
+          "motif": "Incoherence entre le resultat execute et la reponse attendue.",
+          "problemes": [
+            "La sortie calculee differe de la reponse attendue."
+          ],
+          "annonce": "15.0 None",
+          "calcule": "15.0\nNone",
+          "reponse_remplacable": true,
+          "similarite_exemple": 0.267,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Créez une fonction nommée `calculer_moyenne` qui prend une liste de notes comme paramètre. La fonction doit renvoyer la moyenne des notes si la liste n'est pas vide, sinon renvoyer `None`. Testez votre fonction avec les listes de notes [10, 20] et [] et affichez le résultat.",
+            "expected_answer": "15.0 None",
+            "explanation": "La fonction `calculer_moyenne` calcule la moyenne des notes si la liste n'est pas vide. Si la liste est vide, elle renvoie `None`. Les tests avec les listes [10, 20] et [] doivent donner 15.0 et None respectivement.",
+            "solution_code": "def calculer_moyenne(notes):\n    if not notes:\n        return None\n    moyenne = sum(notes) / len(notes)\n    return moyenne\n\nprint(calculer_moyenne([10, 20]))\nprint(calculer_moyenne([]))"
+          },
+          "duree_s": 3.75
+        },
+        {
+          "objectif": "Tester le fonctionnement de la fonction de moyenne des notes.",
+          "statut": "incorrect",
+          "motif": "Incoherence entre le resultat execute et la reponse attendue.",
+          "problemes": [
+            "La sortie calculee differe de la reponse attendue."
+          ],
+          "annonce": "None",
+          "calcule": "15.0\nNone",
+          "reponse_remplacable": true,
+          "similarite_exemple": 0.226,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Ecrire une fonction qui calcule la moyenne des notes passées en paramètre. La fonction doit renvoyer None si la liste de notes est vide. Tester la fonction avec les cas [10, 20] et []. Les résultats attendus sont 15.0 et None. Critères de réussite : Le programme doit respecter les entrées et sorties demandées, traiter le cas vide et fournir les résultats corrects sur les exemples.",
+            "expected_answer": "None",
+            "explanation": "La fonction calcule la moyenne des notes en additionnant toutes les notes et divisant par le nombre de notes. Si la liste de notes est vide, la fonction renvoie None.",
+            "solution_code": "def moyenne_notes(notes):\n    if not notes:\n        return None\n    total = sum(notes)\n    return total / len(notes)\n\n# Cas test\nprint(moyenne_notes([10, 20]))\nprint(moyenne_notes([]))"
+          },
+          "duree_s": 3.48
+        },
+        {
+          "objectif": "Définir ce qu'est une variable en Python.",
+          "statut": "verified",
+          "motif": "La sortie du programme correspond a la reponse attendue. Une validation pedagogique reste necessaire.",
+          "problemes": [],
+          "annonce": "5",
+          "calcule": "5",
+          "reponse_remplacable": false,
+          "similarite_exemple": 0.387,
+          "anomalies": [],
+          "contenu": {
+            "statement": "Définissez une variable en Python qui contient la valeur 5. Imprimez la variable.",
+            "expected_answer": "5",
+            "explanation": "Dans ce problème, vous devez définir une variable qui stocke la valeur numérique 5. Ensuite, vous devez afficher cette variable.",
+            "solution_code": "variable = 5\nprint(variable)"
+          },
+          "duree_s": 1.32
+        }
+      ]
+    }
+  ]
+}

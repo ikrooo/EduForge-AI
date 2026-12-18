@@ -1,0 +1,21 @@
+$ pdflatex -interaction=nonstopmode banque.tex
+Local\MiKTeX\2.9\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1440.pk><~
+/AppData/Roaming/MiKTeX/2.9/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users
+/ismai/AppData/Roaming/MiKTeX/2.9/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/
+Users/ismai/AppData/Roaming/MiKTeX/2.9/fonts/type1/public/amsfonts/cm/cmr8.pfb>
+<~/AppData/Roaming/MiKTeX/2.9/fonts/type1/public/amsfonts/cm/cmsy1
+0.pfb>
+Output written on banque.pdf (2 pages, 86173 bytes).
+Transcript written on banque.log.
+code de sortie : 0
+
+$ xelatex -interaction=nonstopmode banque.tex
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+def) (banque.aux)
+Missing character: There is no œ in font ec-lmr10!
+[2] (banque.aux) )
+Output written on banque.pdf (2 pages).
+Transcript written on banque.log.
+code de sortie : 0

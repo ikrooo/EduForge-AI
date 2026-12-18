@@ -1,8 +1,9 @@
 # EduForge AI — État du projet
 
-## Avancement au 15 décembre 2026
+## Avancement au 18 décembre 2026
 
-12/18 étapes terminées, soit 66,7 % du plan initial.
+Développement des 18 étapes livré. Les mesures avec des personnes
+(enseignants, étudiants) et les répétitions restent à faire.
 
 | Étape | Fonctionnalité | État |
 |---|---|---|
@@ -18,16 +19,17 @@
 | 10 | Calibration | Terminé |
 | 11 | Variantes | Terminé |
 | 12 | SQLite | Terminé |
-| 13 | React et FastAPI | En cours (API : socle, comptes, import, banque, génération, variantes ; interface React) |
-| 14 | Exports pédagogiques | À réaliser |
-| 15 | Psychométrie | À réaliser |
-| 16 | Évaluation et intégration finale | À réaliser |
-| 17 | Rapport | À réaliser |
-| 18 | Présentation | À réaliser |
+| 13 | React et FastAPI | Terminé |
+| 14 | Exports pédagogiques | Code terminé ; import Moodle réel non testé |
+| 15 | Psychométrie | Code terminé ; aucune passation réelle |
+| 16 | Évaluation et intégration finale | Outils et sécurité terminés ; campagne humaine à réaliser |
+| 17 | Rapport | Rédigé (`rapport/rapport.pdf`), à relire par le groupe |
+| 18 | Présentation | Diaporama prêt (`presentation/`), répétitions à faire |
 
 ## Résultats techniques confirmés
 
-- Tests automatisés : 1236/1236, dont les 985 du socle ; interface : 8/8 (Vitest).
+- Tests automatisés : 1322/1322, dont les 985 du socle (preuve 175) ; interface : 11/11 (Vitest).
+- Exercices générés cohérents : 2 sur 20 avec le prompt actuel (preuve 172).
 - Durée à la fin de l'étape 12 : 107,78 s (preuve 152).
 - Durée avant publication sur GitHub : 102,52 s (preuve 154).
 - Durée dans l'environnement Docker commun : 75,31 s (preuve 155).

@@ -1,0 +1,56 @@
+prompt actuel 1 requires_human_review 5.84
+prompt actuel 2 requires_human_review 5.66
+prompt actuel 3 not_verifiable 1.61
+[ATTENTION] Tentative 1/3 : 1 validation error for ExerciseContent
+  Invalid JSON: EOF while parsing a string at line 5 column 1980 [type=json_invalid, input_value='{\n  "statement": "Expli..., True)) # True\\nprint', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid
+prompt actuel 4 not_verifiable 14.32
+[ATTENTION] Tentative 1/3 : invalid syntax (<generated_code>, line 1)
+prompt actuel 5 requires_human_review 10.51
+prompt actuel 6 not_verifiable 1.44
+prompt actuel 7 incorrect 4.45
+prompt actuel 8 incorrect 3.69
+prompt actuel 9 requires_human_review 1.21
+prompt actuel 10 not_verifiable 3.67
+prompt actuel 11 verified 2.16
+prompt actuel 12 requires_human_review 5.49
+[ATTENTION] Tentative 1/3 : 1 validation error for ExerciseContent
+  Invalid JSON: EOF while parsing a string at line 4 column 1069 [type=json_invalid, input_value='{\n  "statement": "Écri...en\'. Si la note est 18', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid
+prompt actuel 13 requires_human_review 16.13
+prompt actuel 14 verified 2.05
+prompt actuel 15 requires_human_review 10.64
+prompt actuel 16 not_verifiable 4.22
+prompt actuel 17 not_verifiable 1.43
+prompt actuel 18 incorrect 4.69
+prompt actuel 19 incorrect 3.8
+[ATTENTION] Tentative 1/3 : invalid syntax (<generated_code>, line 1)
+prompt actuel 20 not_verifiable 3.91
+rappel en fin de prompt 1 requires_human_review 5.58
+rappel en fin de prompt 2 requires_human_review 4.29
+rappel en fin de prompt 3 verified 2.01
+rappel en fin de prompt 4 requires_human_review 3.77
+rappel en fin de prompt 5 requires_human_review 6.77
+rappel en fin de prompt 6 not_verifiable 1.35
+rappel en fin de prompt 7 incorrect 3.87
+[ATTENTION] Tentative 1/3 : 1 validation error for ExerciseContent
+  Invalid JSON: EOF while parsing a string at line 5 column 1069 [type=json_invalid, input_value='{\n  "statement": "Ecrir...1, 2, 3, 4, 5, 6, 7, 8,', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid
+rappel en fin de prompt 8 incorrect 15.95
+rappel en fin de prompt 9 not_verifiable 1.23
+rappel en fin de prompt 10 not_verifiable 1.56
+rappel en fin de prompt 11 verified 2.08
+rappel en fin de prompt 12 requires_human_review 4.51
+rappel en fin de prompt 13 verified 5.05
+rappel en fin de prompt 14 verified 2.14
+rappel en fin de prompt 15 requires_human_review 3.55
+[ATTENTION] Tentative 1/3 : 1 validation error for ExerciseContent
+  Invalid JSON: EOF while parsing a string at line 5 column 1649 [type=json_invalid, input_value='{\n  "statement": "Défi...de notes [10, 14, 18]\\', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid
+rappel en fin de prompt 16 not_verifiable 16.33
+rappel en fin de prompt 17 not_verifiable 1.29
+rappel en fin de prompt 18 incorrect 3.75
+rappel en fin de prompt 19 incorrect 3.48
+rappel en fin de prompt 20 verified 1.32
+prompt actuel {'incorrect': 4, 'not_verifiable': 7, 'requires_human_review': 7, 'verified': 2} recopies : 0 durée : 106.9
+rappel en fin de prompt {'incorrect': 4, 'not_verifiable': 5, 'requires_human_review': 6, 'verified': 5} recopies : 0 durée : 89.9

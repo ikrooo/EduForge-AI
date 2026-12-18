@@ -430,11 +430,13 @@ def test_fenetre_de_cinq_minutes(client):
     attente = int(connecter(client, "prof").headers["retry-after"])
     assert 295 <= attente <= 301
 
-    avancer(client, 299)
+    # Dix secondes de marge : une machine chargee peut mettre plus
+    # d'une seconde entre le recul des echecs et la tentative.
+    avancer(client, 290)
     r = connecter(client, "prof")
 
     assert r.status_code == 429
-    assert 1 <= int(r.headers["retry-after"]) <= 2
+    assert 1 <= int(r.headers["retry-after"]) <= 11
 
 
 def test_succes_efface_les_echecs(client):

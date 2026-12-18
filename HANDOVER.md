@@ -18,14 +18,15 @@ des contenus pédagogiques à partir de supports de cours.
 
 ## Avancement
 
-12 étapes sur 18 terminées.
+Développement des 18 étapes livré ; mesures humaines à réaliser
+(voir `docs/PROTOCOLE_EVALUATION.md`).
 
 Dernière suite globale exécutée :
-1236 tests réussis en 225,29 secondes, le 18 décembre 2026,
-dans l'environnement Docker commun (preuve 167) :
-les 985 du socle et 251 pour l'API (lots 13.1 à 13.7).
+1322 tests réussis le 18 décembre 2026, dans l'environnement
+Docker commun (preuve 175) : les 985 du socle et 337 pour l'API,
+les exports, la psychométrie et l'évaluation.
 L'interface React (lot 13.7) a ses propres tests :
-8 réussis avec `npm test` dans `frontend/`.
+11 réussis avec `npm test` dans `frontend/`.
 
 Suites précédentes, 985 tests :
 
@@ -51,15 +52,22 @@ Première version de l'API, 1016 tests : 101,59 secondes
 10. Calibration de la difficulté.
 11. Variantes anti-triche.
 12. Banque de questions SQLite.
-
-## Travail restant
-
 13. Backend FastAPI et interface React.
 14. Exports Moodle XML, GIFT, DOCX et LaTeX.
 15. Analyse psychométrique.
-16. Intégration, sécurité et évaluation multidomaine.
-17. Rapport scientifique.
-18. Présentation et démonstration.
+16. Outils d'évaluation et contrôles de sécurité.
+17. Rapport scientifique (`rapport/`).
+18. Diaporama de soutenance (`presentation/`).
+
+## Travail restant
+
+1. Campagne d'évaluation avec des enseignants (étape 16).
+2. Comparaison avec des contenus humains et temps gagné.
+3. Passation auprès d'étudiants.
+4. Import d'un export dans un vrai Moodle.
+5. Relecture du rapport par les trois membres, nom du troisième
+   membre sur la couverture du rapport et du diaporama.
+6. Trois répétitions chronométrées et vidéo de secours.
 
 ## Organisation technique
 
@@ -74,8 +82,10 @@ Première version de l'API, 1016 tests : 101,59 secondes
 - results/ : résultats, preuves et sauvegardes.
 - captures/ : preuves visuelles.
 - docs/ : documentation de reprise.
-- evaluation/ : espace réservé aux évaluations finales.
-- exports/ : espace réservé aux exports pédagogiques.
+- evaluation/ : psychométrie, exactitude, campagne de génération.
+- exports/ : modèle commun et quatre formats d'export.
+- backend/ et frontend/ : API FastAPI et interface React.
+- rapport/ et presentation/ : livrables de soutenance.
 
 ## Documents à consulter avant développement
 
