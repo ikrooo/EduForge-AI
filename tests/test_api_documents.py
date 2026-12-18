@@ -214,6 +214,8 @@ def test_nom_avec_traversee(auteur, tmp_path, nom):
         p for p in tmp_path.rglob("*")
         if p.is_file() and dossier not in p.parents
         and p.name not in {"test.db", "test.db-wal", "test.db-shm"}
+        # Verrou de presence de la file des taches (lot 13.5).
+        and p.parent.name != "test.db.taches"
     ]
 
     assert hors_depot == []
