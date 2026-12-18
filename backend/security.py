@@ -103,3 +103,73 @@ class VerificationOrigine:
                 return
 
         await self.app(scope, receive, send)
+
+
+class LimiteCorps:
+    """Refuse un corps de requete trop gros (413).
+
+    Les corps JSON sont lus ici jusqu'a la limite, puis transmis tels
+    quels. L'import des supports, diffuse en flux avec sa propre
+    limite, n'est pas concerne.
+    """
+
+    def __init__(self, app, limite=1024 * 1024, exclus=("/api/documents",)):
+
+        self.app = app
+        self.limite = limite
+        self.exclus = set(exclus)
+
+    async def refuser(self, scope, receive, send):
+
+        await reponse_erreur(
+            413, "corps_trop_volumineux",
+            f"Requête trop volumineuse : au plus "
+            f"{self.limite // 1024} Ko."
+        )(scope, receive, send)
+
+    async def __call__(self, scope, receive, send):
+
+        if (
+            scope["type"] != "http"
+            or scope["method"] in METHODES_SURES
+            or scope["path"] in self.exclus
+        ):
+            await self.app(scope, receive, send)
+            return
+
+        annonce = dict(scope["headers"]).get(b"content-length", b"")
+        if annonce.isdigit() and int(annonce) > self.limite:
+            await self.refuser(scope, receive, send)
+            return
+
+        morceaux = []
+        taille = 0
+
+        while True:
+            message = await receive()
+            if message["type"] != "http.request":
+                break
+            morceau = message.get("body", b"")
+            taille += len(morceau)
+            if taille > self.limite:
+                await self.refuser(scope, receive, send)
+                return
+            morceaux.append(morceau)
+            if not message.get("more_body", False):
+                break
+
+        corps = b"".join(morceaux)
+        transmis = False
+
+        async def relire():
+
+            nonlocal transmis
+            if not transmis:
+                transmis = True
+                return {
+                    "type": "http.request", "body": corps,
+                    "more_body": False
+                }
+            return await receive()
+
+        await self.app(scope, relire, send)
