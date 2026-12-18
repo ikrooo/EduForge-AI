@@ -1,6 +1,6 @@
 # Bilan de l'étape 14 : exports pédagogiques
 
-Date : 18 décembre 2026. Statut : **code livré, validation incomplète**.
+Date : 18 décembre 2026. Statut : **code livré et testé ; import Moodle et compilation LaTeX non testés**.
 
 ## Livré
 
@@ -20,7 +20,8 @@ Règles appliquées : sans brouillon, seuls les contenus approuvés sont export�
 - `tests/test_exports.py` (23) et `tests/test_api_exports.py` (21) : 44 réussis dans le conteneur Docker, vus en échec avant le code.
 - Un défaut trouvé par les tests : la consigne « Calculer » affichait le résultat (`14` au lieu de `2 + 3 \cdot 4`), l'expression étant évaluée. Corrigé par un rendu sans évaluation.
 - Interface : 10 tests Vitest réussis.
-- **Suite complète non validée** : l'exécution de la preuve 169 s'est interrompue à 7 % quand Docker Desktop a redémarré, le disque C: étant plein (251 Mo libres). Aucun test n'avait échoué. Le journal est conservé tel quel (`169_suite_exports_interrompue.txt`).
+- **Suite complète : 1280 tests réussis** (preuve 170), exécutée en trois parties parallèles : 410 (282,24 s), 409 (228,35 s) et 461 (164,11 s). Soit 1236 tests antérieurs et 44 nouveaux.
+- Preuve 169, conservée : première exécution interrompue à 7 % par un redémarrage de Docker Desktop (disque C: plein). Aucun test n'avait échoué.
 
 ## Non fait
 
