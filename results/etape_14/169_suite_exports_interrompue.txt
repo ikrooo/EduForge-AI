@@ -1,0 +1,4 @@
+ Container eduforge-backend-run-80fc158166cf Creating 
+ Container eduforge-backend-run-80fc158166cf Created 
+........................................................................ [  5%]
+..........................time="2026-12-18T13:45:31Z" level=error msg="error waiting for container: unexpected EOF"

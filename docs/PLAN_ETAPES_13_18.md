@@ -347,7 +347,7 @@ Jeu de test partagé : un énoncé avec `é à ç œ « »`, `<b>`, `a & b`, `{x
 
 ### Lot 14.6 : intégration
 
-- [ ] `POST /api/exports`, page Exports, journal des exports (qui, quand, quels identifiants).
+- [x] `POST /api/exports`, page Exports, journal des exports (qui, quand, quels identifiants) ; journal tenu dans `audit_log` (action `export`).
 - [ ] Import réel dans un Moodle (instance de l'école ou conteneur local), captures à l'appui. Si c'est impossible, écrire « import réel non testé » dans le bilan.
 - [ ] `results/etape_14/BILAN_ETAPE_14.md`.
 

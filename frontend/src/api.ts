@@ -202,6 +202,53 @@ export async function appel<T>(
 
 const json = (corps: unknown) => JSON.stringify(corps);
 
+export type FormatExport = "moodle_xml" | "gift" | "docx" | "latex";
+
+export interface DemandeExport {
+  format: FormatExport;
+  version: "etudiant" | "enseignant";
+  contenus: string[];
+  categorie: string;
+  brouillon: boolean;
+}
+
+export interface EntreeExport {
+  cree_le: number;
+  utilisateur: string | null;
+  format: FormatExport;
+  version: string;
+  brouillon: boolean;
+  contenus: string[];
+}
+
+/** Fichier d'export : le corps est binaire, l'erreur reste du JSON. */
+export async function telechargerExport(
+  demande: DemandeExport,
+): Promise<{ fichier: Blob; nom: string }> {
+  let reponse: Response;
+  try {
+    reponse = await fetch("/api/exports", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: json(demande),
+      credentials: "same-origin",
+    });
+  } catch {
+    throw new ErreurAPI(0, "api_injoignable", "Le serveur EduForge ne répond pas.");
+  }
+  if (!reponse.ok) {
+    const corps = await reponse.json().catch(() => null);
+    throw new ErreurAPI(
+      reponse.status,
+      corps?.code ?? "erreur",
+      corps?.message ?? `Erreur ${reponse.status}.`,
+    );
+  }
+  const disposition = reponse.headers.get("Content-Disposition") ?? "";
+  const nom = /filename="([^"]+)"/.exec(disposition)?.[1] ?? "export";
+  return { fichier: await reponse.blob(), nom };
+}
+
 export const api = {
   sante: () => appel<Sante>("/api/health"),
   moi: () => appel<Utilisateur>("/api/auth/me"),
@@ -275,6 +322,7 @@ export const api = {
       method: "POST",
     }),
 
+  journalExports: () => appel<EntreeExport[]>("/api/exports"),
   variantes: (originalId?: string) =>
     appel<VarianteResume[]>(
       `/api/variants${originalId ? `?original_id=${encodeURIComponent(originalId)}` : ""}`,
