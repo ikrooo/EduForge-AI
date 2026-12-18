@@ -80,6 +80,15 @@
   le volume des dépôts avec des fichiers distincts de 20 Mo.
 - Les PDF numérisés (images sans texte) sont refusés :
   l'OCR n'est pas pris en charge.
+- Une analyse de cours ne s'annule qu'entre deux étapes : celle
+  d'un long support occupe la file jusqu'à sa fin.
+- Relancer l'analyse d'un document remplace ses objectifs : une
+  génération déjà en file vise alors l'objectif de même numéro.
+- Le message d'échec d'un agent (texte de l'erreur, tronqué à
+  300 caractères) est visible de l'auteur de la tâche.
+- L'avis du critique enregistré n'est pas invalidé par une
+  modification du contenu, contrairement au rapport scientifique.
+- L'historique des tâches n'est jamais purgé.
 - La documentation interactive (/docs) reste accessible sans
   connexion : elle ne décrit que les routes, sans données.
 - Le programme DSPy a été optimisé et mesuré avec

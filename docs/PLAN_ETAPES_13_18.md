@@ -275,6 +275,9 @@ Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modific
 | `test_un_seul_traitement` | deux tâches ne se chevauchent pas |
 | `test_doublon_genere` | la tâche réussit et pointe vers le contenu existant |
 
+- [x] Tests, échec constaté, implémentation, tests verts, commit. Le graphe de génération part de l'analyse déjà enregistrée ; une tâche est suivie par `GET /api/jobs/{id}?apres=<seq>`.
+- [x] Relecture : fin de tâche écrite avec plusieurs essais, puis close en `interrupted` si elle reste impossible ; le fil de la file survit à une erreur passagère de la base ; chaque processus tient un verrou de présence, si bien qu'un second processus sur la même base n'interrompt plus une tâche vivante et n'en commence pas une autre en parallèle. Preuves 163 et 164.
+
 ### Lot 13.6 : variantes et assistant DSPy
 
 **Fichiers :** créer `backend/services/variants.py`, `backend/routers/variants.py`, `tests/test_api_variants.py`.
