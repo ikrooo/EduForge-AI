@@ -1,0 +1,59 @@
+[13:39:24] connexion      test-auteur (auteur)
+[13:39:25] import         DOC-312eef169de5124f (cours_reel.pdf)
+[13:39:25]   file         Tâche en attente.
+[13:39:28]   debut        Tâche commencée.
+[13:39:28]   chunk        8 passages disponibles
+[13:39:40]   analyse      8 objectifs identifiés
+[13:39:40]   fin          Tâche terminée.
+[13:39:40] analyse        succeeded
+[13:39:40] objectifs      8 extraits
+[13:39:40]                0. [Comprendre] Définir ce qu'est une variable en Python.
+[13:39:40]                1. [Appliquer] Appliquer les structures conditionnelles if, elif et else.
+[13:39:40]                2. [Appliquer] Utiliser la boucle for pour parcourir les éléments d'un objet itérable.
+[13:39:40]                3. [Comprendre] Expliquer le fonctionnement d'un dictionnaire.
+[13:39:40]                4. [Appliquer] Définir une fonction, distinguer return et print, gérer une erreur de conversion
+[13:39:40]                5. [Appliquer] Appliquer une boucle pour calculer la somme des entiers pairs.
+[13:39:40]                6. [Évaluer] Évaluer le choix d'une fonction répondant à un besoin simple.
+[13:39:40]                7. [Appliquer] Tester le programme pour vérifier la moyenne des notes et le cas vide.
+[13:39:40]   file         Tâche en attente.
+[13:39:43]   debut        Tâche commencée.
+[13:39:43]   analyse      Analyse existante réutilisée.
+[13:39:43]   select       Objectif : variables | Bloom : Comprendre
+[13:39:43]   generate     Contenu genere : qcm
+[13:39:58]   evaluate     Iteration 1 | Score : 73.0/100 | Decision : needs_revision
+[13:39:58]   verify       Verification 1 | Methode : none | Statut : not_verifiable
+[13:40:07]   correct      Correction 1 effectuee
+[13:40:16]   evaluate     Iteration 2 | Score : 80.5/100 | Decision : needs_revision
+[13:40:16]   verify       Verification 2 | Methode : none | Statut : not_applicable
+[13:40:19]   correct      Correction 2 effectuee
+[13:40:28]   evaluate     Iteration 3 | Score : 100.0/100 | Decision : accepted_by_critic
+[13:40:28]   verify       Verification 3 | Methode : none | Statut : not_applicable
+[13:40:28]   finalize     Fin du traitement : accepted_pending_verification
+[13:40:28]   fin          Tâche terminée.
+[13:40:28] génération     objectif 0 : succeeded
+[13:40:28]   file         Tâche en attente.
+[13:40:31]   debut        Tâche commencée.
+[13:40:31]   analyse      Analyse existante réutilisée.
+[13:40:31]   select       Objectif : structures conditionnelles | Bloom : Appliquer
+[13:40:34]   generate     Contenu genere : qcm
+[13:40:43]   evaluate     Iteration 1 | Score : 74.5/100 | Decision : needs_revision
+[13:40:43]   verify       Verification 1 | Methode : none | Statut : not_verifiable
+[13:40:49]   correct      Correction 1 effectuee
+[13:40:58]   evaluate     Iteration 2 | Score : 74.5/100 | Decision : needs_revision
+[13:40:58]   verify       Verification 2 | Methode : none | Statut : not_verifiable
+[13:41:04]   correct      Correction 2 effectuee
+[13:41:16]   evaluate     Iteration 3 | Score : 74.5/100 | Decision : needs_revision
+[13:41:16]   verify       Verification 3 | Methode : python | Statut : requires_human_review
+[13:41:16]   finalize     Fin du traitement : requires_human_review
+[13:41:16]   fin          Tâche terminée.
+[13:41:16] génération     objectif 1 : succeeded
+[13:41:16] vérification   QCM-7dea3b49067e : {"report_id": 3, "methode": "none", "statut": "not_applicable", "explication": "Aucun programme explicite a executer. Evaluation pedagogique necessaire.", "verifie_le": "2026-12-18 13:41:16", "a_jour"
+[13:41:16] critique       QCM-7dea3b49067e : 1 avis
+[13:41:16] vérification   QCM-4a1b445be92a : {"report_id": 4, "methode": "python", "statut": "requires_human_review", "explication": "Execution non valide : runtime_error", "verifie_le": "2026-12-18 13:41:16", "a_jour": true, "details": {"conten
+[13:41:16] critique       QCM-4a1b445be92a : 1 avis
+[13:41:16] droits         approbation refusée au compte auteur (403)
+[13:41:16] connexion      test-enseignant (enseignant)
+[13:41:16] validation     QCM-7dea3b49067e : demandé rejected, statut rejected
+[13:41:16] validation     QCM-4a1b445be92a : demandé approved, statut pending_review
+[13:41:16]                refus : {"code": "validation_forcee_requise", "message": "La vérification automatique n'a pas pu conclure. Pour approuver quand même, cochez « forcer » et justifiez en 20 caractères au moins."}
+[13:41:16] fin            112.1 s, 2 contenu(s)
