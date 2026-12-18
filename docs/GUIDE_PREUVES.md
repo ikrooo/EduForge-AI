@@ -93,6 +93,10 @@ Exemple :
   6 échecs sur 1201 (preuve 163, conservée).
 - Tâches longues après relecture et migration, 1202 tests :
   199,47 secondes (preuve 164).
+- Variantes et assistant, 1232 tests avant relecture :
+  275,29 secondes (preuve 165).
+- Variantes et assistant après relecture, 1235 tests :
+  239,58 secondes (preuve 166).
 - Réponse de /api/health sur le serveur réel, Ollama
   démarré, le 16 décembre 2026 (preuve 157).
 - 6 contenus originaux.

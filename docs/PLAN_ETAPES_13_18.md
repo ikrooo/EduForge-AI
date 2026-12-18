@@ -287,6 +287,9 @@ Tests : une ligne du tableau = un test ; plus `test_rapport_perime_apres_modific
 - Les reformulations passent par la file de tâches ; les permutations et variantes numériques sont immédiates.
 - L'interface affiche « équivalence non démontrée » pour toute variante sémantique.
 
+- [x] Tests, échec constaté, implémentation, tests verts, commit. Routes : `POST /api/contents/{id}/variantes`, `GET /api/variantes/modeles`, `POST /api/variantes/numeriques`, `POST /api/assistant/reponse`. La table `jobs` d'une base existante est reconstruite pour admettre les reformulations.
+- [x] Relecture : l'assistant réel renvoie un dictionnaire (chaque réponse donnait 500, masqué par le faux des tests) ; une sortie inexploitable du modèle donne 502 ; une reformulation recontrôle l'original sous verrou avant d'insérer. Preuves 165 et 166.
+
 ### Lot 13.7 : interface React
 
 **Fichiers :** `frontend/` (Vite, React, TypeScript, Tailwind CSS 4, React Router, TanStack Query, Recharts, Lucide React, Vitest). Types générés depuis OpenAPI avec `openapi-typescript`.

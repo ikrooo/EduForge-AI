@@ -21,9 +21,9 @@ des contenus pédagogiques à partir de supports de cours.
 12 étapes sur 18 terminées.
 
 Dernière suite globale exécutée :
-1202 tests réussis en 199,47 secondes, le 18 décembre 2026,
-dans l'environnement Docker commun (preuve 164) :
-les 985 du socle et 217 pour l'API (lots 13.1 à 13.5).
+1235 tests réussis en 239,58 secondes, le 18 décembre 2026,
+dans l'environnement Docker commun (preuve 166) :
+les 985 du socle et 250 pour l'API (lots 13.1 à 13.6).
 
 Suites précédentes, 985 tests :
 
